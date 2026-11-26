@@ -25,18 +25,6 @@ services:
       timeout: 3s
       retries: 5
 
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: triage
-      MINIO_ROOT_PASSWORD: triagepassword
-    ports:
-      - "9000:9000"
-      - "9001:9001"
-    volumes:
-      - miniodata:/data
-
   mailpit:
     image: axllent/mailpit:latest
     ports:
@@ -67,6 +55,8 @@ services:
       MOCK_TELEMETRY_URL: http://mock_telemetry:8001
     ports:
       - "8000:8000"
+    volumes:
+      - ./data/object_store:/app/data/object_store
     depends_on:
       postgres:
         condition: service_healthy
@@ -77,4 +67,3 @@ services:
 
 volumes:
   pgdata:
-  miniodata:
