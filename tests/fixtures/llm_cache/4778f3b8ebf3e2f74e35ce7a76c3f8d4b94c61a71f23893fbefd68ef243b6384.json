@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"webhook_signature_verification\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"webhook\",\"signature\",\"header\",\"hash_algorithm\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"User requests documentation on verifying webhook signature, a how-to query, so low urgency and low tier.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"How to verify webhook signature header?\" It's a question about webhook signature header. It's likely a documentation or how-to request. According to tier definitions: LOW includes documentation, how-to, billing/invoice, API key rotation, SAML/MFA/webhook/pagination. So tier LOW.\n\nIntent: likely \"how_to_verify_webhook_signature\" or \"webhook_signature_verification\". Use concise snake_case. Let's choose \"webhook_signature_verification\".\n\nUrgency: It's a question, not urgent. Probably 1 (low). But maybe 2? The user is asking for info. Usually low. We'll set 1.\n\nSLA class: SILVER.\n\nFault_type: UNKNOWN? It's not a fault. It's a request for info. So fault_type: UNKNOWN.\n\nSentiment: The tone is neutral. No frustration. So NEUTRAL.\n\nFrustration: 0.0.\n\nSignals: We can list keywords: \"webhook\", \"signature\", \"header\", \"hash algorithm\". So signals: [\"webhook\", \"signature\", \"header\", \"hash_algorithm\"].\n\nTier: LOW.\n\nConfidence: high, maybe 0.95.\n\nRationale: \"User is asking for documentation on webhook signature verification, which is a how-to request, so low tier and low urgency.\" Provide 1-2 sentences.\n\nCheck JSON schema: all fields present. Ensure no extra fields. Use compact JSON. Ensure no trailing commas. Provide final JSON.\n\nLet's craft:\n\n{\n \"intent\":\"webhook_signature_verification\",\n \"urgency\":1,\n \"sla_class\":\"SILVER\",\n \"fault_type\":\"UNKNOWN\",\n \"sentiment\":\"NEUTRAL\",\n \"frustration\":0.0,\n \"signals\":[\"webhook\",\"signature\",\"header\",\"hash_algorithm\"],\n \"tier\":\"LOW\",\n \"confidence\":0.95,\n \"rationale\":\"User requests documentation on verifying webhook signature, a how-to query, so low urgency and low tier.\"\n}\n\nCheck schema: All fields present. Types: intent string, urgency integer 1-5, sla_class enum, fault_type enum, sentiment enum, frustration number 0-1, signals array of strings, tier enum, confidence number 0-1, rationale string. Good.\n\nReturn only JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692232,
+  "id": "chatcmpl-c8d3a1ee-c96a-45f7-8cf3-1f28906294fd",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_75c733514d",
+  "usage": {
+    "completion_time": 0.655450503,
+    "completion_tokens": 568,
+    "completion_tokens_details": {
+      "reasoning_tokens": 464
+    },
+    "prompt_time": 0.006326148,
+    "prompt_tokens": 825,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.152262062,
+    "total_time": 0.661776651,
+    "total_tokens": 1393
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bshz8xewpvbs1zeck39be0",
+    "seed": 417512466
+  }
+}

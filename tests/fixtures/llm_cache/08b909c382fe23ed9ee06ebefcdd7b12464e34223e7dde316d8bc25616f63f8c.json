@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"hardware_fault\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"HARDWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"NVMe RAID controller\",\"orders-db host\",\"production outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"Hardware fault on NVMe RAID controller causing a production outage, requiring immediate escalation.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: NVMe RAID controller hardware fault on orders-db host\". It's a hardware fault, production outage. So tier HARD. Fault_type HARDWARE. Sentiment: negative, frustration high. Intent: likely \"hardware_fault\" or \"hardware_issue\". Use concise snake_case. Maybe \"hardware_fault\". Urgency: 5 (critical). SLA class: GOLD. Signals: \"NVMe RAID controller\", \"orders-db host\", \"production outage\". Frustration: maybe 0.9. Confidence: high, maybe 0.95. Rationale: \"Hardware fault causing production outage, urgent escalation needed.\" Provide JSON.\n\nCheck schema: all fields present. Ensure JSON is compact. Provide only JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692324,
+  "id": "chatcmpl-ccc77e5c-9828-431d-a189-b9059f53b7fb",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_228717f27c",
+  "usage": {
+    "completion_time": 0.316770367,
+    "completion_tokens": 280,
+    "completion_tokens_details": {
+      "reasoning_tokens": 180
+    },
+    "prompt_time": 0.063989351,
+    "prompt_tokens": 838,
+    "queue_time": 0.242604727,
+    "total_time": 0.380759718,
+    "total_tokens": 1118
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsmsa2esy852jsf07j5ryj",
+    "seed": 1653660346
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"request_invoice_pdf\",\"urgency\":1,\"sla_class\":\"BRONZE\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"invoice\",\"PDF\",\"download\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The ticket is a straightforward request for a PDF invoice, not indicating any fault or issue.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Need PDF copy of last month's invoice\". It's a request for invoice PDF. This is documentation or how-to. Tier: LOW. Fault_type: UNKNOWN? It's not a fault. But we need to assign one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's not a fault, we can set UNKNOWN. Sentiment: neutral? The tone is neutral. No frustration. Frustration 0.0. Signals: maybe \"invoice\", \"PDF\", \"download\". Urgency: 1? It's a request, not urgent. SLA class: BRONZE. Intent: maybe \"request_invoice_pdf\" or \"invoice_download\". Use concise snake_case. Let's choose \"request_invoice_pdf\". Confidence high, maybe 0.95. Rationale: It's a simple request for invoice PDF, no issue. Sentiment: NEUTRAL. Tier: LOW. Let's produce JSON. Ensure all fields present.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692210,
+  "id": "chatcmpl-c5f06919-233c-4ce1-bd58-4a2ab2021257",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9b8528b477",
+  "usage": {
+    "completion_time": 0.308571653,
+    "completion_tokens": 293,
+    "completion_tokens_details": {
+      "reasoning_tokens": 197
+    },
+    "prompt_time": 0.053034879,
+    "prompt_tokens": 830,
+    "queue_time": 0.286038231,
+    "total_time": 0.361606532,
+    "total_tokens": 1123
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsh9zseg08zd8sy66gq2t6",
+    "seed": 1556036293
+  }
+}

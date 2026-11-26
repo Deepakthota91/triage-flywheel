@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"mfa_device_lost\",\"urgency\":3,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"mfa\",\"locked out\",\"lost phone\",\"sign in\"],\"tier\":\"LOW\",\"confidence\":0.9,\"rationale\":\"The engineer cannot sign in due to a lost MFA phone, a configuration issue that falls under the low tier for MFA problems.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Locked out after losing MFA phone\". So issue: MFA lost, cannot sign in. This is a config or software? It's a user authentication issue. Likely a config issue: MFA device lost. Not hardware fault. Not third party. It's a config or software. According to tier definitions: LOW includes SAML/MFA/webhook/pagination. So this is LOW tier. Fault type: CONFIG? Or SOFTWARE? The classification says \"HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN\". MFA device lost is a config issue? It's a user config. I'd say CONFIG. Urgency: The user cannot sign in. It's a blocking issue. But SLA is BRONZE. Urgency maybe 3? But we need to gauge urgency. The user cannot sign in, but it's not a critical outage. It's a user-level issue. So maybe urgency 3. Sentiment: The body is neutral. No frustration expressed. So sentiment NEUTRAL. Frustration: 0.0. Signals: \"mfa\", \"locked out\", \"lost phone\", \"sign in\". Tier: LOW. Confidence: high, maybe 0.9. Rationale: The issue is a lost MFA phone causing login failure, which is a configuration issue and falls under low tier. Provide JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694154,
+  "id": "chatcmpl-72db6295-13e0-41d1-8b6f-dee7c9871ab2",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aef561cf8e",
+  "usage": {
+    "completion_time": 0.450019569,
+    "completion_tokens": 394,
+    "completion_tokens_details": {
+      "reasoning_tokens": 283
+    },
+    "prompt_time": 0.054983007,
+    "prompt_tokens": 851,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.36774293,
+    "total_time": 0.505002576,
+    "total_tokens": 1245
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvcktde2yb80ewd1110nv9",
+    "seed": 388908526
+  }
+}

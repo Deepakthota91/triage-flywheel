@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"tls_certificate_issue\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"CONFIG\",\"sentiment\":\"POSITIVE\",\"frustration\":0.1,\"signals\":[\"handshake\",\"TLS\",\"edge-proxy\",\"HTTPS\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"TLS handshake failures on edge-proxy point to a configuration issue with the TLS certificate, requiring moderate-level investigation.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: urgent assistance with edge TLS certificate. HTTPS requests to edge-proxy failing handshake. Likely TLS config issue. Fault type: CONFIG. Tier: MODERATE (service-level software or config incidents). Urgency: 5? They say \"Kindly requesting urgent assistance\". They say \"urgent assistance\". So urgency 5. Sentiment: They say \"thank you so much for your help!\" Polite. So sentiment POSITIVE. Frustration: low, maybe 0.1. Signals: \"handshake\", \"TLS\", \"edge-proxy\", \"HTTPS requests failing\". Provide list of short diagnostic keywords/signals found. Maybe \"handshake\", \"TLS\", \"edge-proxy\", \"HTTPS\". Intent: \"tls_certificate_issue\" or \"edge_tls_certificate_problem\". Use snake_case. Let's choose \"tls_certificate_issue\". Intent: \"tls_certificate_issue\". SLA class: GOLD. Fault type: CONFIG. Tier: MODERATE. Confidence: maybe 0.9. Rationale: \"TLS handshake failures on edge-proxy indicate a configuration issue with the TLS certificate, requiring moderate-level investigation.\" Provide JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694184,
+  "id": "chatcmpl-a8abd9c3-c277-4930-8593-2dcc91d56a32",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ce54c53bd5",
+  "usage": {
+    "completion_time": 0.360856855,
+    "completion_tokens": 351,
+    "completion_tokens_details": {
+      "reasoning_tokens": 246
+    },
+    "prompt_time": 0.010471076,
+    "prompt_tokens": 878,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.367305072,
+    "total_time": 0.371327931,
+    "total_tokens": 1229
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvdgvje75rf35rmyh2z5cb",
+    "seed": 295575054
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"checkout_service_regression\",\"urgency\":3,\"sla_class\":\"BRONZE\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"elevated_errors\",\"alerts\",\"checkout_service\",\"api_gateway\",\"telemetry\",\"logs\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"Regression after deploy causing elevated errors on checkout-service and api-gateway, requiring telemetry and logs investigation.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nWe have ticket: \"Incident: Checkout service regression after v2.14.3 deploy\". Elevated errors and alerts on checkout-service, api-gateway. Investigate telemetry and logs.\n\nWe need to determine intent: likely \"service_regression\" or \"checkout_service_regression\". But we need concise snake_case. Maybe \"checkout_service_regression\". That seems fine.\n\nUrgency: The ticket says \"Elevated errors and alerts\" but no explicit urgency. It's an incident. Could be urgency 3 or 4. Since it's a regression after deploy, likely moderate. Let's set urgency 3.\n\nSLA class: BRONZE.\n\nFault type: It's a regression after deploy, likely software bug. So SOFTWARE.\n\nSentiment: The body is neutral, no frustration. So NEUTRAL.\n\nFrustration: 0.0.\n\nSignals: \"elevated errors\", \"alerts\", \"checkout-service\", \"api-gateway\", \"telemetry\", \"logs\". We need short diagnostic keywords/signals found. Let's list: \"elevated_errors\", \"alerts\", \"checkout_service\", \"api_gateway\", \"telemetry\", \"logs\". Maybe also \"regression\". But signals should be short diagnostic keywords. Let's include \"elevated_errors\", \"alerts\", \"checkout_service\", \"api_gateway\", \"telemetry\", \"logs\".\n\nTier: This is a software regression, not hardware or third party. So MODERATE.\n\nConfidence: high, maybe 0.9.\n\nRationale: \"Regression after deploy causing elevated errors on checkout-service and api-gateway, requiring telemetry and logs investigation.\" That is 1-2 sentences.\n\nCheck schema: All fields present. Ensure JSON is compact. Provide only JSON.\n\nLet's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692239,
+  "id": "chatcmpl-68fec365-9e0d-4534-8af5-e8de3cfaf996",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a8c584dda7",
+  "usage": {
+    "completion_time": 0.538057663,
+    "completion_tokens": 498,
+    "completion_tokens_details": {
+      "reasoning_tokens": 384
+    },
+    "prompt_time": 0.050250713,
+    "prompt_tokens": 840,
+    "queue_time": 0.156625051,
+    "total_time": 0.588308376,
+    "total_tokens": 1338
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsj5fqejatnzxqwd71b4bg",
+    "seed": 1923867161
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"core_dns_nxdomain_issue\",\"urgency\":3,\"sla_class\":\"SILVER\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.2,\"signals\":[\"NXDOMAIN\",\"CoreDNS\",\"api-gateway\",\"auth-service\",\"telemetry\",\"logs\"],\"tier\":\"MODERATE\",\"confidence\":0.85,\"rationale\":\"The ticket reports DNS resolution failures (NXDOMAIN) affecting internal services, indicating a configuration issue with CoreDNS that requires telemetry and logs for investigation.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: CoreDNS NXDOMAIN failures for internal auth-service. Elevated errors and alerts on api-gateway, auth-service. Investigate telemetry and logs. Likely a DNS config issue. Fault type: CONFIG? Could be software? CoreDNS is software. But NXDOMAIN indicates DNS resolution failure. Could be config or software. Tier: MODERATE (service-level software or config incidents needing telemetry/logs). Urgency: 3? The ticket says \"Please investigate telemetry and logs.\" Not urgent. But maybe moderate. Sentiment: neutral. Frustration: 0.2. Signals: \"NXDOMAIN\", \"CoreDNS\", \"api-gateway\", \"auth-service\", \"telemetry\", \"logs\". Intent: \"investigate_dns_issue\" or \"core_dns_nxdomain\". Use concise snake_case: \"core_dns_nxdomain_issue\". SLA class: SILVER. Fault type: CONFIG? Or SOFTWARE? CoreDNS is software. But NXDOMAIN is config. I'd choose CONFIG. But schema says fault_type one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. I'd pick CONFIG. Confidence: 0.85. Rationale: \"The ticket reports DNS resolution failures (NXDOMAIN) affecting internal services, indicating a configuration issue with CoreDNS, requiring telemetry and logs for investigation.\" Sentiment: NEUTRAL. Frustration: 0.2. Urgency: 3. Tier: MODERATE. Let's produce JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692280,
+  "id": "chatcmpl-d7018f37-98a5-43cf-809f-90a3de48087e",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d3e146e1a5",
+  "usage": {
+    "completion_time": 0.457331193,
+    "completion_tokens": 425,
+    "completion_tokens_details": {
+      "reasoning_tokens": 305
+    },
+    "prompt_time": 0.044697342,
+    "prompt_tokens": 837,
+    "queue_time": 0.283906928,
+    "total_time": 0.502028535,
+    "total_tokens": 1262
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bske91eytbtgrffqwg5x1r",
+    "seed": 1660331571
+  }
+}

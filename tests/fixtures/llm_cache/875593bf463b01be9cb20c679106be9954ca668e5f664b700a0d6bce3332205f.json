@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"rotate_api_key\",\"urgency\":1,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"rotate API key\",\"downtime\",\"production\",\"old key stop working\"],\"tier\":\"LOW\",\"confidence\":0.9,\"rationale\":\"The ticket is a how-to request for rotating an API key, which falls under documentation and configuration guidance, not a fault.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"How do I rotate my API key without downtime? We need to rotate our production API key this week. Will the old key stop working immediately?\" This is a request for instructions on rotating API key. It's documentation/how-to. Tier: LOW. Fault type: UNKNOWN? It's not a fault, it's a request. But we need to assign one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. It's a config? Rotating API key is a config change. But it's a request for instructions. Could be CONFIG. But it's not a fault. The schema requires fault_type. We can set CONFIG. Sentiment: neutral? The tone is neutral. No frustration. Frustration 0.0. Signals: \"rotate API key\", \"downtime\", \"production\", \"old key stop working\". Intent: \"rotate_api_key\". Urgency: 1? It's a scheduled change, not urgent. But maybe 2? The user says \"this week\". Not urgent. So 1. SLA class: BRONZE. Confidence high: 0.9. Rationale: It's a documentation request for rotating API key, no fault. Let's produce JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692212,
+  "id": "chatcmpl-5273b1da-704f-4aaa-a1eb-a8424b0cca05",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_feb9b278f1",
+  "usage": {
+    "completion_time": 0.37725536,
+    "completion_tokens": 359,
+    "completion_tokens_details": {
+      "reasoning_tokens": 248
+    },
+    "prompt_time": 0.045207302,
+    "prompt_tokens": 836,
+    "queue_time": 0.315453797,
+    "total_time": 0.422462662,
+    "total_tokens": 1195
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bshbrteba8q8kh9psxb40w",
+    "seed": 788174611
+  }
+}

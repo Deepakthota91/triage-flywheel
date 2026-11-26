@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"payment_worker_queue_backlog\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.8,\"signals\":[\"payment-worker\",\"queue backlog\",\"checkout\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"Customer reports persistent queue backlog in payment worker affecting checkout, indicating a moderate-level software issue that requires telemetry and logs.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Still broken (Payment worker queue backlog) \u2014 second ticket today\". Payment worker queue backlog. Likely service-level software or config incident: queue backlog. Tier: MODERATE. Fault type: SOFTWARE? Could be CONFIG? Payment worker queue backlog likely software issue. But queue backlog is service-level software. So fault_type: SOFTWARE or CONFIG? The classification says service-level software or config incidents needing telemetry/logs. So fault_type could be SOFTWARE. Signals: \"payment-worker\", \"queue backlog\", \"checkout\". Sentiment: negative. Frustration: high, maybe 0.8. Urgency: 5? It's a PLATINUM SLA, urgent. But we need to decide urgency. The ticket says \"still impacting checkout\". That is critical. So urgency 5. SLA class: PLATINUM. Intent: \"payment_worker_queue_backlog\" or \"payment_worker_issue\". Use snake_case: \"payment_worker_queue_backlog\". Frustration: 0.8. Confidence: maybe 0.9. Rationale: \"Customer reports persistent queue backlog affecting checkout, indicating a moderate-level software issue requiring logs.\" Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694190,
+  "id": "chatcmpl-ed91b7b4-212b-4873-b23e-06758e3c1f27",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ce54c53bd5",
+  "usage": {
+    "completion_time": 0.381614883,
+    "completion_tokens": 362,
+    "completion_tokens_details": {
+      "reasoning_tokens": 254
+    },
+    "prompt_time": 0.008387143,
+    "prompt_tokens": 863,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.366998596,
+    "total_time": 0.390002026,
+    "total_tokens": 1225
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvdpqeepavgvv7x4vbm4j5",
+    "seed": 1572124790
+  }
+}

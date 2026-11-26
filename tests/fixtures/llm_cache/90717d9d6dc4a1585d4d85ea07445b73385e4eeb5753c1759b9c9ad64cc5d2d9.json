@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"investigate_auth_service_jwt_clock_skew\",\"urgency\":3,\"sla_class\":\"SILVER\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.2,\"signals\":[\"JWT validation fails\",\"NTP clock skew\",\"auth-service\",\"api-gateway\",\"telemetry\",\"logs\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"Ticket reports JWT validation errors caused by NTP clock skew, a configuration issue that requires telemetry and logs, fitting a moderate tier incident.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: Auth service JWT validation fails due to NTP clock skew. This is a config or software issue? Clock skew is a config/time sync issue. It's a service-level software or config incident. Tier: MODERATE. Fault_type: CONFIG? Or SOFTWARE? Clock skew is config/time sync. Could be CONFIG. Sentiment: neutral? The body: \"Seeing elevated errors and alerts on auth-service, api-gateway. Please investigate telemetry and logs.\" Tone is neutral, polite. Frustration: low, maybe 0.2. Signals: \"JWT validation fails\", \"NTP clock skew\", \"auth-service\", \"api-gateway\", \"telemetry\", \"logs\". Urgency: 3? The ticket says \"Please investigate telemetry and logs.\" Not urgent. But maybe 3. SLA class: SILVER. Intent: \"investigate_auth_service_jwt_clock_skew\". Use snake_case. Let's pick \"investigate_auth_service_jwt_clock_skew\". Confidence: 0.9. Rationale: \"Ticket indicates JWT validation failure due to NTP clock skew, a config/time sync issue requiring telemetry and logs, fitting a moderate tier.\" Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692321,
+  "id": "chatcmpl-a6b87198-ead2-4b3f-8a96-f92137100906",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_334cc21c60",
+  "usage": {
+    "completion_time": 0.440041495,
+    "completion_tokens": 385,
+    "completion_tokens_details": {
+      "reasoning_tokens": 257
+    },
+    "prompt_time": 0.049316375,
+    "prompt_tokens": 839,
+    "queue_time": 0.246334741,
+    "total_time": 0.48935787,
+    "total_tokens": 1224
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsmp8xenjvrwb2e00gyywk",
+    "seed": 1302255783
+  }
+}

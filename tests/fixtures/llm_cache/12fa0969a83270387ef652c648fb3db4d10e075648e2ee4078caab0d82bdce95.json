@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"payment_worker_stuck\",\"urgency\":5,\"sla_class\":\"SILVER\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"payment queue\",\"payment-worker stuck\",\"receipts not going out\",\"9,800 jobs behind\",\"20 minutes stuck\"],\"tier\":\"MODERATE\",\"confidence\":0.85,\"rationale\":\"The payment worker is stuck, causing a large backlog and missing receipts, indicating a software issue that requires immediate attention.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: payment queue behind 9,800 jobs, payment-worker stuck 20 minutes, receipts not going out. Likely a software or config issue? Payment-worker stuck indicates maybe a software bug or config. It's a production outage affecting receipts. Could be a software fault. Not hardware or third party. So fault_type SOFTWARE or CONFIG. Payment queue backlog indicates maybe a service-level software issue. Tier: MODERATE (service-level software or config incidents). Urgency: 5? The subject says \"Wonderful, our payment queue is only 9,800 jobs behind\" sarcastic. The body: \"Oh sure, everything is 'fine' except payment-worker has been stuck for 20 minutes and nobody's receipts are going out. Really impressive.\" This is negative tone, frustration high. Sentiment: NEGATIVE. Frustration: maybe 0.9. Signals: \"payment queue\", \"payment-worker stuck\", \"receipts not going out\", \"9,800 jobs behind\", \"20 minutes stuck\". Intent: maybe \"payment_queue_backlog\" or \"payment_worker_stuck\". Use concise snake_case: \"payment_worker_stuck\". Urgency: 5 (critical). SLA class: SILVER. Fault_type: SOFTWARE. Tier: MODERATE. Confidence: maybe 0.85. Rationale: The ticket describes a stuck payment worker causing a large backlog and missing receipts, indicating a software issue requiring logs. Sentiment negative, frustration high. Provide JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692249,
+  "id": "chatcmpl-98272366-9839-4bc5-9230-10a455854868",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_bb6a356524",
+  "usage": {
+    "completion_time": 0.449794984,
+    "completion_tokens": 437,
+    "completion_tokens_details": {
+      "reasoning_tokens": 316
+    },
+    "prompt_time": 0.04537044,
+    "prompt_tokens": 849,
+    "queue_time": 0.371533019,
+    "total_time": 0.495165424,
+    "total_tokens": 1286
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsjfg7e13t49tfbdkkf94y",
+    "seed": 931460120
+  }
+}

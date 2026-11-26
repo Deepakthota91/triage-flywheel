@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"request_saml_metadata_upload_info\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"saml\",\"metadata\",\"upload\",\"acs_url\",\"nameid_format\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"User is requesting documentation on how to upload SAML metadata and obtain ACS URL and NameID format, a standard how-to query.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Where do I upload SAML metadata XML? Setting up Okta SAML SSO and need the ACS URL and NameID format.\" It's a question about SAML metadata upload. This is a documentation/how-to request. According to tier definitions: LOW includes SAML/MFA/webhook/pagination. So tier LOW. Fault type: likely CONFIG? But it's a question about configuration. But it's not a fault. It's a request for info. According to fault_type options: HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's about SAML configuration, we can classify as CONFIG. Sentiment: neutral. Frustration: 0.0. Intent: likely \"request_saml_metadata_upload_info\" or \"saml_metadata_upload_query\". Use concise snake_case. Let's choose \"request_saml_metadata_upload_info\". Urgency: 1 (low). SLA class: SILVER. Signals: maybe \"saml\", \"metadata\", \"upload\", \"acs_url\", \"nameid_format\". Confidence: high, maybe 0.95. Rationale: \"User is asking for instructions on uploading SAML metadata and retrieving ACS URL and NameID format, a documentation request.\" That fits.\n\nCheck schema: all fields present. Ensure JSON is compact. Let's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692216,
+  "id": "chatcmpl-b95769fe-a8dc-4eb3-af11-a668655bb1c1",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a12402de73",
+  "usage": {
+    "completion_time": 0.414595389,
+    "completion_tokens": 384,
+    "completion_tokens_details": {
+      "reasoning_tokens": 269
+    },
+    "prompt_time": 0.043966347,
+    "prompt_tokens": 833,
+    "queue_time": 0.156647941,
+    "total_time": 0.458561736,
+    "total_tokens": 1217
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bshf2yetbrwthm60sa65sp",
+    "seed": 850904857
+  }
+}

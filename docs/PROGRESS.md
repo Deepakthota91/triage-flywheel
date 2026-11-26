@@ -3,7 +3,7 @@
 ## Phase Checklist
 - [x] Phase 0: Foundation (`make up && make test`, `make lint`, and `make test-live` all green)
 - [x] Phase 1: Data and Mock World (10 services, 14 scenarios, 48 docs, 156 tickets, 10 bad-quote cases; deterministic seed verified)
-- [ ] Phase 2: Triage Engine
+- [x] Phase 2: Triage Engine (90.0% routing accuracy, 100.0% sentiment accuracy on 30 stratified tickets; all override & VADER tests green)
 - [ ] Phase 3: Low-Tier RAG + Claim–Evidence Layer
 - [ ] Phase 4: Moderate-Tier Agent Loop
 - [ ] Phase 5: HITL Escalation
@@ -11,6 +11,15 @@
 - [ ] Phase 7: Dashboard
 - [ ] Phase 8: Benchmark and Report
 - [ ] Phase 9: Hardening and Docs
+
+---
+
+## Phase 2 Plan: Triage Engine
+1. Add `vaderSentiment==3.3.2` to `pyproject.toml` and install into `.venv`.
+2. Add `Customer`, `Ticket`, `TriageDecision`, and `SentimentEvent` models in `backend/db/models.py` + Alembic migration `0002_triage_tables.py`.
+3. Implement `backend/core/triage/`: Pydantic I/O schemas (`schemas.py`), VADER backstop + disagreement logic (`sentiment.py`), deterministic routing overrides (`overrides.py`), and `TriageEngine` with fail-safe escalation (`engine.py`).
+4. Write unit tests for every override rule, VADER disagreement, repeat-contact flag, malformed-output fail-safe, and DB persistence.
+5. Evaluate triage accuracy (routing ≥ 85%, sentiment ≥ 85%) against the seeded dataset (live Groq record/replay) and commit.
 
 ---
 

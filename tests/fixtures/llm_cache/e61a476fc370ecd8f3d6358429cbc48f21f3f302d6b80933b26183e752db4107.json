@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"physical_nic_link_flapping\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"HARDWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.8,\"signals\":[\"NIC link flapping\",\"edge-proxy\",\"rack switch\",\"production outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage due to NIC link flapping, indicating a hardware fault requiring immediate escalation.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Physical NIC link flapping on edge-proxy rack switch\". It's a hardware issue. Urgency: 5 (critical). SLA class: PLATINUM. Fault_type: HARDWARE. Sentiment: negative? The tone: \"URGENT P1: Physical NIC link flapping on edge-proxy rack switch. Production outage affecting edge-proxy. Fault indicators suggest hardware issue. Need immediate escalation.\" It's urgent, but not necessarily sarcastic. It's negative because it's a production outage. So sentiment NEGATIVE. Frustration: high, maybe 0.8. Signals: \"NIC link flapping\", \"edge-proxy\", \"rack switch\", \"production outage\". Tier: HARD (hardware fault). Confidence: high, maybe 0.95. Intent: \"physical_nic_link_flapping\" or \"hardware_failure\". Use concise snake_case: \"physical_nic_link_flapping\". That seems fine.\n\nCheck schema: all fields present. Ensure JSON is compact. Provide final JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692392,
+  "id": "chatcmpl-11061e5a-0900-41cf-aa5b-ef42cac4caba",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e99e93f2ac",
+  "usage": {
+    "completion_time": 0.403037635,
+    "completion_tokens": 355,
+    "completion_tokens_details": {
+      "reasoning_tokens": 241
+    },
+    "prompt_time": 0.009208398,
+    "prompt_tokens": 843,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.05148801,
+    "total_time": 0.412246033,
+    "total_tokens": 1198
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bspw09e5tbmcjejb0brna1",
+    "seed": 1742859781
+  }
+}

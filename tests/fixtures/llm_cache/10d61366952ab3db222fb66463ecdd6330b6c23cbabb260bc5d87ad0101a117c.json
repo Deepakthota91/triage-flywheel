@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"mfa_recovery\",\"urgency\":4,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.1,\"signals\":[\"locked_out\",\"mfa\",\"phone_replaced\",\"sign_in_failure\",\"2fa\"],\"tier\":\"LOW\",\"confidence\":0.9,\"rationale\":\"User lost MFA phone and cannot sign in, a typical MFA recovery issue, classified as a config fault and low tier.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Locked out after losing MFA phone\". So issue: MFA lost, cannot sign in. This is a config or software? It's a security issue but likely config: MFA device lost. It's a user authentication issue. Not hardware fault, not third party, not software bug. It's a config issue: lost MFA phone. So fault_type: CONFIG. Tier: LOW? Let's see tier definitions: LOW: documentation, how-to, billing/invoice, API key rotation, SAML/MFA/webhook/pagination. Yes, MFA is in LOW. So tier: LOW.\n\nUrgency: The user is locked out. They cannot sign in. That is urgent. But SLA is BRONZE. For BRONZE, typical urgency maybe 3? But we need to decide. The ticket says \"One of our engineers replaced their phone and cannot sign in with 2FA.\" That is a blocker. So urgency 4? But we need to consider typical mapping: For BRONZE, maybe urgency 3. But we can set urgency 4 because it's a blocker. Let's set urgency 4.\n\nSentiment: The tone is neutral. No frustration expressed. So sentiment: NEUTRAL. Frustration: 0.2 maybe. But we can set 0.1. Let's set 0.1.\n\nSignals: \"locked out\", \"MFA\", \"phone replaced\", \"cannot sign in\", \"2FA\". So signals list: [\"locked_out\", \"mfa\", \"phone_replaced\", \"sign_in_failure\", \"2fa\"].\n\nConfidence: high, maybe 0.9.\n\nIntent: \"mfa_recovery\" or \"locked_out_mfa\". Let's choose \"mfa_recovery\".\n\nRationale: \"User lost MFA phone and cannot sign in, a typical MFA recovery issue, classified as config and low tier.\" Provide 1-2 sentences.\n\nNow produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692208,
+  "id": "chatcmpl-2e22315d-be92-4bf5-b25d-9deecff83c8b",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aef561cf8e",
+  "usage": {
+    "completion_time": 0.560140006,
+    "completion_tokens": 519,
+    "completion_tokens_details": {
+      "reasoning_tokens": 405
+    },
+    "prompt_time": 0.077741878,
+    "prompt_tokens": 830,
+    "queue_time": 0.367486698,
+    "total_time": 0.637881884,
+    "total_tokens": 1349
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsh7tje9grcxab6ahqxq14",
+    "seed": 816841186
+  }
+}

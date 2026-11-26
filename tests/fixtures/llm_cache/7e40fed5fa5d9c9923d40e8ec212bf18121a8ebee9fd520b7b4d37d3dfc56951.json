@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"stripe_api_outage\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"THIRD_PARTY\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.8,\"signals\":[\"payment-worker\",\"billing-cron\",\"stripe\",\"api\",\"outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"Ticket reports a third-party Stripe API outage impacting production services, requiring immediate escalation, fitting a HARD tier incident.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Third-party Stripe payment API outage\". So intent: likely \"third_party_outage\" or \"stripe_api_outage\". Use concise snake_case. Let's choose \"stripe_api_outage\". Urgency: 5 (critical). SLA class: PLATINUM. Fault type: THIRD_PARTY. Sentiment: negative? The tone: \"URGENT P1: Third-party Stripe payment API outage\" - it's urgent, but not necessarily negative tone? It's a request for immediate escalation. The body: \"Production outage affecting payment-worker, billing-cron. Fault indicators suggest third_party issue. Need immediate escalation.\" It's a request, but the tone is urgent. According to sentiment rules: Polite urgent requests are POSITIVE or NEUTRAL with low frustration. But this is not polite, it's urgent. There's no explicit politeness. It's a direct statement. The sentiment likely negative because it's an outage. But the rule says \"Judge frustration from the customer's TONE about the situation, ignoring neutral technical vocabulary like 'error', 'failed', or 'down'.\" The tone is \"URGENT P1: ... Need immediate escalation.\" That is a request, but not necessarily negative. But it's an outage, so negative. I'd set sentiment NEGATIVE. Frustration: high, maybe 0.8. Signals: \"payment-worker\", \"billing-cron\", \"stripe\", \"api\", \"outage\". Tier: HARD (third-party outage). Confidence: high, maybe 0.95. Rationale: \"Ticket indicates a third-party Stripe API outage affecting production services, requiring immediate escalation, classified as a HARD tier incident.\" Let's produce JSON.\n\nCheck schema: all fields present. Use compact JSON. Ensure no trailing commas. Let's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692368,
+  "id": "chatcmpl-aa52f6b6-fe5f-4375-8fe0-28f40c332ebc",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d23c14756c",
+  "usage": {
+    "completion_time": 0.523152242,
+    "completion_tokens": 505,
+    "completion_tokens_details": {
+      "reasoning_tokens": 392
+    },
+    "prompt_time": 0.119330463,
+    "prompt_tokens": 842,
+    "queue_time": 0.370074151,
+    "total_time": 0.642482705,
+    "total_tokens": 1347
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsp3qeehjsht86a214m8sv",
+    "seed": 252321104
+  }
+}

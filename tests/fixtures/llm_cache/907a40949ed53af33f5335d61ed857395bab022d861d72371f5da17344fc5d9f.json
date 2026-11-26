@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"how_to_verify_webhook_signature\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"POSITIVE\",\"frustration\":0.1,\"signals\":[\"webhook signature\",\"header\",\"hash algorithm\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The ticket is a straightforward documentation request about webhook verification, with a polite tone and no indication of a fault or outage.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"How to verify webhook signature header?\" It's a question about documentation. Tier: LOW (documentation, how-to). Fault type: UNKNOWN? It's not a fault. But we need one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's a question, not a fault, we can set UNKNOWN. Sentiment: POSITIVE (thanks, appreciate). Frustration: low, maybe 0.1. Signals: \"webhook signature\", \"header\", \"hash algorithm\". Urgency: 1 (low). SLA class: SILVER. Intent: likely \"how_to_verify_webhook_signature\". Use snake_case. Confidence: high, maybe 0.95. Rationale: It's a documentation request, low urgency, positive sentiment. Ensure JSON valid. Let's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694164,
+  "id": "chatcmpl-10d77214-8c31-4055-b4fb-2fb61bafa9b7",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_75c733514d",
+  "usage": {
+    "completion_time": 0.297664914,
+    "completion_tokens": 276,
+    "completion_tokens_details": {
+      "reasoning_tokens": 169
+    },
+    "prompt_time": 0.045525588,
+    "prompt_tokens": 859,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.154319976,
+    "total_time": 0.343190502,
+    "total_tokens": 1135
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvcxw2e0j98hgwxxhyj2cb",
+    "seed": 2053619416
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"stripe_payment_api_outage\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"THIRD_PARTY\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"payment-worker\",\"billing-cron\",\"stripe\",\"api\",\"outage\",\"transactions\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage caused by a third-party Stripe API failure, leading to transaction loss, qualifying as a HARD tier incident with critical urgency.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Third-party Stripe payment API outage\". It's a production outage affecting payment-worker, billing-cron. Fault indicators suggest third_party issue. Losing transactions. Need immediate escalation.\n\nIntent: likely \"third_party_outage\" or \"payment_api_outage\". But we need concise snake_case. Maybe \"stripe_payment_api_outage\". That seems fine.\n\nUrgency: 5 (critical). Because \"URGENT P1\" and production outage.\n\nSLA class: PLATINUM.\n\nFault type: THIRD_PARTY.\n\nSentiment: NEGATIVE (complaint, losing transactions). Frustration: high, maybe 0.9.\n\nSignals: list of diagnostic keywords/signals found. From body: \"payment-worker\", \"billing-cron\", \"third_party\", \"outage\", \"transactions\". Maybe \"payment-worker\", \"billing-cron\", \"stripe\", \"api\", \"outage\", \"transactions\". But signals should be short diagnostic keywords/signals found. Let's include: \"payment-worker\", \"billing-cron\", \"stripe\", \"api\", \"outage\", \"transactions\". Maybe also \"third_party\". But signals list can be up to many. We'll include relevant ones.\n\nTier: HARD (third-party outage causing production outage). According to tier definitions: HARD includes THIRD_PARTY outages (Stripe). So HARD.\n\nConfidence: high, maybe 0.95.\n\nRationale: 1-2 sentence explanation. Something like: \"The ticket reports a production outage caused by a third-party Stripe API failure, leading to transaction loss, which qualifies as a HARD tier incident with critical urgency.\"\n\nCheck schema: all fields present. Ensure JSON is compact. Provide only JSON.\n\nLet's craft JSON:\n\n{\n \"intent\":\"stripe_payment_api_outage\",\n \"urgency\":5,\n \"sla_class\":\"PLATINUM\",\n \"fault_type\":\"THIRD_PARTY\",\n \"sentiment\":\"NEGATIVE\",\n \"frustration\":0.9,\n \"signals\":[\"payment-worker\",\"billing-cron\",\"stripe\",\"api\",\"outage\",\"transactions\"],\n \"tier\":\"HARD\",\n \"confidence\":0.95,\n \"rationale\":\"The ticket reports a production outage caused by a third-party Stripe API failure, leading to transaction loss, qualifying as a HARD tier incident with critical urgency.\"\n}\n\nCheck field types: frustration is number 0.9 within 0-1. signals array of strings. All good.\n\nReturn only JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694264,
+  "id": "chatcmpl-c0fc2389-816c-4e35-a042-ae2c4a0b257b",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_92d51d08e5",
+  "usage": {
+    "completion_time": 0.813157246,
+    "completion_tokens": 651,
+    "completion_tokens_details": {
+      "reasoning_tokens": 527
+    },
+    "prompt_time": 0.008242564,
+    "prompt_tokens": 870,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.255711705,
+    "total_time": 0.82139981,
+    "total_tokens": 1521
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvfyxeey7ay442s3w48f94",
+    "seed": 620585759
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"payment_worker_stuck\",\"urgency\":5,\"sla_class\":\"SILVER\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"payment-worker stuck\",\"receipts not sent\",\"queue backlog\",\"20 min delay\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a stuck payment-worker causing a large backlog and no receipts, indicating a production outage. The sarcastic tone signals high frustration.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Wonderful, our payment queue is only 9,800 jobs behind\". Body: \"Oh sure, everything is 'fine' except payment-worker has been stuck for 20 minutes and nobody's receipts are going out. Really impressive.\"\n\nWe need to parse: It's complaining about payment-worker stuck, receipts not going out. Payment queue backlog 9,800 jobs behind. So it's a service-level software or config incident? Payment-worker stuck indicates maybe a software bug or config. It's a production outage affecting receipts. It's a moderate tier? Let's see tier definitions: HARD: hardware faults, third-party outages, production outages, data loss, split-brain, security breaches. Payment-worker stuck causing receipts not going out is a production outage. That might be HARD tier. But is it hardware? No. Third-party? No. Software? Possibly. But tier definitions: HARD includes production outages. So we should classify as HARD. Fault type: SOFTWARE? Or maybe CONFIG? Payment-worker stuck could be software bug. But it's a production outage. So tier HARD. Fault_type: SOFTWARE. Urgency: 5? The user says \"payment-worker stuck for 20 minutes, receipts not going out.\" That is critical. So urgency 5. Sentiment: The tone is sarcastic: \"Wonderful, our payment queue is only 9,800 jobs behind\" and \"Really impressive.\" So negative sentiment. Frustration: high, maybe 0.9. Signals: \"payment-worker stuck\", \"receipts not going out\", \"queue backlog 9800 jobs\", \"20 minutes stuck\". So signals list: [\"payment-worker stuck\", \"receipts not going out\", \"queue backlog\", \"20 minutes stuck\"]. We need to keep short diagnostic keywords/signals. Maybe: \"payment-worker stuck\", \"receipts not sent\", \"queue backlog\", \"20 min delay\". We'll include those.\n\nSLA class: SILVER. Intent: maybe \"payment_worker_issue\" or \"payment_queue_backlog\". Use concise snake_case. Let's choose \"payment_worker_stuck\". Or \"payment_queue_backlog\". The subject: \"Wonderful, our payment queue is only 9,800 jobs behind\". So intent: \"payment_queue_backlog\". But also stuck worker. I'd choose \"payment_worker_stuck\". But maybe combine: \"payment_queue_backlog\". Let's pick \"payment_queue_backlog\". That covers the backlog. But the issue is stuck worker. The intent could be \"payment_worker_stuck\". Let's decide: The main issue is stuck worker causing backlog. So \"payment_worker_stuck\". That is concise.\n\nConfidence: high, maybe 0.95.\n\nRationale: \"The ticket reports a stuck payment-worker causing a large backlog and no receipts, indicating a production outage. The sarcastic tone signals high frustration.\" That is 1-2 sentences.\n\nCheck schema: All fields present. Ensure JSON is compact. Let's produce.\n\nCheck fields: intent string, urgency integer 1-5, sla_class enum, fault_type enum, sentiment enum, frustration float 0-1, signals array of strings, tier enum, confidence float 0-1, rationale string.\n\nAll good.\n\nLet's produce JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694172,
+  "id": "chatcmpl-50c3ff90-c779-4ac8-95e2-de7e6f5da99d",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e23fc997ca",
+  "usage": {
+    "completion_time": 0.831866294,
+    "completion_tokens": 774,
+    "completion_tokens_details": {
+      "reasoning_tokens": 656
+    },
+    "prompt_time": 0.063857301,
+    "prompt_tokens": 870,
+    "queue_time": 0.156924887,
+    "total_time": 0.895723595,
+    "total_tokens": 1644
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvd5c3ec1tgxasy99x6r76",
+    "seed": 1619114701
+  }
+}

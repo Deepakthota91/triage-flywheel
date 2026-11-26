@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"request_invoice_location\",\"urgency\":4,\"sla_class\":\"BRONZE\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"PDF invoice\",\"UI\",\"download\",\"hidden\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"Customer is upset about a missing PDF invoice UI, a low-tier billing/invoice issue with high frustration.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"RIDICULOUS! Still cannot find a basic PDF invoice!!\" It's complaining about UI. It's a request for invoice location. It's a service-level software or config? It's a UI issue, likely software. Not hardware, not third party. So fault_type: SOFTWARE or CONFIG? It's UI bug. Probably SOFTWARE. Tier: MODERATE? The tier definitions: LOW: documentation, how-to, billing/invoice, API key rotation, SAML/MFA/webhook/pagination. Wait, invoice is billing/invoice. That falls under LOW tier. So tier: LOW. Urgency: The subject says \"RIDICULOUS! Still cannot find a basic PDF invoice!!\" It's frustration. But urgency maybe 3? They are upset but not critical. But they say \"This is completely unacceptable and frustrating! Why is something as simple as downloading a monthly PDF invoice hidden away?! Fix your UI or tell me where it is right now!\" That is urgent. But SLA BRONZE maybe 24h? But we set urgency 4? Let's decide: 4. Sentiment: NEGATIVE. Frustration: high, maybe 0.9. Signals: \"PDF invoice\", \"UI\", \"download\", \"hidden\". Intent: \"find_invoice_location\" or \"request_invoice_location\". Use snake_case: \"request_invoice_location\". SLA class: BRONZE. Confidence: 0.95. Rationale: \"Customer is upset about missing PDF invoice UI, classified as a low-tier billing/invoice issue, high frustration.\" Let's produce JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694140,
+  "id": "chatcmpl-4cd5d978-2581-496a-b114-bd5e70571dee",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d23c14756c",
+  "usage": {
+    "completion_time": 0.434611655,
+    "completion_tokens": 428,
+    "completion_tokens_details": {
+      "reasoning_tokens": 326
+    },
+    "prompt_time": 0.315310713,
+    "prompt_tokens": 874,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.368518569,
+    "total_time": 0.749922368,
+    "total_tokens": 1302
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvc6cveby95n89hz3487b8",
+    "seed": 1845963866
+  }
+}

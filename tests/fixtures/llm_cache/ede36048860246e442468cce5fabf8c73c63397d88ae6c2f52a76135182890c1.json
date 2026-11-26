@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"payment_worker_queue_backlog\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"payment-worker\",\"queue backlog\",\"checkout\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"Customer reports a persistent payment worker queue backlog that is impacting checkout, indicating a moderate software issue that requires telemetry and logs.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Still broken (Payment worker queue backlog) \u2014 second ticket today\". Payment worker queue backlog. Likely service-level software or config incident: queue backlog. That is MODERATE tier. Fault type: SOFTWARE or CONFIG? Payment worker queue backlog likely software issue. Could be config? But it's a queue backlog, likely software. So fault_type: SOFTWARE. Intent: \"payment_worker_queue_backlog\" or \"payment_worker_issue\". Use concise snake_case. Maybe \"payment_worker_queue_backlog\". Urgency: 5? They say \"still impacting checkout\". It's a critical issue. So urgency 5. SLA class: PLATINUM. Sentiment: Negative. Frustration: high, maybe 0.9. Signals: \"payment-worker\", \"queue backlog\", \"checkout\". Tier: MODERATE. Confidence: maybe 0.9. Rationale: \"Customer reports persistent payment worker queue backlog affecting checkout, indicating a moderate software issue requiring logs.\" Let's produce JSON. Ensure all fields.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692263,
+  "id": "chatcmpl-436fb9bf-01a4-437a-932b-6546a5821c99",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_5979a0e1b7",
+  "usage": {
+    "completion_time": 0.351222615,
+    "completion_tokens": 322,
+    "completion_tokens_details": {
+      "reasoning_tokens": 213
+    },
+    "prompt_time": 0.056181838,
+    "prompt_tokens": 842,
+    "queue_time": 0.36862525,
+    "total_time": 0.407404453,
+    "total_tokens": 1164
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsjx5kefkvd3wkatevw4ne",
+    "seed": 452805656
+  }
+}

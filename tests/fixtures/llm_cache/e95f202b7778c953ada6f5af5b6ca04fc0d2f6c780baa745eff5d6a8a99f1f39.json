@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"hardware_fault\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"HARDWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"NVMe RAID controller\",\"orders-db host\",\"production outage\",\"hardware fault\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"Hardware fault on NVMe RAID controller causing a production outage on orders-db host, requiring immediate escalation.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: NVMe RAID controller hardware fault on orders-db host\". It's a hardware fault, production outage. So tier HARD. Sentiment: urgent, frustration likely high. The tone: \"URGENT P1: NVMe RAID controller hardware fault on orders-db host\" and \"Production outage affecting orders-db. Fault indicators suggest hardware issue. Need immediate escalation.\" It's urgent, likely negative, frustration high. So sentiment NEGATIVE, frustration maybe 0.9. Signals: \"NVMe RAID controller\", \"orders-db host\", \"production outage\", \"hardware fault\". Urgency: 5 (critical). SLA class: GOLD. Intent: maybe \"hardware_fault\" or \"hardware_issue\". Use concise snake_case. \"hardware_fault\" seems good. Fault_type: HARDWARE. Confidence: high, maybe 0.95. Rationale: \"Hardware fault causing production outage, urgent escalation needed.\" Provide 1-2 sentences.\n\nCheck schema: all fields present. Ensure JSON is compact. Provide only JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692393,
+  "id": "chatcmpl-a1b1f30e-84d8-454b-9b81-af07180f4466",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8b41efc9a3",
+  "usage": {
+    "completion_time": 0.363877632,
+    "completion_tokens": 341,
+    "completion_tokens_details": {
+      "reasoning_tokens": 241
+    },
+    "prompt_time": 0.006081868,
+    "prompt_tokens": 838,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.368134041,
+    "total_time": 0.3699595,
+    "total_tokens": 1179
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bspws4e09aw30rdec5nmvy",
+    "seed": 1344334997
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"investigate_auth_service_jwt_clock_skew\",\"urgency\":3,\"sla_class\":\"SILVER\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"JWT validation fails\",\"NTP clock skew\",\"auth-service\",\"api-gateway\",\"telemetry\",\"logs\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"The ticket reports JWT validation failures due to NTP clock skew, a configuration issue requiring telemetry investigation, fitting a moderate tier.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: Auth service JWT validation fails due to NTP clock skew. This is a service-level software or config incident: clock skew. That is MODERATE tier. Fault type: CONFIG? Actually clock skew is a config issue (NTP). Could be software? But config. So fault_type: CONFIG. Sentiment: neutral? The body: \"Seeing elevated errors and alerts on auth-service, api-gateway. Please investigate telemetry and logs.\" No negative tone. So sentiment NEUTRAL. Frustration: 0.0. Signals: \"JWT validation fails\", \"NTP clock skew\", \"auth-service\", \"api-gateway\", \"telemetry\", \"logs\". Urgency: 3? The ticket says \"Please investigate telemetry and logs.\" Not urgent. But it's a service issue. Could be urgency 3. SLA class: SILVER. Intent: \"investigate_auth_service_jwt_clock_skew\" maybe. But concise snake_case: \"investigate_auth_service_jwt_clock_skew\". Confidence: high, maybe 0.9. Rationale: \"The ticket reports JWT validation failures due to NTP clock skew, a configuration issue requiring telemetry investigation, fitting a moderate tier.\" Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694223,
+  "id": "chatcmpl-567af37c-451d-41ff-9a0a-14c2cb2da6c6",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_976a85d17a",
+  "usage": {
+    "completion_time": 0.420390973,
+    "completion_tokens": 391,
+    "completion_tokens_details": {
+      "reasoning_tokens": 265
+    },
+    "prompt_time": 0.061612855,
+    "prompt_tokens": 860,
+    "queue_time": 0.242311,
+    "total_time": 0.482003828,
+    "total_tokens": 1251
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bveq78emnt3kz9tz3rbd7a",
+    "seed": 1516663342
+  }
+}

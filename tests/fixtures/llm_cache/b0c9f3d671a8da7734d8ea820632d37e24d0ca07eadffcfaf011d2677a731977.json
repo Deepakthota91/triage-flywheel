@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"stripe_payment_api_outage\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"THIRD_PARTY\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"production_outage\",\"payment_worker\",\"billing_cron\",\"third_party_issue\",\"losing_transactions\",\"immediate_escalation\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage caused by a third\u2011party Stripe API failure, leading to lost transactions and urgent escalation, indicating a critical third\u2011party outage.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Third-party Stripe payment API outage\". It's a production outage affecting payment-worker, billing-cron. Fault indicators suggest third_party issue. Losing transactions. Need immediate escalation.\n\nIntent: likely \"third_party_outage\" or \"payment_api_outage\". But we need concise snake_case. Maybe \"stripe_payment_api_outage\". That seems fine.\n\nUrgency: 5 (critical). SLA class: PLATINUM.\n\nFault_type: THIRD_PARTY.\n\nSentiment: NEGATIVE (complaint, losing transactions). Frustration: high, maybe 0.9.\n\nSignals: list of diagnostic keywords/signals found. From body: \"unacceptable production outage\", \"payment-worker\", \"billing-cron\", \"third_party issue\", \"losing transactions\", \"immediate escalation\". So signals: \"production_outage\", \"payment_worker\", \"billing_cron\", \"third_party_issue\", \"losing_transactions\", \"immediate_escalation\". Maybe also \"stripe_api\".\n\nTier: HARD (third-party outage causing production outage). So HARD.\n\nConfidence: high, maybe 0.95.\n\nRationale: 1-2 sentences explaining classification.\n\nWe must ensure JSON is compact, no whitespace? It says compact JSON formatting. So no pretty printing. Just one line.\n\nAlso ensure all fields present. Use correct types: intent string, urgency integer, sla_class string, fault_type string, sentiment string, frustration number, signals array of strings, tier string, confidence number, rationale string.\n\nCheck schema: \"sla_class\" enum includes BRONZE, SILVER, GOLD, PLATINUM. Good.\n\n\"tier\" enum: LOW, MODERATE, HARD. Good.\n\n\"fault_type\" enum: HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Good.\n\n\"sentiment\" enum: NEGATIVE, NEUTRAL, POSITIVE. Good.\n\n\"signals\" array of strings.\n\n\"confidence\" number 0-1.\n\n\"frustration\" number 0-1.\n\n\"intent\" string.\n\n\"rationale\" string.\n\nAll required.\n\nNow produce JSON.\n\nLet's craft:\n\n{\"intent\":\"stripe_payment_api_outage\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"THIRD_PARTY\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"production_outage\",\"payment_worker\",\"billing_cron\",\"third_party_issue\",\"losing_transactions\",\"immediate_escalation\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage caused by a third\u2011party Stripe API failure, leading to lost transactions and urgent escalation, indicating a critical third\u2011party outage.\"}\n\nCheck formatting: no spaces? It's okay to have spaces? \"compact JSON formatting\" maybe no spaces. But we can keep minimal spaces. Let's produce minimal: no spaces after commas? But it's okay. I'll produce minimal: no spaces after commas. But we can keep spaces? The instruction: \"Use compact JSON formatting\". That means no pretty printing. So we can keep spaces? It's ambiguous. I'll produce no spaces after commas. Let's produce:\n\n{\"intent\":\"stripe_payment_api_outage\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"THIRD_PARTY\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"production_outage\",\"payment_worker\",\"billing_cron\",\"third_party_issue\",\"losing_transactions\",\"immediate_escalation\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage caused by a third\u2011party Stripe API failure, leading to lost transactions and urgent escalation, indicating a critical third\u2011party outage.\"}\n\nCheck that all fields present. Yes.\n\nReturn only JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694291,
+  "id": "chatcmpl-62511041-24cb-47d3-8e35-ecb02990bde8",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d23c14756c",
+  "usage": {
+    "completion_time": 0.971585322,
+    "completion_tokens": 943,
+    "completion_tokens_details": {
+      "reasoning_tokens": 808
+    },
+    "prompt_time": 0.008695851,
+    "prompt_tokens": 870,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.367887506,
+    "total_time": 0.980281173,
+    "total_tokens": 1813
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvgsgqeet93v832kgej3az",
+    "seed": 1642306652
+  }
+}

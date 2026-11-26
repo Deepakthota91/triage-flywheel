@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"how_to_fetch_second_page\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"pagination\",\"list endpoint\",\"second page\",\"REST API\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The user is requesting documentation on how to paginate the API, indicating a low-urgency, informational request with no fault.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"API list endpoint pagination parameters\" \"How do I fetch the second page of tickets from the REST API?\" This is a documentation/how-to question. Tier: LOW. Fault_type: UNKNOWN? Actually it's a request for info, not fault. But we need to assign fault_type. According to schema, one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's not a fault, we can set UNKNOWN. Sentiment: neutral. Frustration: 0.0. Signals: maybe \"pagination\", \"list endpoint\", \"second page\", \"REST API\". Intent: \"how_to_fetch_second_page\". Urgency: likely low, maybe 1. SLA class: SILVER. Confidence: high, maybe 0.95. Rationale: \"User is asking for documentation on pagination, no fault.\" Let's produce JSON. Ensure valid.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692211,
+  "id": "chatcmpl-d2c22421-4713-41b4-966a-b41b9825e6c4",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9b8528b477",
+  "usage": {
+    "completion_time": 0.317257289,
+    "completion_tokens": 294,
+    "completion_tokens_details": {
+      "reasoning_tokens": 184
+    },
+    "prompt_time": 0.023504984,
+    "prompt_tokens": 826,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.522509708,
+    "total_time": 0.340762273,
+    "total_tokens": 1120
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bshat0e9d8y1m5wg96qrk5",
+    "seed": 1527145562
+  }
+}

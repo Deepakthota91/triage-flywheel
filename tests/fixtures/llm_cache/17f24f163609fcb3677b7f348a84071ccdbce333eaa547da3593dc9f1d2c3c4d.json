@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"webhook_signature_verification\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"POSITIVE\",\"frustration\":0.0,\"signals\":[\"webhook\",\"signature\",\"header\",\"hash algorithm\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The user is requesting documentation on how to verify webhook signatures, indicating a low-urgency, low-frustration how-to inquiry.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"How to verify webhook signature header?\" It's a question about webhook signature header. It's documentation/how-to. Tier: LOW. Sentiment: POSITIVE (thanks, appreciate). Frustration: low, maybe 0.1. Intent: likely \"how_to_verify_webhook_signature\" or \"webhook_signature_verification\". Use concise snake_case. Let's pick \"webhook_signature_verification\". Urgency: 1 (low). SLA class: SILVER. Fault_type: UNKNOWN? It's not a fault, it's a question. But fault_type must be one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's not a fault, choose UNKNOWN. Signals: maybe \"webhook\", \"signature\", \"header\", \"hash algorithm\". Tier: LOW. Confidence: high, maybe 0.95. Rationale: \"User is asking for documentation on webhook signature verification, no issue reported.\" Sentiment: POSITIVE. Frustration: 0.0 or 0.1. Let's set 0.0. But guidelines: \"Polite or appreciative requests ... are POSITIVE with low frustration\". So 0.0 is fine. Provide JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694144,
+  "id": "chatcmpl-f4435c46-c0b8-4f4f-886c-74d3fc1089fb",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_1d46a73b8b",
+  "usage": {
+    "completion_time": 0.553791218,
+    "completion_tokens": 368,
+    "completion_tokens_details": {
+      "reasoning_tokens": 258
+    },
+    "prompt_time": 0.056274351,
+    "prompt_tokens": 859,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.369030774,
+    "total_time": 0.610065569,
+    "total_tokens": 1227
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvc9tned79sd4ww2c7cszr",
+    "seed": 825379031
+  }
+}

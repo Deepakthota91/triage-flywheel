@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"api_pagination_query\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"pagination\",\"list endpoint\",\"second page\",\"REST API\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The ticket is a straightforward request for API pagination instructions, fitting a documentation query with low urgency.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"API list endpoint pagination parameters\" \"How do I fetch the second page of tickets from the REST API?\" This is a documentation/how-to question. Tier: LOW. Fault type: UNKNOWN? It's not a fault. But we need to assign one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's a question about API usage, not a fault. So UNKNOWN. Sentiment: neutral. Frustration: 0.0. Signals: maybe \"pagination\", \"list endpoint\", \"second page\", \"REST API\". Intent: likely \"how_to_fetch_second_page\" or \"api_pagination_query\". Use concise snake_case. Let's choose \"api_pagination_query\". Urgency: 1 (low). SLA class: SILVER. Confidence: high, maybe 0.95. Rationale: It's a documentation request about pagination. Let's produce JSON. Ensure all fields present.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694145,
+  "id": "chatcmpl-fca23de2-3ece-48fb-8dde-be0d7aeedde9",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ce54c53bd5",
+  "usage": {
+    "completion_time": 0.330935338,
+    "completion_tokens": 295,
+    "completion_tokens_details": {
+      "reasoning_tokens": 192
+    },
+    "prompt_time": 0.033012222,
+    "prompt_tokens": 847,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.368169824,
+    "total_time": 0.36394756,
+    "total_tokens": 1142
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvcbnde8dtabjk7xpz040f",
+    "seed": 1694187649
+  }
+}

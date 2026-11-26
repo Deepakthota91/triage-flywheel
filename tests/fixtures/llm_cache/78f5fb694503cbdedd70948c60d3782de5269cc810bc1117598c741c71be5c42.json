@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"escalate_production_outage\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.1,\"signals\":[\"multi-region\",\"db replication\",\"split-brain\",\"data loss\",\"orders-db\",\"checkout-service\",\"payment-worker\",\"production outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a critical production outage with split-brain and potential data loss, indicating a severe software/config issue that requires immediate escalation, hence a HARD tier and high confidence.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Multi-region DB replication split-brain with potential data loss\". It's a production outage affecting orders-db, checkout-service, payment-worker. Fault indicators suggest software issue. Need immediate escalation.\n\nWe need to classify intent: likely \"escalate_issue\" or \"request_escalation\" or \"production_outage\". The intent should be concise snake_case. Maybe \"escalate_production_outage\" or \"request_escalation\". Let's choose \"escalate_production_outage\".\n\nUrgency: 5 (critical). SLA class: GOLD.\n\nFault_type: The description says \"Fault indicators suggest software issue.\" But the subject says \"split-brain\" which is a database replication issue. That could be a software issue or a hardware issue? Split-brain is usually a software or config issue. But the ticket says \"Fault indicators suggest software issue.\" So we choose SOFTWARE.\n\nSentiment: The tone is urgent, but not necessarily negative? The body: \"Production outage affecting orders-db, checkout-service, payment-worker. Fault indicators suggest software issue. Need immediate escalation.\" It's urgent but not negative. It's a request. So sentiment: NEUTRAL or POSITIVE? The user is not expressing frustration, just urgency. So NEUTRAL.\n\nFrustration: 0.2 maybe? Since no frustration expressed. Let's set 0.1.\n\nSignals: \"multi-region\", \"db replication\", \"split-brain\", \"potential data loss\", \"orders-db\", \"checkout-service\", \"payment-worker\", \"production outage\". We need short diagnostic keywords/signals found. Let's list: \"multi-region\", \"db replication\", \"split-brain\", \"data loss\", \"orders-db\", \"checkout-service\", \"payment-worker\", \"production outage\".\n\nTier: The description: \"HARD: HARDWARE faults (NVMe/RAID, NIC link flap), THIRD_PARTY outages (Stripe), or production outages, data loss, split-brain, or security breaches.\" So this is a production outage with potential data loss and split-brain. That qualifies as HARD tier. So tier: HARD.\n\nConfidence: high, maybe 0.95.\n\nRationale: 1-2 sentences explaining classification.\n\nLet's produce JSON.\n\nCheck schema: All fields present. Ensure JSON is compact. Use double quotes. Ensure no trailing commas.\n\nLet's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692344,
+  "id": "chatcmpl-bdc80e44-c386-403c-b819-4ecc0c548a78",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8b41efc9a3",
+  "usage": {
+    "completion_time": 0.675209143,
+    "completion_tokens": 651,
+    "completion_tokens_details": {
+      "reasoning_tokens": 514
+    },
+    "prompt_time": 0.062856326,
+    "prompt_tokens": 845,
+    "queue_time": 0.380218449,
+    "total_time": 0.738065469,
+    "total_tokens": 1496
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsnc0peaka0k241mk36xt7",
+    "seed": 1496717053
+  }
+}

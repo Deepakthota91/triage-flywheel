@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"orders_db_disk_full\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"orders-db\",\"billing-cron\",\"WAL volume\",\"disk full\",\"elevated errors\",\"alerts\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"Disk full on the WAL volume is a storage capacity/configuration issue that requires telemetry and log investigation.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Incident: Orders DB WAL volume disk full\". So it's a disk full issue on WAL volume. That is a storage issue. Could be hardware? Disk full could be due to storage capacity, maybe hardware failure? But it's likely a config or software issue? The WAL volume is a database write-ahead log. Disk full indicates storage capacity issue. Could be a hardware fault (disk full due to capacity). But it's not a hardware failure like NVMe failure. It's more of a capacity issue. That might be considered a config or software? The classification: fault_type: SOFTWARE? Or CONFIG? The ticket says \"orders-db, billing-cron\". They want telemetry and logs. It's an incident. The urgency: The ticket is PLATINUM, so high urgency. But we need to assign urgency 1-5. PLATINUM likely critical. So urgency 5. Sentiment: The body is neutral: \"Seeing elevated errors and alerts on orders-db, billing-cron. Please investigate telemetry and logs.\" No negative tone. So sentiment NEUTRAL. Frustration: 0.0? There's no frustration. So 0.0. Signals: \"orders-db\", \"billing-cron\", \"WAL volume\", \"disk full\", \"elevated errors\", \"alerts\", \"telemetry\", \"logs\". We can list short diagnostic keywords: \"orders-db\", \"billing-cron\", \"WAL volume\", \"disk full\", \"elevated errors\", \"alerts\". Tier: This is a production issue, but not hardware fault or third-party. It's a storage capacity issue. That might be considered MODERATE? The tier definitions: HARD: hardware faults, third-party outages, production outages, data loss, etc. MODERATE: service-level software or config incidents needing telemetry/logs. This is a disk full, which is a config or software issue. So MODERATE. Fault_type: SOFTWARE? Or CONFIG? The fault type categories: HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Disk full is a storage capacity issue, which is a config? The WAL volume is a config. So maybe CONFIG. But could also be SOFTWARE. I'd lean CONFIG because it's about disk usage. But the ticket says \"Orders DB WAL volume disk full\". That is a storage capacity issue. I'd classify as CONFIG. But maybe it's a software issue because the DB is writing logs. But the fault type is about the underlying cause. I'd choose CONFIG. Let's choose CONFIG. The signals: list of short diagnostic keywords. We'll include: \"orders-db\", \"billing-cron\", \"WAL volume\", \"disk full\", \"elevated errors\", \"alerts\". The rationale: \"Disk full on WAL volume indicates a storage capacity issue requiring investigation of logs and telemetry.\" Confidence: high, maybe 0.9. Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694213,
+  "id": "chatcmpl-82947676-6a47-4ed0-aeb0-0f381ca9b99a",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e23fc997ca",
+  "usage": {
+    "completion_time": 0.770103456,
+    "completion_tokens": 719,
+    "completion_tokens_details": {
+      "reasoning_tokens": 602
+    },
+    "prompt_time": 0.008114388,
+    "prompt_tokens": 857,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.154398947,
+    "total_time": 0.778217844,
+    "total_tokens": 1576
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvedt6e909r3k940vznqe8",
+    "seed": 1131219300
+  }
+}

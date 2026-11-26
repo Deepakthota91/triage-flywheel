@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"request_invoice_pdf\",\"urgency\":1,\"sla_class\":\"BRONZE\",\"fault_type\":\"UNKNOWN\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"invoice\",\"pdf\",\"download\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"User is requesting a PDF invoice, a standard documentation request.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Need PDF copy of last month's invoice\". It's a request for invoice PDF. This is documentation or how-to. Tier: LOW. Fault_type: UNKNOWN? It's not a fault. But we need to classify fault_type. According to schema, fault_type one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's not a fault, we can set UNKNOWN. Intent: \"request_invoice_pdf\" maybe. But we need concise snake_case. So \"request_invoice_pdf\". Urgency: 1? It's a low urgency request. SLA class: BRONZE. Sentiment: Neutral? The tone is neutral. No frustration. Frustration: 0.0. Signals: maybe \"invoice\", \"pdf\", \"download\". Tier: LOW. Confidence: high, maybe 0.95. Rationale: \"User is requesting a PDF invoice, a standard documentation request.\" That fits.\n\nCheck schema: all fields present. Ensure JSON is compact. Provide final JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694145,
+  "id": "chatcmpl-1c65d504-4301-48ac-bea3-e7e5db5749fd",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_92d51d08e5",
+  "usage": {
+    "completion_time": 0.327732645,
+    "completion_tokens": 299,
+    "completion_tokens_details": {
+      "reasoning_tokens": 209
+    },
+    "prompt_time": 0.091684888,
+    "prompt_tokens": 851,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.244427451,
+    "total_time": 0.419417533,
+    "total_tokens": 1150
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvcawzetx9t6ngzqzpcw8t",
+    "seed": 1994369446
+  }
+}

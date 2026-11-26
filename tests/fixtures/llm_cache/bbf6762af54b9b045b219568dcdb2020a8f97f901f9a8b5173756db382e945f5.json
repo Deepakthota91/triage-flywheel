@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"rotate_api_key\",\"urgency\":1,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"POSITIVE\",\"frustration\":0.1,\"signals\":[\"rotate_api_key\",\"production\",\"API_key\",\"downtime\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The ticket is a straightforward how-to request for rotating an API key with no reported outage or error, fitting a low-tier documentation scenario.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Intent: \"rotate_api_key\" maybe. Urgency: 1? It's a request for rotating API key, no outage. SLA BRONZE. Fault type: CONFIG? It's a configuration change. Sentiment: POSITIVE (thanks, appreciate). Frustration: low, maybe 0.1. Signals: \"rotate_api_key\", \"production\", \"API key\", \"downtime\". Tier: LOW (documentation, how-to). Confidence high, maybe 0.95. Rationale: It's a how-to request, no incident. Provide JSON. Ensure fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694146,
+  "id": "chatcmpl-381f1717-33a7-4565-85f0-0e151e6bfd94",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ed70b23331",
+  "usage": {
+    "completion_time": 0.280833441,
+    "completion_tokens": 259,
+    "completion_tokens_details": {
+      "reasoning_tokens": 149
+    },
+    "prompt_time": 0.038331543,
+    "prompt_tokens": 870,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.367796272,
+    "total_time": 0.319164984,
+    "total_tokens": 1129
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvccjnezxa0bm0k7mm50ws",
+    "seed": 1881259758
+  }
+}

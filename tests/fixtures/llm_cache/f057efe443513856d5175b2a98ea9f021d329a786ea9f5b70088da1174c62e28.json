@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"search_index_oom\",\"urgency\":5,\"sla_class\":\"BRONZE\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"oomkill\",\"memory_leak\",\"search_index\",\"errors\"],\"tier\":\"MODERATE\",\"confidence\":0.95,\"rationale\":\"The user reports a memory leak causing OOMKill loops in the search index, which is a software-level OOM issue requiring urgent attention.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Incident: Search index OOMKill loop due to memory leak\". It's a software issue: OOMKill loop due to memory leak. So fault_type: SOFTWARE. Urgency: 5? The user says \"Please fix this ASAP!\" and \"This is really hurting our users\". That indicates high urgency. But we need to decide urgency 1-5. Likely 5 (critical). Sentiment: NEGATIVE. Frustration: high, maybe 0.9. Signals: \"OOMKill\", \"memory leak\", \"search-index failing\", \"errors\". Tier: MODERATE? Let's see definitions: Tier definitions: LOW: documentation, how-to, billing/invoice, API key rotation, SAML/MFA/webhook/pagination. MODERATE: service-level software or config incidents (bad deploy, 500s, DB pool, expired TLS, queue backlog, OOM, DNS, rate limits, Redis evictions, JWT clock skew) needing telemetry/logs. HARD: HARDWARE faults, THIRD_PARTY outages, production outages, data loss, split-brain, security breaches. This is OOMKill loop due to memory leak. That is a software OOM. So MODERATE. SLA class: BRONZE. Intent: \"incident_report\" or \"software_issue\" or \"search_index_oom\". We need concise snake_case. Maybe \"search_index_oom\". That seems fine. Signals: list of short diagnostic keywords/signals found. We can include \"oomkill\", \"memory_leak\", \"search_index\", \"errors\". Frustration: 0.9. Confidence: maybe 0.95. Rationale: 1-2 sentence explanation. Let's produce JSON.\n\nCheck schema: All fields present. Intent string. Urgency integer 1-5. SLA class enum. Fault_type enum. Sentiment enum. Frustration number 0-1. Signals array of strings. Tier enum. Confidence number 0-1. Rationale string.\n\nWe need compact JSON. Let's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694193,
+  "id": "chatcmpl-8f32b648-61c9-43f6-8bae-2b91e809cf53",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a12402de73",
+  "usage": {
+    "completion_time": 0.750147215,
+    "completion_tokens": 541,
+    "completion_tokens_details": {
+      "reasoning_tokens": 426
+    },
+    "prompt_time": 0.032991069,
+    "prompt_tokens": 862,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.15470173,
+    "total_time": 0.783138284,
+    "total_tokens": 1403
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvdsrxe7x96m9bsb6et5x6",
+    "seed": 1334296124
+  }
+}

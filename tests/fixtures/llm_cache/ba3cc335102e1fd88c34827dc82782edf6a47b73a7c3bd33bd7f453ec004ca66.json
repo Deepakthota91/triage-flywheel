@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"tls_certificate_issue\",\"urgency\":4,\"sla_class\":\"GOLD\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.1,\"signals\":[\"tls\",\"handshake\",\"edge-proxy\",\"https\",\"certificate\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"TLS handshake failures on edge-proxy point to a TLS certificate configuration issue, requiring moderate investigation.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: urgent assistance with edge TLS certificate. HTTPS requests to edge-proxy failing handshake. Likely config issue: TLS cert expired or misconfigured. It's a service-level software or config incident. Tier: MODERATE. Fault_type: CONFIG (TLS cert). Sentiment: The tone is polite, \"thank you so much for your help!\" and \"please take a look when you have a moment?\" It's polite, not frustrated. So sentiment NEUTRAL or POSITIVE? It's polite, but not urgent? They say \"Kindly requesting urgent assistance\" but tone is polite. According to rules: Polite urgent requests are POSITIVE or NEUTRAL with low frustration. So sentiment NEUTRAL or POSITIVE. Frustration: low, maybe 0.1. Urgency: They say urgent assistance, but tone is polite. Urgency 3? But they say urgent. But we need to decide. The ticket says \"Kindly requesting urgent assistance\". So urgency 4? But we can set 4. But we need to consider that the tone is polite, so frustration low. Let's set urgency 4. SLA class GOLD. Intent: \"tls_certificate_issue\" or \"edge_tls_certificate_problem\". Use snake_case: \"tls_certificate_issue\". Signals: \"tls\", \"handshake\", \"edge-proxy\", \"https\", \"certificate\". Fault_type: CONFIG. Tier: MODERATE. Confidence: high, maybe 0.9. Rationale: \"TLS handshake failures on edge-proxy indicate a TLS certificate configuration issue, requiring moderate investigation.\" Sentiment: NEUTRAL. Frustration: 0.1. Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692259,
+  "id": "chatcmpl-fd5f48cd-3a3a-46a3-b1d6-844d78de3bc1",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_bb6a356524",
+  "usage": {
+    "completion_time": 0.521904252,
+    "completion_tokens": 460,
+    "completion_tokens_details": {
+      "reasoning_tokens": 355
+    },
+    "prompt_time": 0.006997523,
+    "prompt_tokens": 857,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.366927965,
+    "total_time": 0.528901775,
+    "total_tokens": 1317
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsjs0te71acsn92gn1pg25",
+    "seed": 1417030210
+  }
+}

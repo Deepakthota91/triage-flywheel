@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"nic_link_flap\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"HARDWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"link flapping\",\"physical NIC\",\"edge-proxy\",\"rack switch\",\"production outage\",\"transactions lost\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"Hardware NIC link flapping causing production outage and transaction loss, urgent escalation needed.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Physical NIC link flapping on edge-proxy rack switch\". It's a hardware fault: NIC link flapping. It's a production outage, urgent. SLA class PLATINUM. Intent: likely \"hardware_issue\" or \"network_issue\". Use concise snake_case. Maybe \"hardware_nic_link_flap\". But we need concise. \"nic_link_flap\" or \"hardware_nic_issue\". Let's choose \"nic_link_flap\". Urgency: 5 (critical). Sentiment: Negative. Frustration: high, maybe 0.9. Signals: \"link flapping\", \"physical NIC\", \"edge-proxy\", \"rack switch\", \"production outage\", \"transactions lost\". Tier: HARD (hardware fault). Confidence: high, maybe 0.95. Rationale: 1-2 sentences.\n\nCheck schema: all fields present. Ensure JSON is compact. Provide only JSON.\n\nLet's craft:\n\n{\n \"intent\":\"nic_link_flap\",\n \"urgency\":5,\n \"sla_class\":\"PLATINUM\",\n \"fault_type\":\"HARDWARE\",\n \"sentiment\":\"NEGATIVE\",\n \"frustration\":0.9,\n \"signals\":[\"link flapping\",\"physical NIC\",\"edge-proxy\",\"rack switch\",\"production outage\",\"transactions lost\"],\n \"tier\":\"HARD\",\n \"confidence\":0.95,\n \"rationale\":\"Hardware NIC link flapping causing production outage and transaction loss, urgent escalation needed.\"\n}\n\nCheck fields: all present. Ensure numbers are correct. Frustration 0.9 within 0-1. Confidence 0.95. Good.\n\nReturn JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694250,
+  "id": "chatcmpl-4514f576-77c7-40dc-881c-f5232f004176",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_63473661d7",
+  "usage": {
+    "completion_time": 0.522515043,
+    "completion_tokens": 477,
+    "completion_tokens_details": {
+      "reasoning_tokens": 365
+    },
+    "prompt_time": 0.053137097,
+    "prompt_tokens": 871,
+    "queue_time": 0.303623521,
+    "total_time": 0.57565214,
+    "total_tokens": 1348
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvfhvnegebs7mtwtjxj0pa",
+    "seed": 1316535125
+  }
+}

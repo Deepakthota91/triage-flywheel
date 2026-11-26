@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"nic_link_flapping\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"HARDWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.8,\"signals\":[\"nic_link_flapping\",\"edge_proxy\",\"rack_switch\",\"production_outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage due to NIC link flapping, indicating a hardware fault that requires immediate escalation.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Physical NIC link flapping on edge-proxy rack switch\". It's a hardware issue. Urgency: 5 (critical). SLA class: PLATINUM. Fault_type: HARDWARE. Sentiment: negative? The tone: \"URGENT P1: Physical NIC link flapping on edge-proxy rack switch. Production outage affecting edge-proxy. Fault indicators suggest hardware issue. Need immediate escalation.\" It's urgent, but not necessarily sarcastic. It's negative because it's a production outage. So sentiment NEGATIVE. Frustration: high, maybe 0.8. Signals: \"NIC link flapping\", \"edge-proxy\", \"rack switch\", \"production outage\". Tier: HARD (hardware fault). Confidence: high, maybe 0.95. Intent: \"physical_nic_link_flapping\" or \"hardware_failure\". Use concise snake_case. Let's choose \"hardware_failure\". Or \"nic_link_flapping\". The intent should be concise snake_case. \"nic_link_flapping\" seems good. Or \"hardware_failure\". The subject says \"Physical NIC link flapping\". So \"nic_link_flapping\" is appropriate.\n\nSignals: list of short diagnostic keywords/signals found. We can include \"nic_link_flapping\", \"edge_proxy\", \"rack_switch\", \"production_outage\". Maybe also \"hardware_issue\". But signals should be short diagnostic keywords. Let's include: \"nic_link_flapping\", \"edge_proxy\", \"rack_switch\", \"production_outage\". That seems fine.\n\nNow produce JSON. Ensure it's compact. All fields present. Let's produce.\n\nCheck schema: All fields present. Intent string. Urgency integer 1-5. SLA class enum. Fault_type enum. Sentiment enum. Frustration number 0-1. Signals array of strings. Tier enum. Confidence number 0-1. Rationale string.\n\nLet's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692354,
+  "id": "chatcmpl-2b50b2b0-6069-434e-9619-40bdbc7deea2",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_976a85d17a",
+  "usage": {
+    "completion_time": 0.578027922,
+    "completion_tokens": 530,
+    "completion_tokens_details": {
+      "reasoning_tokens": 417
+    },
+    "prompt_time": 0.043112548,
+    "prompt_tokens": 843,
+    "queue_time": 0.255387201,
+    "total_time": 0.62114047,
+    "total_tokens": 1373
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsnpcxejk8gmfp65dbrv46",
+    "seed": 1495502716
+  }
+}

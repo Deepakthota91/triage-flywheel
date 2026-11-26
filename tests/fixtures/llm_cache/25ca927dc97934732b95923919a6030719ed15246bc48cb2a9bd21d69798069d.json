@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"stripe_api_outage\",\"urgency\":5,\"sla_class\":\"PLATINUM\",\"fault_type\":\"THIRD_PARTY\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.8,\"signals\":[\"payment-worker\",\"billing-cron\",\"stripe\",\"api\",\"outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a production outage caused by a third\u2011party Stripe API failure, requiring immediate escalation. The tone is urgent and negative, indicating high frustration and a critical incident.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: Third-party Stripe payment API outage\". So intent: likely \"third_party_outage\" or \"stripe_api_outage\". Use concise snake_case. Let's choose \"stripe_api_outage\". Urgency: 5 (critical). SLA class: PLATINUM. Fault type: THIRD_PARTY. Sentiment: negative? The tone: \"URGENT P1: Third-party Stripe payment API outage\" - it's urgent, but not necessarily negative tone? The body: \"Production outage affecting payment-worker, billing-cron. Fault indicators suggest third_party issue. Need immediate escalation.\" It's a request for help, but it's urgent. The sentiment: likely NEGATIVE because it's an outage. But the guidelines: \"Polite urgent requests ... are POSITIVE or NEUTRAL with low frustration\". This is not polite, it's just a statement. So negative. Frustration: high, maybe 0.8. Signals: \"payment-worker\", \"billing-cron\", \"stripe\", \"api\", \"outage\". Tier: HARD (third-party outage). Confidence: high, maybe 0.95. Rationale: 1-2 sentences.\n\nLet's produce JSON. Ensure valid JSON. Use compact formatting.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692396,
+  "id": "chatcmpl-627e84ab-53f5-4907-b927-a6ab3e4c5039",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e99e93f2ac",
+  "usage": {
+    "completion_time": 0.483693852,
+    "completion_tokens": 408,
+    "completion_tokens_details": {
+      "reasoning_tokens": 282
+    },
+    "prompt_time": 0.008053387,
+    "prompt_tokens": 842,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.052146063,
+    "total_time": 0.491747239,
+    "total_tokens": 1250
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bspzq2eepr7a6crhxm7q57",
+    "seed": 394008010
+  }
+}

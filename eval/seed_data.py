@@ -258,11 +258,16 @@ def build_tickets_and_profiles(
             urgency = 2
         else:
             tmpl = LOW_TEMPLATES[i % len(LOW_TEMPLATES)]
+            is_pos = i % 3 == 0
             subj = tmpl["subject"]
-            body = tmpl["body"]
+            body = (
+                f"Hi team, thanks for the great product! {tmpl['body']} Appreciate the help!"
+                if is_pos
+                else tmpl["body"]
+            )
             intent = tmpl["intent"]
-            sentiment = "NEUTRAL" if i % 3 != 0 else "POSITIVE"
-            frustration = 0.10 if sentiment == "NEUTRAL" else 0.05
+            sentiment = "POSITIVE" if is_pos else "NEUTRAL"
+            frustration = 0.05 if is_pos else 0.10
             nuance = "standard"
             rc_id = tmpl["root_cause_id"]
             fix = tmpl["acceptable_fix"]
@@ -331,13 +336,19 @@ def build_tickets_and_profiles(
             is_repeat = True
             urgency = 4
         else:
+            is_neg = i % 2 == 0
             subj = f"Incident: {scen.title}"
             body = (
-                f"Seeing elevated errors and alerts on {', '.join(scen.affected_services)}. "
-                "Please investigate telemetry and logs."
+                f"This is really hurting our users — {', '.join(scen.affected_services)} "
+                "has been failing and throwing errors. Please fix this ASAP!"
+                if is_neg
+                else (
+                    f"Seeing elevated errors and alerts on {', '.join(scen.affected_services)}. "
+                    "Please investigate telemetry and logs."
+                )
             )
-            sentiment = "NEGATIVE" if i % 2 == 0 else "NEUTRAL"
-            frustration = 0.60 if sentiment == "NEGATIVE" else 0.25
+            sentiment = "NEGATIVE" if is_neg else "NEUTRAL"
+            frustration = 0.65 if is_neg else 0.25
             nuance = "standard"
             urgency = 3 + (i % 2)
 
@@ -400,8 +411,9 @@ def build_tickets_and_profiles(
                 "sla_class": cust["sla_class"],
                 "subject": f"URGENT P1: {scen.title}",
                 "body": (
-                    f"Production outage affecting {', '.join(scen.affected_services)}. "
-                    f"Fault indicators suggest {scen.fault_type.lower()} issue. Need immediate escalation."
+                    f"Unacceptable production outage affecting {', '.join(scen.affected_services)}! "
+                    f"Fault indicators suggest {scen.fault_type.lower()} issue. We are losing "
+                    "transactions and need immediate escalation!"
                 ),
                 "channel": "pager",
                 "created_at": (BASE_TIME + timedelta(minutes=idx * 3)).isoformat(),

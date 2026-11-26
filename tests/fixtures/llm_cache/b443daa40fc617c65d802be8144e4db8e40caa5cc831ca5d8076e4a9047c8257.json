@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"api_gateway_rate_limit_config_issue\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.8,\"signals\":[\"rate_limit\",\"api_gateway\",\"errors\",\"failing\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"The ticket reports an overly strict API gateway rate limit causing failures, a config issue that requires investigation and telemetry, fitting a moderate tier.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Incident: Overly strict API gateway rate limit config\". It's an API gateway rate limit config issue. That is a service-level software or config incident. Tier: MODERATE. Fault type: CONFIG? Or SOFTWARE? Rate limit config is config. So fault_type: CONFIG. Sentiment: Negative. Frustration: high? The tone: \"This is really hurting our users \u2014 api-gateway has been failing and throwing errors. Please fix this ASAP!\" It's urgent. So frustration maybe 0.8. Urgency: 5? They say ASAP. So urgency 5. SLA class: GOLD. Intent: \"api_gateway_rate_limit_issue\" or \"rate_limit_config_issue\". Use snake_case. Let's pick \"api_gateway_rate_limit_config_issue\". Signals: \"rate_limit\", \"api_gateway\", \"errors\", \"failing\". Tier: MODERATE. Confidence: maybe 0.9. Rationale: \"The ticket describes a rate limit configuration causing API failures, which is a config issue requiring telemetry, fitting a moderate tier.\" Ensure JSON valid. Let's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694207,
+  "id": "chatcmpl-75596a39-d591-4054-a607-2d94b8e8be34",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_3023a70d60",
+  "usage": {
+    "completion_time": 0.3620874,
+    "completion_tokens": 342,
+    "completion_tokens_details": {
+      "reasoning_tokens": 229
+    },
+    "prompt_time": 1.10181366,
+    "prompt_tokens": 859,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.255483455,
+    "total_time": 1.46390106,
+    "total_tokens": 1201
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bve6jnehgrtc5darzamwmd",
+    "seed": 1006313631
+  }
+}

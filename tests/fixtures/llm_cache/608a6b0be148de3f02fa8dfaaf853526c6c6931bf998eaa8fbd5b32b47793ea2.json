@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"db_replication_split_brain\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"split-brain\",\"db replication\",\"data loss\",\"orders-db\",\"checkout-service\",\"payment-worker\",\"production outage\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"The ticket reports a multi-region DB replication split-brain causing data loss and transaction loss, a production outage that qualifies as a HARD tier incident. The tone is negative and highly frustrated, with urgency 5 and GOLD SLA.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"URGENT P1: Multi-region DB replication split-brain with potential data loss\". It's a production outage affecting orders-db, checkout-service, payment-worker. Fault indicators suggest software issue. They are losing transactions and need immediate escalation.\n\nWe need to fill fields:\n\nintent: concise snake_case intent identifier. Likely \"db_replication_split_brain\" or \"production_outage\". Let's choose \"db_replication_split_brain\".\n\nurgency: integer 1-5. They say URGENT P1. So urgency 5.\n\nsla_class: GOLD.\n\nfault_type: one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. They say fault indicators suggest software issue. But it's a split-brain in multi-region DB replication. That could be a software issue or config. But they say software issue. So SOFTWARE.\n\nsentiment: NEGATIVE, NEUTRAL, POSITIVE. They are upset: \"Unacceptable production outage affecting orders-db, checkout-service, payment-worker! Fault indicators suggest software issue. We are losing transactions and need immediate escalation!\" So NEGATIVE.\n\nfrustration: float 0.0 to 1.0. They are frustrated. Likely high frustration, maybe 0.9.\n\nsignals: list of short diagnostic keywords/signals found. We can include \"split-brain\", \"multi-region\", \"db replication\", \"data loss\", \"orders-db\", \"checkout-service\", \"payment-worker\", \"production outage\", \"transactions lost\". But signals should be short diagnostic keywords. Let's pick: [\"split-brain\", \"db replication\", \"data loss\", \"orders-db\", \"checkout-service\", \"payment-worker\", \"production outage\"].\n\ntier: LOW, MODERATE, HARD. According to definitions: HARD: HARDWARE faults, THIRD_PARTY outages, or production outages, data loss, split-brain, security breaches. So HARD.\n\nconfidence: float 0.0 to 1.0. We are fairly confident. Maybe 0.95.\n\nrationale: 1-2 sentence explanation. Something like: \"The ticket describes a multi-region DB replication split-brain causing data loss and transaction loss, which is a production outage and data integrity issue, qualifying as a HARD tier incident. The tone is negative and highly frustrated, with urgency 5 and GOLD SLA.\"\n\nCheck JSON schema: all fields present. Ensure no extra fields. Use compact JSON formatting. Ensure no trailing commas. Let's produce.\n\nCheck fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale. All present.\n\nNow produce JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694245,
+  "id": "chatcmpl-7e5e79d7-85be-4fa6-b1a3-9f3ee52e9337",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_75c733514d",
+  "usage": {
+    "completion_time": 0.787075196,
+    "completion_tokens": 682,
+    "completion_tokens_details": {
+      "reasoning_tokens": 540
+    },
+    "prompt_time": 0.008054601,
+    "prompt_tokens": 873,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.153845576,
+    "total_time": 0.795129797,
+    "total_tokens": 1555
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvfchveevbxsv4egmr4xcc",
+    "seed": 1340446313
+  }
+}

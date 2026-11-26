@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"redis_eviction_issue\",\"urgency\":5,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"redis\",\"maxmemory\",\"eviction\",\"session drops\",\"auth-service\",\"errors\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"The ticket reports a Redis maxmemory eviction storm causing session drops, a moderate config/software incident, and the tone is negative with high frustration.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: Redis maxmemory eviction storm causing session drops. It's a service-level software or config incident. Tier: MODERATE. Fault type: SOFTWARE? Actually Redis eviction is a config issue or software. Could be CONFIG. But it's a software issue. The classification says: service-level software or config incidents needing telemetry/logs. So fault_type could be SOFTWARE or CONFIG. Which is more appropriate? The ticket says \"Redis maxmemory eviction storm causing session drops\". That is a config issue: maxmemory eviction policy. So fault_type: CONFIG. But could also be SOFTWARE. The schema says one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. I'd choose CONFIG. Urgency: 5? The user says \"Please fix this ASAP!\" and \"This is really hurting our users\". So urgency 5. Sentiment: NEGATIVE. Frustration: high. Maybe 0.9. Signals: [\"redis\", \"maxmemory\", \"eviction\", \"session drops\", \"auth-service\", \"errors\"]. Tier: MODERATE. Confidence: maybe 0.9. Rationale: \"The ticket describes a Redis eviction issue causing user session drops, which is a moderate-level config/software incident requiring logs, and the tone is negative with high frustration.\" Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694220,
+  "id": "chatcmpl-9e757f61-5dfd-49a4-908b-557799110813",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_1d46a73b8b",
+  "usage": {
+    "completion_time": 0.446384717,
+    "completion_tokens": 396,
+    "completion_tokens_details": {
+      "reasoning_tokens": 278
+    },
+    "prompt_time": 0.008031959,
+    "prompt_tokens": 863,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "queue_time": 0.36966897,
+    "total_time": 0.454416676,
+    "total_tokens": 1259
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvem0nerzshc0s807ep4kx",
+    "seed": 1726439899
+  }
+}

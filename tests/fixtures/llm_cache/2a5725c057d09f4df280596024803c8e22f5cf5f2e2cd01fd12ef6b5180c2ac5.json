@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"mfa_recovery\",\"urgency\":3,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"mfa\",\"locked_out\",\"phone_replaced\"],\"tier\":\"LOW\",\"confidence\":0.9,\"rationale\":\"User lost MFA phone and cannot sign in; this is a configuration issue related to MFA, fitting the LOW tier for MFA-related problems.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Locked out after losing MFA phone\". So issue: MFA lost, cannot sign in. This is a config or software? It's a security issue but likely config: MFA device lost. It's a user authentication issue. Not hardware fault, not third party, not software bug. It's a config issue: lost MFA phone. So fault_type: CONFIG. Intent: \"mfa_recovery\" maybe. But we need concise snake_case. Could be \"mfa_recovery\" or \"lost_mfa_phone\". Let's choose \"mfa_recovery\". Urgency: The user is locked out, but SLA is BRONZE. But urgency likely 3? They can't sign in. But it's not critical? Could be 3. Sentiment: The body is neutral. No frustration expressed. So sentiment NEUTRAL. Frustration: 0.0. Signals: \"mfa\", \"locked_out\", \"phone_replaced\". Tier: MODERATE? Actually it's a config issue. Tier definitions: LOW: documentation, how-to, billing/invoice, API key rotation, SAML/MFA/webhook/pagination. Wait, MFA is listed under LOW. So tier is LOW. So we set tier LOW. Confidence: high, maybe 0.9. Rationale: \"User lost MFA phone, needs recovery steps; classified as config issue under MFA, low tier.\" Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692228,
+  "id": "chatcmpl-ccb9b60a-aabd-4ff4-a92c-f84d5e04abf3",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_92d51d08e5",
+  "usage": {
+    "completion_time": 0.436182487,
+    "completion_tokens": 411,
+    "completion_tokens_details": {
+      "reasoning_tokens": 301
+    },
+    "prompt_time": 0.043967859,
+    "prompt_tokens": 830,
+    "queue_time": 0.256036828,
+    "total_time": 0.480150346,
+    "total_tokens": 1241
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bshtyner6bn27g3cn2rkew",
+    "seed": 871287617
+  }
+}

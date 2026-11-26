@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"hardware_fault\",\"urgency\":5,\"sla_class\":\"GOLD\",\"fault_type\":\"HARDWARE\",\"sentiment\":\"NEGATIVE\",\"frustration\":0.9,\"signals\":[\"nvme_raid_controller\",\"orders_db_host\",\"hardware_fault\",\"production_outage\",\"losing_transactions\"],\"tier\":\"HARD\",\"confidence\":0.95,\"rationale\":\"Hardware fault on NVMe RAID controller causing production outage and transaction loss, requiring immediate escalation.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"URGENT P1: NVMe RAID controller hardware fault on orders-db host\". It's a hardware fault, production outage, losing transactions. So tier HARD. Fault_type HARDWARE. Urgency: 5 (critical). SLA class: GOLD. Sentiment: NEGATIVE (complaint). Frustration: high, maybe 0.9. Signals: \"NVMe RAID controller\", \"orders-db host\", \"hardware fault\", \"production outage\", \"losing transactions\". Intent: maybe \"hardware_fault\" or \"production_outage\". Use concise snake_case. Let's choose \"hardware_fault\". Or \"production_outage\". The subject says \"NVMe RAID controller hardware fault\". So intent: \"hardware_fault\". Signals list: maybe \"nvme_raid_controller\", \"orders_db_host\", \"hardware_fault\", \"production_outage\", \"losing_transactions\". Confidence: high, maybe 0.95.\n\nRationale: \"Hardware fault causing production outage, high urgency, negative sentiment, high frustration.\" Provide 1-2 sentences.\n\nCheck schema: all fields present. Use compact JSON. Ensure no trailing commas. Provide only JSON.\n\nLet's craft.\n\nFields:\n\nintent: \"hardware_fault\"\nurgency: 5\nsla_class: \"GOLD\"\nfault_type: \"HARDWARE\"\nsentiment: \"NEGATIVE\"\nfrustration: 0.9\nsignals: [\"nvme_raid_controller\",\"orders_db_host\",\"hardware_fault\",\"production_outage\",\"losing_transactions\"]\ntier: \"HARD\"\nconfidence: 0.95\nrationale: \"Hardware fault on NVMe RAID controller causing production outage and transaction loss, requiring immediate escalation.\"\n\nCheck types: frustration float 0-1. Good. signals array of strings. All good.\n\nReturn JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694280,
+  "id": "chatcmpl-c6bed6fc-2d19-48ce-ba74-75d61fca5e79",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a4315eb300",
+  "usage": {
+    "completion_time": 0.533289547,
+    "completion_tokens": 498,
+    "completion_tokens_details": {
+      "reasoning_tokens": 394
+    },
+    "prompt_time": 0.147991743,
+    "prompt_tokens": 866,
+    "queue_time": 0.330192096,
+    "total_time": 0.68128129,
+    "total_tokens": 1364
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvgf14ey393p2e79wqkd56",
+    "seed": 1953501016
+  }
+}

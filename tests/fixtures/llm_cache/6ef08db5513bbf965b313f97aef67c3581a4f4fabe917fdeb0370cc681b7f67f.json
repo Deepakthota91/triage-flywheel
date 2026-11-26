@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"investigate_search_index_oomkill\",\"urgency\":3,\"sla_class\":\"BRONZE\",\"fault_type\":\"SOFTWARE\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.2,\"signals\":[\"OOMKill\",\"memory_leak\",\"search-index\",\"telemetry\",\"logs\"],\"tier\":\"MODERATE\",\"confidence\":0.9,\"rationale\":\"The ticket reports an OOMKill loop on the search index due to a memory leak, indicating a software issue that requires telemetry and logs investigation. The tone is neutral and polite, so frustration is low.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Incident: Search index OOMKill loop due to memory leak\". So it's a service-level software or config incident? OOMKill loop due to memory leak is a software issue. Tier: MODERATE (service-level software or config incidents). Fault_type: SOFTWARE. Sentiment: The body says \"Seeing elevated errors and alerts on search-index. Please investigate telemetry and logs.\" Tone is neutral, polite. So sentiment NEUTRAL. Frustration: low, maybe 0.2. Signals: \"OOMKill\", \"memory leak\", \"search-index\", \"telemetry\", \"logs\". Urgency: The subject says \"Incident\". But SLA is BRONZE. Usually urgency 3? But we can set urgency 3. But maybe 4? The ticket is urgent but not critical. Let's set urgency 3. Confidence: 0.9. Intent: \"investigate_telemetry_and_logs\" or \"search_index_oomkill\". Use concise snake_case: \"investigate_search_index_oomkill\". Let's do that. Ensure JSON valid.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795692271,
+  "id": "chatcmpl-4797fb54-66b7-45f8-96f7-74b27cd4b326",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_3023a70d60",
+  "usage": {
+    "completion_time": 0.381634054,
+    "completion_tokens": 361,
+    "completion_tokens_details": {
+      "reasoning_tokens": 226
+    },
+    "prompt_time": 0.147693689,
+    "prompt_tokens": 835,
+    "queue_time": 0.264072988,
+    "total_time": 0.529327743,
+    "total_tokens": 1196
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bsk574eggv45rptn3ceag5",
+    "seed": 1190405412
+  }
+}

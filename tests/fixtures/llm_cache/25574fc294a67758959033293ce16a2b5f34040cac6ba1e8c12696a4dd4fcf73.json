@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"mfa_recovery\",\"urgency\":3,\"sla_class\":\"BRONZE\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"mfa\",\"lost phone\",\"2fa\",\"locked out\"],\"tier\":\"LOW\",\"confidence\":0.9,\"rationale\":\"Engineer cannot sign in due to lost MFA phone, a user-side MFA recovery issue classified as a low-tier configuration problem with neutral sentiment.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields: intent, urgency, sla_class, fault_type, sentiment, frustration, signals, tier, confidence, rationale.\n\nTicket: \"Locked out after losing MFA phone\". SLA Class: BRONZE. Subject: \"Locked out after losing MFA phone\". Body: \"One of our engineers replaced their phone and cannot sign in with 2FA.\"\n\nWe need to determine intent: likely \"mfa_recovery\" or \"locked_out_mfa\". But we need concise snake_case. Maybe \"mfa_recovery\" or \"locked_out_mfa\". Let's choose \"mfa_recovery\".\n\nUrgency: The ticket is about losing MFA phone, can't sign in. For a BRONZE SLA, but urgency likely 3? But we need to gauge urgency. It's a login issue, but not a critical outage. Could be 3. But maybe 4? Let's think: The engineer cannot sign in, but maybe they can use backup codes? The ticket says cannot sign in with 2FA. That is a moderate issue. For a Bronze SLA, maybe urgency 3. Let's set urgency 3.\n\nSLA class: BRONZE.\n\nFault type: This is a configuration or user error? It's a user lost MFA phone. It's a config issue? It's a user side. But the system can't sign in because MFA device lost. That is a config or user error. But we can classify as CONFIG. Because it's about MFA config. So fault_type: CONFIG.\n\nSentiment: The tone is neutral. The body: \"One of our engineers replaced their phone and cannot sign in with 2FA.\" No negative or positive. So sentiment: NEUTRAL.\n\nFrustration: The tone is neutral, no frustration. So frustration 0.0.\n\nSignals: We need list of diagnostic keywords/signals found. We can include \"mfa\", \"lost phone\", \"2fa\", \"locked out\". So signals: [\"mfa\", \"lost phone\", \"2fa\", \"locked out\"].\n\nTier: This is a config issue, not hardware or third party. So tier: MODERATE? Wait, tier definitions: LOW: documentation, how-to, billing/invoice, API key rotation, SAML/MFA/webhook/pagination. Actually, \"SAML/MFA/webhook/pagination\" is in LOW. So this is an MFA issue. So tier: LOW. Because it's a how-to or documentation type. So tier: LOW.\n\nConfidence: We are fairly confident. Let's set 0.9.\n\nRationale: Provide 1-2 sentence explanation. Something like: \"The engineer cannot sign in due to lost MFA phone, which is a user-side MFA recovery issue, classified as a low-tier configuration problem with neutral sentiment.\" We'll keep it short.\n\nCheck JSON schema: All fields present. Ensure values match types. Intent: string. Urgency: integer 1-5. SLA class: enum. Fault type: enum. Sentiment: enum. Frustration: number 0-1. Signals: array of strings. Tier: enum. Confidence: number 0-1. Rationale: string.\n\nWe need to ensure JSON is compact. Provide final JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694143,
+  "id": "chatcmpl-731ec556-810c-4447-a255-ce215c841d3b",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ef00694abe",
+  "usage": {
+    "completion_time": 0.81536749,
+    "completion_tokens": 771,
+    "completion_tokens_details": {
+      "reasoning_tokens": 659
+    },
+    "prompt_time": 0.125113453,
+    "prompt_tokens": 851,
+    "queue_time": 0.288533306,
+    "total_time": 0.940480943,
+    "total_tokens": 1622
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvc8hveq4azykbfvvy3e0t",
+    "seed": 163065330
+  }
+}

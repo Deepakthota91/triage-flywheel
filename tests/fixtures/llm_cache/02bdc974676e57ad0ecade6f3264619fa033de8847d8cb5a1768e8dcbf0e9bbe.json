@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"intent\":\"upload_saml_metadata\",\"urgency\":1,\"sla_class\":\"SILVER\",\"fault_type\":\"CONFIG\",\"sentiment\":\"NEUTRAL\",\"frustration\":0.0,\"signals\":[\"saml\",\"metadata\",\"upload\",\"acs_url\",\"nameid_format\"],\"tier\":\"LOW\",\"confidence\":0.95,\"rationale\":\"The ticket is a straightforward request for documentation on uploading SAML metadata and retrieving ACS URL and NameID format, indicating a low\u2011urgency, configuration\u2011related inquiry.\"}",
+        "function_call": null,
+        "reasoning": "We need to classify. Ticket: \"Where do I upload SAML metadata XML? Setting up Okta SAML SSO and need the ACS URL and NameID format.\" It's a question about SAML metadata upload. This is documentation/how-to. Tier: LOW. Intent: likely \"upload_saml_metadata\" or \"saml_metadata_upload\". Use concise snake_case. Let's pick \"upload_saml_metadata\". Urgency: likely low, maybe 1. SLA class: SILVER. Fault_type: CONFIG? Actually it's a question about configuration. But it's not a fault. Could be CONFIG. But maybe UNKNOWN? The schema expects one of HARDWARE, THIRD_PARTY, SOFTWARE, CONFIG, UNKNOWN. Since it's a configuration question, we can set CONFIG. Sentiment: neutral. Frustration: 0.0. Signals: maybe \"saml\", \"metadata\", \"upload\", \"acs_url\", \"nameid_format\". Tier: LOW. Confidence: high, maybe 0.95. Rationale: It's a documentation request about SAML metadata upload, no incident. Let's produce JSON. Ensure all fields present. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795694147,
+  "id": "chatcmpl-9cfe3874-9d9f-4d0a-997a-2db9f71562dd",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_feb9b278f1",
+  "usage": {
+    "completion_time": 0.381951907,
+    "completion_tokens": 355,
+    "completion_tokens_details": {
+      "reasoning_tokens": 234
+    },
+    "prompt_time": 0.032677329,
+    "prompt_tokens": 854,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.317355907,
+    "total_time": 0.414629236,
+    "total_tokens": 1209
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bvcdkxek2vqwgmmpm5yecz",
+    "seed": 393518138
+  }
+}
