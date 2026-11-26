@@ -29,7 +29,12 @@ Multi-tenant autonomous tiered incident triage, grounded RAG, bounded LangGraph 
    ```bash
    make eval
    ```
-5. **Start the Next.js dashboard & public website:**
+5. **Run the scripted 3-tier + flywheel demo & seed demo agencies:**
+   ```bash
+   make demo
+   make seed-tenants
+   ```
+6. **Start the Next.js dashboard & public website:**
    ```bash
    cd dashboard && npm install && npm run dev
    # Open http://localhost:3000
