@@ -6,11 +6,20 @@
 - [x] Phase 2: Triage Engine (90.0% routing accuracy, 100.0% sentiment accuracy on 30 stratified tickets; all override & VADER tests green)
 - [x] Phase 3: Low-Tier RAG + Claim–Evidence Layer (100% Low-tier accuracy on 12 tickets, 0 uncited, 3/3 adversarial escalated, 10/10 bad quotes caught)
 - [x] Phase 4: Moderate-Tier Agent Loop (90.0% root-cause accuracy on 10 scenarios; safety, bounds, plateau, stage-subset, dedup, & pause/resume tests green)
-- [ ] Phase 5: HITL Escalation
+- [x] Phase 5: HITL Escalation (all 7 stop reasons pass validator; SLA queue & claim/resolve API green; live context_score=1.0, transfer=1.90s)
 - [ ] Phase 6: Learning Flywheel
 - [ ] Phase 7: Dashboard
 - [ ] Phase 8: Benchmark and Report
 - [ ] Phase 9: Hardening and Docs
+
+---
+
+## Phase 5 Plan: HITL Escalation
+1. Add `Escalation`, `Resolution`, and `HandoffMetric` models + migration `0005_hitl_tables.py`.
+2. Implement `backend/core/hitl/`: `EscalationPacket` schema + strict completeness validator (`schemas.py`), LLM/deterministic packet + DRAFT remediation builder (`builder.py`), and cross-family `context_judge` + handoff metrics (`metrics.py`).
+3. Implement SLA-sorted HITL queue (`queue.py`) with alert-fatigue cap and REST endpoints (`GET /escalations`, `POST /escalations/{id}/claim`, `POST /escalations/{id}/resolve`) in `backend/app/api/escalations.py`.
+4. Test escalation from all 7 stop reasons, validator completeness, claim/resolve, and context-preservation judge (> 0.90, transfer < 15s).
+5. Verify `make test && make lint` + live judge check and commit.
 
 ---
 

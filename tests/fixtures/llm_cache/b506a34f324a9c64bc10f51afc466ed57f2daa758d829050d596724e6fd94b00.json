@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"incident_summary\":\"Checkout service returned 500 errors on /v1/checkout after deploying v2.14.3 in us-east-1. The issue impacts all checkout flows, causing transaction failures. Customer confirmed region. Initial hypothesis points to a NullPointerException in the new TaxCalculator component introduced in v2.14.3. Logs have been collected for further analysis.\",\"ordered_steps\":[\"Inspect the checkout-service logs for stack traces referencing TaxCalculator to confirm the NPE hypothesis\",\"Reproduce the failure in a staging environment using the v2.14.3 build to isolate the code path\",\"If the NPE is confirmed, initiate a rollback to the last stable version (v2.14.2) via the deployment pipeline\",\"After rollback, run synthetic checkout tests and monitor production metrics for error rate reduction\"],\"risk_notes\":\"Rollback may re\u2011introduce fixes or feature flags present only in v2.14.3; ensure any downstream data migrations are reversible and communicate potential temporary loss of new functionality to stakeholders.\",\"rollback\":\"Execute the CI/CD rollback command for checkout-service (e.g., `deploy rollback checkout-service v2.14.2 --region us-east-1`). Verify the service reaches READY state, run health checks, and confirm 200 responses on /v1/checkout before closing the incident.\"}",
+        "function_call": null,
+        "reasoning": "We need to produce JSON with fields incident_summary, ordered_steps (array of 2-4 strings), risk_notes, rollback. Must be compact (no pretty). Must be valid per schema.\n\nWe need to synthesize from given incident data. Provide concise summary <=120 words.\n\nOrdered steps: safe human remediation steps (draft only). Provide 2-4 steps.\n\nRisk notes: brief risk note.\n\nRollback: explicit rollback plan.\n\nLet's craft.\n\nIncident summary: \"Checkout service returning 500 errors on /v1/checkout after deployment v2.14.3. Affected service: checkout-service in us-east-1. Customer sees failures. Hypothesis: NullPointerException in TaxCalculator introduced in v2.14.3. Logs collected.\"\n\nOrdered steps: maybe 1) Verify logs for NPE, 2) Reproduce in staging, 3) If confirmed, roll back to v2.14.2, 4) Monitor.\n\nRisk notes: Rolling back may affect other bug fixes, but safe.\n\nRollback: steps to revert deployment using CI/CD, e.g., run rollback command, verify health.\n\nMake sure JSON compact, no line breaks.\n\nLet's produce.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795697285,
+  "id": "chatcmpl-ca24b5bb-56bc-4ab7-8553-723b6841d53e",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_803c0ba83d",
+  "usage": {
+    "completion_time": 1.10039357,
+    "completion_tokens": 524,
+    "completion_tokens_details": {
+      "reasoning_tokens": 241
+    },
+    "prompt_time": 0.040368852,
+    "prompt_tokens": 614,
+    "queue_time": 0.382826574,
+    "total_time": 1.1407624219999999,
+    "total_tokens": 1138
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8byc52we6krkksr8h0xrdv7",
+    "seed": 500437838
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n\"score\": 1.0,\n\"missing_facts\": [],\n\"rationale\": \"The escalation packet fully preserves all key facts from the trace. The symptom (Checkout 500s after v2.14.3) is detailed in the incident_summary. The hypothesis (TaxCalculator NPE) is explicitly listed in hypotheses_tested and suspected_root_cause. The customer answer (us-east-1) is captured in both the incident_summary and answered_client_questions. No critical information is missing.\"\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795697286,
+  "id": "chatcmpl-b6b75aaf-1651-47b5-a486-d63fabc36470",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_21e59ac2de",
+  "usage": {
+    "completion_time": 0.21121329,
+    "completion_tokens": 111,
+    "prompt_time": 0.048388454,
+    "prompt_tokens": 640,
+    "queue_time": 0.052292004,
+    "total_time": 0.259601744,
+    "total_tokens": 751
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8byc6p4et0ve4whfj29g8zj",
+    "seed": 491403679
+  }
+}

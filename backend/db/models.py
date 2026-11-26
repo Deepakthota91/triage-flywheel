@@ -180,3 +180,55 @@ class IncidentEdge(Base):
     dst_id: Mapped[str] = mapped_column(String(64), nullable=False)
     relation: Mapped[str] = mapped_column(String(32), nullable=False)
     attrs_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+
+
+class Escalation(Base):
+    __tablename__ = "escalations"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    ticket_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tickets.id"), nullable=False, index=True
+    )
+    reason: Mapped[str] = mapped_column(String(64), nullable=False)
+    packet_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    claimed_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="OPEN")
+    sla_deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class Resolution(Base):
+    __tablename__ = "resolutions"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    ticket_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tickets.id"), nullable=False, index=True
+    )
+    root_cause: Mapped[str] = mapped_column(Text, nullable=False)
+    fix_steps: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    effect_label: Mapped[str] = mapped_column(String(16), nullable=False, default="UNKNOWN")
+    probe_results_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    embedding: Mapped[list[float]] = mapped_column(JSON, nullable=False, default=list)
+    author: Mapped[str] = mapped_column(String(64), nullable=False, default="human")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class HandoffMetric(Base):
+    __tablename__ = "handoff_metrics"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    escalation_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("escalations.id"), nullable=False, index=True
+    )
+    success: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    context_score: Mapped[float] = mapped_column(Float, nullable=False)
+    transfer_seconds: Mapped[float] = mapped_column(Float, nullable=False)
+    reason: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
