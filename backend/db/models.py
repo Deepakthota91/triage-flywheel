@@ -232,3 +232,49 @@ class HandoffMetric(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
     )
+
+
+class Cluster(Base):
+    __tablename__ = "clusters"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    centroid: Mapped[list[float]] = mapped_column(JSON, nullable=False)
+    member_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class Runbook(Base):
+    __tablename__ = "runbooks"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    title: Mapped[str] = mapped_column(String(256), nullable=False)
+    trigger_signature: Mapped[str] = mapped_column(Text, nullable=False)
+    steps_json: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    do_not_json: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    failed_hypotheses_json: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="DRAFT")
+    source_cluster_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    embedding: Mapped[list[float]] = mapped_column(JSON, nullable=False, default=list)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class Experience(Base):
+    __tablename__ = "experience"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    resolution_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("resolutions.id"), nullable=False, index=True
+    )
+    stage: Mapped[str] = mapped_column(String(32), nullable=False)
+    state_embedding: Mapped[list[float]] = mapped_column(JSON, nullable=False)
+    action_summary: Mapped[str] = mapped_column(Text, nullable=False)
+    label: Mapped[str] = mapped_column(String(16), nullable=False)
+    feedback_summary: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )

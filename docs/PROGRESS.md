@@ -7,10 +7,19 @@
 - [x] Phase 3: Low-Tier RAG + Claim–Evidence Layer (100% Low-tier accuracy on 12 tickets, 0 uncited, 3/3 adversarial escalated, 10/10 bad quotes caught)
 - [x] Phase 4: Moderate-Tier Agent Loop (90.0% root-cause accuracy on 10 scenarios; safety, bounds, plateau, stage-subset, dedup, & pause/resume tests green)
 - [x] Phase 5: HITL Escalation (all 7 stop reasons pass validator; SLA queue & claim/resolve API green; live context_score=1.0, transfer=1.90s)
-- [ ] Phase 6: Learning Flywheel
+- [x] Phase 6: Learning Flywheel (E2E 3+ resolutions -> draft -> approve -> Low-tier RAG tier drop; HIGH_RISK stripping & zero-leakage tests green)
 - [ ] Phase 7: Dashboard
 - [ ] Phase 8: Benchmark and Report
 - [ ] Phase 9: Hardening and Docs
+
+---
+
+## Phase 6 Plan: Learning Flywheel
+1. Add `Runbook`, `Cluster`, and `Experience` models in `backend/db/models.py` + Alembic migration `0006_flywheel_tables.py`.
+2. Implement `backend/core/flywheel/`: effect-validation probes (`probes.py`), resolution embedding & clustering + `HIGH_RISK`-wins experience store (`experience.py`), and runbook drafter with `do_not` / `failed_hypotheses` + high-risk remediation stripping (`drafter.py`).
+3. Add `GET /runbooks`, `POST /runbooks/{id}/approve`, and `POST /runbooks/{id}/reject` in `backend/app/api/runbooks.py` and wire approved runbooks into `HybridRetriever` for tier-drop resolution.
+4. Write Phase 6 tests (`tests/unit/test_phase6_flywheel.py`): E2E 3+ resolutions → draft → approve → lower-tier RAG resolution; negative `INEFFECTIVE`/`HIGH_RISK` stripping; zero-leakage on `TEST` split.
+5. Verify `make test && make lint` and commit.
 
 ---
 
