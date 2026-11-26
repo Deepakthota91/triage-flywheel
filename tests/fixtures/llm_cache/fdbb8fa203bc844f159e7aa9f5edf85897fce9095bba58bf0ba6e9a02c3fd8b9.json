@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"answer\":\"You can download the PDF invoice from the Billing > History page in the portal.\",\"cited_doc_ids\":[\"doc_006\",\"doc_018\",\"doc_042\",\"doc_030\"],\"reasoning\":\"The documentation states that billing owners can download PDF invoices from Billing > History, and invoices are generated on the 1st of each month at 02:00 UTC.\",\"unanswerable\":false}",
+        "function_call": null,
+        "reasoning": "We need to answer: \"Where can we download it?\" Provide answer: \"Billing > History\". Cite docs. Use chunk IDs: doc_006, doc_018, doc_042, doc_030 all mention same. We can cite one or multiple. Provide answer string. Provide cited_doc_ids array. Provide reasoning. unanswerable false. Ensure JSON valid.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695814,
+  "id": "chatcmpl-586f8d52-4294-4743-b2ca-1df04cd954fd",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a8c584dda7",
+  "usage": {
+    "completion_time": 0.207501906,
+    "completion_tokens": 176,
+    "completion_tokens_details": {
+      "reasoning_tokens": 76
+    },
+    "prompt_time": 0.041685256,
+    "prompt_tokens": 730,
+    "queue_time": 0.154407108,
+    "total_time": 0.249187162,
+    "total_tokens": 906
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bwz9gqe3svm7142ev2k2e0",
+    "seed": 2033857729
+  }
+}

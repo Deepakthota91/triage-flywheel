@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"answer\":\"I\u2019m sorry you\u2019re having trouble finding the PDF invoice. To download a monthly PDF invoice, go to the Billing section of your account and click on History. From there you can download the PDF for the month you need.\",\"cited_doc_ids\":[\"doc_006\",\"doc_018\",\"doc_030\",\"doc_042\"],\"reasoning\":\"The documentation states that billing owners can download PDF invoices from Billing > History, and invoices are generated on the 1st of each month at 02:00 UTC.\",\"unanswerable\":false}",
+        "function_call": null,
+        "reasoning": "We need to answer the question: \"Where is the PDF invoice? How to download?\" The docs show that PDF invoices can be downloaded from Billing > History. So answer: go to Billing > History. Provide citations. The user is frustrated. Provide concise apology. Use schema.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695811,
+  "id": "chatcmpl-71020fa2-5d35-49f1-aada-57133a0adc4d",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8b41efc9a3",
+  "usage": {
+    "completion_time": 0.192022192,
+    "completion_tokens": 187,
+    "completion_tokens_details": {
+      "reasoning_tokens": 57
+    },
+    "prompt_time": 0.039084827,
+    "prompt_tokens": 753,
+    "queue_time": 0.36869801,
+    "total_time": 0.231107019,
+    "total_tokens": 940
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bwz6h1ew9b1022rpd051tj",
+    "seed": 193642665
+  }
+}

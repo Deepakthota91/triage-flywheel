@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"answer\":\"Use one of your 10 recovery codes at login, or have an Org Admin reset MFA via Users\u202f>\u202fSecurity.\",\"cited_doc_ids\":[\"doc_015\",\"doc_003\",\"doc_039\",\"doc_027\"],\"reasoning\":\"The documentation states that users locked out of MFA can use a recovery code or an admin can reset MFA.\",\"unanswerable\":false}",
+        "function_call": null,
+        "reasoning": "We need to answer: \"Locked out after losing MFA phone\" - user replaced phone, cannot sign in with 2FA. According to docs, users locked out can use one of 10 recovery codes at login, or Org Admin can click 'Reset MFA' in Users > Security. So answer: use recovery code or admin reset. Provide citations: doc_015, doc_003, doc_039, doc_027 all mention same. We can cite one or multiple. Provide answer concise. Provide cited_doc_ids array. Provide unanswerable false. Provide reasoning maybe minimal. Ensure JSON valid.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695986,
+  "id": "chatcmpl-7f54d147-8312-4165-8db6-940c13014807",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ce54c53bd5",
+  "usage": {
+    "completion_time": 0.228324744,
+    "completion_tokens": 220,
+    "completion_tokens_details": {
+      "reasoning_tokens": 123
+    },
+    "prompt_time": 0.048734338,
+    "prompt_tokens": 797,
+    "queue_time": 0.367209339,
+    "total_time": 0.277059082,
+    "total_tokens": 1017
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx4gzzev0tktwwyk5spaqf",
+    "seed": 1799025984
+  }
+}

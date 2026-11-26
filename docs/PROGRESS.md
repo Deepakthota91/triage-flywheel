@@ -4,13 +4,22 @@
 - [x] Phase 0: Foundation (`make up && make test`, `make lint`, and `make test-live` all green)
 - [x] Phase 1: Data and Mock World (10 services, 14 scenarios, 48 docs, 156 tickets, 10 bad-quote cases; deterministic seed verified)
 - [x] Phase 2: Triage Engine (90.0% routing accuracy, 100.0% sentiment accuracy on 30 stratified tickets; all override & VADER tests green)
-- [ ] Phase 3: Low-Tier RAG + Claim–Evidence Layer
+- [x] Phase 3: Low-Tier RAG + Claim–Evidence Layer (100% Low-tier accuracy on 12 tickets, 0 uncited, 3/3 adversarial escalated, 10/10 bad quotes caught)
 - [ ] Phase 4: Moderate-Tier Agent Loop
 - [ ] Phase 5: HITL Escalation
 - [ ] Phase 6: Learning Flywheel
 - [ ] Phase 7: Dashboard
 - [ ] Phase 8: Benchmark and Report
 - [ ] Phase 9: Hardening and Docs
+
+---
+
+## Phase 3 Plan: Low-Tier RAG + Claim–Evidence Layer
+1. Add `DocChunk` and `Claim` models in `backend/db/models.py` + Alembic migration `0003_rag_evidence_tables.py`.
+2. Build standalone `backend/core/evidence/`: deterministic 60% quote-overlap check (`overlap.py`), cross-family claim extractor & verifier (`extractor.py`), no cross-attribution, `VERIFIED`/`UNVERIFIED`/`FABRICATED_SUSPECT` labels, and auto-resolve gate.
+3. Build `backend/core/rag/`: deterministic 384-dim embedder + hybrid vector/BM25 retriever (`retriever.py`), cited generator (`rag_answer`), and grounding gates (`engine.py`).
+4. Write standalone unit tests for `core/evidence/` (including all 10 `bad_quote_cases.json`) and `core/rag/` (including adversarial unanswerable escalation).
+5. Run live Groq RAG evaluation on Low-tier tickets (≥ 90% accuracy, 0 uncited answers) and commit.
 
 ---
 

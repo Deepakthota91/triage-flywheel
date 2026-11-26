@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"answer\":\"Upload your IdP metadata XML under the Admin console by navigating to Security\u202f\u2192\u202fSSO. The ACS URL should be set to https://app.triage-demo.local/sso/acs and the NameID format must be emailAddress.\",\"cited_doc_ids\":[\"doc_038\",\"doc_026\",\"doc_014\",\"doc_002\"],\"reasoning\":\"The documentation consistently states that the IdP metadata XML is uploaded in the Admin > Security > SSO section, with the specified ACS URL and NameID format.\",\"unanswerable\":false}",
+        "function_call": null,
+        "reasoning": "We need to answer: \"Where do I upload SAML metadata XML?\" Also mention ACS URL and NameID format. Use docs. All docs mention same location: Admin > Security > SSO. Provide answer citing doc IDs. Use all relevant docs? We can cite any of the docs that mention. Use doc_038, doc_026, doc_014, doc_002. Provide answer. Provide cited_doc_ids array. Provide reasoning empty? We can provide reasoning maybe. But schema requires reasoning field. Provide empty string if no reasoning. But we can provide brief reasoning. Let's include reasoning: \"The docs state to upload under Admin > Security > SSO.\" Provide unanswerable false. Provide answer string. Use compact JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695963,
+  "id": "chatcmpl-09a86cc8-bd9e-4ff0-afa1-3462d2073ab3",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9340e7d14d",
+  "usage": {
+    "completion_time": 0.307337505,
+    "completion_tokens": 282,
+    "completion_tokens_details": {
+      "reasoning_tokens": 150
+    },
+    "prompt_time": 0.049592897,
+    "prompt_tokens": 853,
+    "queue_time": 0.283333738,
+    "total_time": 0.356930402,
+    "total_tokens": 1135
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx3tz8et48zvsgp5bv2r0x",
+    "seed": 451627169
+  }
+}

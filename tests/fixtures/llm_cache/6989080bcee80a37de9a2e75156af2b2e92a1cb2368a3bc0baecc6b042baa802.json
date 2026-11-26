@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"To rotate an API key, the user must navigate to Settings > Developer > API Keys and click 'Generate New Key'.\",\n      \"evidence_quote\": \"To rotate an API key, open Settings > Developer > API Keys and click 'Generate New Key'.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"Old API keys remain active for a 24-hour grace period after rotation.\",\n      \"evidence_quote\": \"Old keys remain active for a 24-hour grace period.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The API key must be passed in the X-API-Key header.\",\n      \"evidence_quote\": \"Pass the key in the X-API-Key header.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The document is identified by the reference code DOC-037.\",\n      \"evidence_quote\": \"Reference code DOC-037.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695920,
+  "id": "chatcmpl-1d6e5a66-ca25-46df-9139-5f193166f3f7",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_2510d2d224",
+  "usage": {
+    "completion_time": 0.797520059,
+    "completion_tokens": 285,
+    "prompt_time": 0.027924192,
+    "prompt_tokens": 331,
+    "queue_time": 0.057288255,
+    "total_time": 0.825444251,
+    "total_tokens": 616
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx2g8geakrwcyf0rfsgzsb",
+    "seed": 1394534063
+  }
+}

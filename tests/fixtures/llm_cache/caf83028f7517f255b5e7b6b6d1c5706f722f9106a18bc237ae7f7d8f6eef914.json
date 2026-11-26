@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"Users locked out of MFA can use one of their 10 recovery codes at login.\",\n      \"evidence_quote\": \"Users locked out of MFA can use one of their 10 recovery codes at login\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"An Org Admin can reset MFA by clicking 'Reset MFA' in the Users > Security section.\",\n      \"evidence_quote\": \"an Org Admin can click 'Reset MFA' in Users > Security\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The document is identified by the reference code DOC-003.\",\n      \"evidence_quote\": \"Reference code DOC-003.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795696014,
+  "id": "chatcmpl-ac8e1568-7fac-4bf1-abfb-6165be18cfca",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_2510d2d224",
+  "usage": {
+    "completion_time": 0.314967154,
+    "completion_tokens": 223,
+    "prompt_time": 0.024714284,
+    "prompt_tokens": 284,
+    "queue_time": 0.057082725,
+    "total_time": 0.339681438,
+    "total_tokens": 507
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx5czmeq9stsjkxr55bk06",
+    "seed": 480080231
+  }
+}

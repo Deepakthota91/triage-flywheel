@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"Users locked out of MFA can use one of their 10 recovery codes at login.\",\n      \"evidence_quote\": \"Users locked out of MFA can use one of their 10 recovery codes at login\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"An Org Admin can reset MFA by clicking 'Reset MFA' in the Users > Security section.\",\n      \"evidence_quote\": \"an Org Admin can click 'Reset MFA' in Users > Security\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The procedure for resetting MFA is documented in Section 4 of the source document.\",\n      \"evidence_quote\": \"Resetting Two-Factor Authentication (MFA) \u2014 Section 4.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795696027,
+  "id": "chatcmpl-ef679c10-01ef-4f1b-bb5b-490ee04860c2",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a1293f40b5",
+  "usage": {
+    "completion_time": 0.455576165,
+    "completion_tokens": 233,
+    "prompt_time": 0.020473535,
+    "prompt_tokens": 284,
+    "queue_time": 0.047197464,
+    "total_time": 0.4760497,
+    "total_tokens": 517
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx5sgye578sk4wsjm0pmde",
+    "seed": 1028660724
+  }
+}

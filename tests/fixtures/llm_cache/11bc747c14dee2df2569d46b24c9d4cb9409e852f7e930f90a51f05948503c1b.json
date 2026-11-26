@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"answer\":\"\",\"cited_doc_ids\":[],\"unanswerable\":true,\"reasoning\":\"The provided documentation does not contain any information about refund policies or cryptocurrency payments for enterprise contracts.\"}",
+        "function_call": null,
+        "reasoning": "We need to answer: \"Can we get a refund in Bitcoin for an annual enterprise contract?\" The documentation chunks provided are about IP allowlists and API key rotation. None mention refunds or cryptocurrency. So answer is unanswerable. Provide JSON with answer maybe empty or something? According to rules: If documentation does NOT contain answer, set unanswerable true, cited_doc_ids empty, explain briefly in reasoning. Provide answer field maybe empty string or something. The schema requires answer string. We can put empty string. Provide reasoning: no relevant docs. Provide cited_doc_ids empty. Ensure JSON valid.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795696155,
+  "id": "chatcmpl-ea9b91e4-a35c-4718-a279-41275635fe05",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a8c584dda7",
+  "usage": {
+    "completion_time": 0.185095361,
+    "completion_tokens": 174,
+    "completion_tokens_details": {
+      "reasoning_tokens": 121
+    },
+    "prompt_time": 0.041377922,
+    "prompt_tokens": 694,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.154372967,
+    "total_time": 0.226473283,
+    "total_tokens": 868
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx9pnvefhrm0g3xstp9db5",
+    "seed": 1841325583
+  }
+}

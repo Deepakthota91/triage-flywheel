@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"SAML SSO configuration is located under Admin > Security > SSO.\",\n      \"evidence_quote\": \"Configure SAML SSO under Admin > Security > SSO.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The IdP metadata XML must be uploaded during the configuration process.\",\n      \"evidence_quote\": \"Upload your IdP metadata XML\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The ACS URL must be set to https://app.triage-demo.local/sso/acs.\",\n      \"evidence_quote\": \"set the ACS URL to https://app.triage-demo.local/sso/acs\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The NameID format is required to be set to emailAddress.\",\n      \"evidence_quote\": \"NameID format must be emailAddress.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695965,
+  "id": "chatcmpl-0ab92e77-30d1-48dc-870b-a8cbadc303ba",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_21e59ac2de",
+  "usage": {
+    "completion_time": 0.555125039,
+    "completion_tokens": 268,
+    "prompt_time": 0.022809719,
+    "prompt_tokens": 314,
+    "queue_time": 0.05204763,
+    "total_time": 0.577934758,
+    "total_tokens": 582
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx3wcxebta61ca4q5eqbvb",
+    "seed": 1794147327
+  }
+}

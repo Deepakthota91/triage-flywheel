@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"Every webhook request includes the X-Triage-Signature header.\",\n      \"evidence_quote\": \"Every webhook request includes the X-Triage-Signature header\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The X-Triage-Signature header is computed as HMAC-SHA256 of the raw request body.\",\n      \"evidence_quote\": \"X-Triage-Signature header computed as HMAC-SHA256 of the raw request body\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The HMAC-SHA256 computation uses the webhook signing secret.\",\n      \"evidence_quote\": \"using your webhook signing secret\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795696099,
+  "id": "chatcmpl-7e3b5a6d-7d0c-4f6c-b82b-3e27f18b808f",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_424cb89518",
+  "usage": {
+    "completion_time": 0.431652166,
+    "completion_tokens": 217,
+    "prompt_time": 0.020233423,
+    "prompt_tokens": 277,
+    "queue_time": 0.051535164,
+    "total_time": 0.451885589,
+    "total_tokens": 494
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx7za9ezebjcxbd7sa53p5",
+    "seed": 1408886115
+  }
+}

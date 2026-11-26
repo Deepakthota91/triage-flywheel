@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"answer\":\"To rotate your API key without downtime, go to Settings\u202f>\u202fDeveloper\u202f>\u202fAPI\u202fKeys and click \\\"Generate New Key.\\\" The old key will stay active for a 24\u2011hour grace period, so it won\u2019t stop working immediately. Once the 24\u2011hour window passes, the old key will be revoked.\",\"cited_doc_ids\":[\"doc_025\",\"doc_013\",\"doc_001\",\"doc_037\"],\"reasoning\":\"The documentation states that when generating a new key, the previous key remains active for a 24\u2011hour grace period, ensuring no immediate downtime.\",\"unanswerable\":false}",
+        "function_call": null,
+        "reasoning": "We need to answer: \"How do I rotate my API key without downtime? Will the old key stop working immediately?\" Use docs: doc_025, doc_013, doc_001, doc_037 all say old keys remain active for 24-hour grace period. So answer: generate new key, old key remains active for 24 hours, so no immediate downtime. Provide citations. Provide JSON with fields: answer, cited_doc_ids, reasoning, unanswerable. Provide concise answer. Use citations: doc_025, doc_013, doc_001, doc_037. Reasoning: explanation. Unanswerable false.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695857,
+  "id": "chatcmpl-a75515a1-1f2a-48bd-9eeb-52400d0f75ba",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_487ff4efc6",
+  "usage": {
+    "completion_time": 0.30383463,
+    "completion_tokens": 276,
+    "completion_tokens_details": {
+      "reasoning_tokens": 130
+    },
+    "prompt_time": 0.061451663,
+    "prompt_tokens": 780,
+    "queue_time": 0.369210066,
+    "total_time": 0.365286293,
+    "total_tokens": 1056
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx0jn6eaw89fqbe15ppm70",
+    "seed": 626636939
+  }
+}

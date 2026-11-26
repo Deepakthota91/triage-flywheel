@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"List endpoints accept a limit query parameter with a range of 1 to 100 and a default value of 25.\",\n      \"evidence_quote\": \"List endpoints accept limit (1-100, default 25) and cursor query parameters.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"List endpoints accept a cursor query parameter.\",\n      \"evidence_quote\": \"List endpoints accept limit (1-100, default 25) and cursor query parameters.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The next_cursor field from the response payload is used to fetch the next page.\",\n      \"evidence_quote\": \"Use next_cursor from the response payload to fetch the next page.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795696141,
+  "id": "chatcmpl-bb9005ff-ccab-42d9-aa97-a43bf90f2ae8",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_21e59ac2de",
+  "usage": {
+    "completion_time": 0.516616597,
+    "completion_tokens": 233,
+    "prompt_time": 0.02386143,
+    "prompt_tokens": 346,
+    "queue_time": 0.053678529,
+    "total_time": 0.540478027,
+    "total_tokens": 579
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bx98c7ezva053wvapf3bfg",
+    "seed": 83883125
+  }
+}

@@ -208,6 +208,8 @@ class GroqLLMClient:
             result = {k: GroqLLMClient._enforce_strict_schema(v) for k, v in node.items()}
             if result.get("type") == "object" or "properties" in result:
                 result.setdefault("additionalProperties", False)
+            if "properties" in result and isinstance(result["properties"], dict):
+                result["required"] = list(result["properties"].keys())
             return result
         if isinstance(node, list):
             return [GroqLLMClient._enforce_strict_schema(item) for item in node]

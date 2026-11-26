@@ -43,7 +43,7 @@ triage:
 
 rag:
   top_k: 5
-  retrieval_score_threshold: 0.35
+  retrieval_score_threshold: 0.25
 
 evidence:
   min_quote_overlap_ratio: 0.60

@@ -1,0 +1,35 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"claims\": [\n    {\n      \"claim_text\": \"Billing owners can download PDF invoices from the Billing > History section.\",\n      \"evidence_quote\": \"Billing owners can download PDF invoices from Billing > History.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"Invoices are generated on the 1st of each month at 02:00 UTC.\",\n      \"evidence_quote\": \"Invoices are generated on the 1st of each month at 02:00 UTC.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    },\n    {\n      \"claim_text\": \"The document reference code is DOC-042.\",\n      \"evidence_quote\": \"Reference code DOC-042.\",\n      \"support_status\": \"supported\",\n      \"confidence\": \"high\"\n    }\n  ]\n}",
+        "function_call": null,
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795695814,
+  "id": "chatcmpl-ba53acf1-8ea8-4ba0-8eec-1c2ae2ce0353",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_424cb89518",
+  "usage": {
+    "completion_time": 0.421480233,
+    "completion_tokens": 212,
+    "prompt_time": 0.021051105,
+    "prompt_tokens": 292,
+    "queue_time": 0.048334343,
+    "total_time": 0.442531338,
+    "total_tokens": 504
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bwz8xqed99djwwd764vdan",
+    "seed": 401430680
+  }
+}
