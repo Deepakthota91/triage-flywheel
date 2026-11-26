@@ -111,6 +111,12 @@ def test_structured_output_uses_strict_schema_and_json_object_fallback() -> None
     )
     assert res1 == SampleOutput(label="ok", score=0.9)
     assert sdk.chat.completions.calls[0]["response_format"]["type"] == "json_schema"
+    assert (
+        sdk.chat.completions.calls[0]["response_format"]["json_schema"]["schema"][
+            "additionalProperties"
+        ]
+        is False
+    )
 
     res2, _ = client.call_structured(
         component="rag_verifier",

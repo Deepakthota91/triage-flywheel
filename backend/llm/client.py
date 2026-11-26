@@ -202,15 +202,27 @@ class GroqLLMClient:
             patched.insert(0, {"role": "system", "content": "Respond with valid JSON."})
         return patched
 
+    @staticmethod
+    def _enforce_strict_schema(node: Any) -> Any:
+        if isinstance(node, dict):
+            result = {k: GroqLLMClient._enforce_strict_schema(v) for k, v in node.items()}
+            if result.get("type") == "object" or "properties" in result:
+                result.setdefault("additionalProperties", False)
+            return result
+        if isinstance(node, list):
+            return [GroqLLMClient._enforce_strict_schema(item) for item in node]
+        return node
+
     def _build_response_format(self, model_id: str, response_model: type[T]) -> dict[str, Any]:
         caps = self.capabilities[model_id]
         if caps.strict_json_schema:
+            strict_schema = self._enforce_strict_schema(response_model.model_json_schema())
             return {
                 "type": "json_schema",
                 "json_schema": {
                     "name": response_model.__name__,
                     "strict": True,
-                    "schema": response_model.model_json_schema(),
+                    "schema": strict_schema,
                 },
             }
         return {"type": "json_object"}

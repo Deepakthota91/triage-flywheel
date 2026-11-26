@@ -15,7 +15,7 @@ models:
     parallel_tools: false
     honors_temperature: true
 
-  "moonshotai/kimi-k2-instruct-0905":
+  "qwen/qwen3.8-27b":
     strict_json_schema: false
     json_object_only: true
     tool_use: true

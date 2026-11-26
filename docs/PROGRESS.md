@@ -1,7 +1,7 @@
 # Build Progress (`triage-flywheel`)
 
 ## Phase Checklist
-- [x] Phase 0: Foundation (offline `make test` & `make lint` green; `make up` requires Docker, `make test-live` requires `GROQ_API_KEY`)
+- [x] Phase 0: Foundation (`make up && make test`, `make lint`, and `make test-live` all green)
 - [ ] Phase 1: Data and Mock World
 - [ ] Phase 2: Triage Engine
 - [ ] Phase 3: Low-Tier RAG + Claim–Evidence Layer

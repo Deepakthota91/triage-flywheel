@@ -8,11 +8,11 @@ api:
 models:
   triage: "openai/gpt-oss-20b"
   rag_answer: "openai/gpt-oss-20b"
-  rag_verifier: "moonshotai/kimi-k2-instruct-0905"
+  rag_verifier: "qwen/qwen3.8-27b"
   agent_loop: "openai/gpt-oss-120b"
   escalation_packet: "openai/gpt-oss-120b"
   runbook_drafter: "openai/gpt-oss-120b"
-  context_judge: "moonshotai/kimi-k2-instruct-0905"
+  context_judge: "qwen/qwen3.8-27b"
   embeddings: "BAAI/bge-small-en-v1.5"
 
 pricing_per_1m_tokens:
@@ -22,9 +22,9 @@ pricing_per_1m_tokens:
   "openai/gpt-oss-120b":
     input: 0.15
     output: 0.75
-  "moonshotai/kimi-k2-instruct-0905":
-    input: 1.00
-    output: 3.00
+  "qwen/qwen3.8-27b":
+    input: 0.20
+    output: 0.60
 
 llm:
   temperature: 0.0
