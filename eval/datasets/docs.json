@@ -1,0 +1,338 @@
+[
+  {
+    "category": "auth",
+    "doc_id": "doc_001",
+    "source": "docs/auth/api_key_rotation_part1.md",
+    "text": "API Key Rotation Guide \u2014 Section 1. To rotate an API key, open Settings > Developer > API Keys and click 'Generate New Key'. Old keys remain active for a 24-hour grace period. Pass the key in the X-API-Key header. Reference code DOC-001.",
+    "title": "API Key Rotation Guide (Part 1)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_002",
+    "source": "docs/auth/sso_saml_setup_part1.md",
+    "text": "Configuring SAML 2.0 Single Sign-On \u2014 Section 1. Configure SAML SSO under Admin > Security > SSO. Upload your IdP metadata XML and set the ACS URL to https://app.triage-demo.local/sso/acs. NameID format must be emailAddress. Reference code DOC-002.",
+    "title": "Configuring SAML 2.0 Single Sign-On (Part 1)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_003",
+    "source": "docs/auth/mfa_reset_part1.md",
+    "text": "Resetting Two-Factor Authentication (MFA) \u2014 Section 1. Users locked out of MFA can use one of their 10 recovery codes at login, or an Org Admin can click 'Reset MFA' in Users > Security. Reference code DOC-003.",
+    "title": "Resetting Two-Factor Authentication (MFA) (Part 1)"
+  },
+  {
+    "category": "webhooks",
+    "doc_id": "doc_004",
+    "source": "docs/webhooks/webhook_hmac_part1.md",
+    "text": "Verifying Webhook HMAC Signatures \u2014 Section 1. Every webhook request includes the X-Triage-Signature header computed as HMAC-SHA256 of the raw request body using your webhook signing secret. Reference code DOC-004.",
+    "title": "Verifying Webhook HMAC Signatures (Part 1)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_005",
+    "source": "docs/api/rate_limit_headers_part1.md",
+    "text": "Understanding API Rate Limit Headers \u2014 Section 1. Responses include X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After headers. Default burst limit is 600 requests per minute; HTTP 429 indicates throttling. Reference code DOC-005.",
+    "title": "Understanding API Rate Limit Headers (Part 1)"
+  },
+  {
+    "category": "billing",
+    "doc_id": "doc_006",
+    "source": "docs/billing/invoice_download_part1.md",
+    "text": "Downloading Monthly PDF Invoices \u2014 Section 1. Billing owners can download PDF invoices from Billing > History. Invoices are generated on the 1st of each month at 02:00 UTC. Reference code DOC-006.",
+    "title": "Downloading Monthly PDF Invoices (Part 1)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_007",
+    "source": "docs/api/sandbox_keys_part1.md",
+    "text": "Sandbox vs Production Environments \u2014 Section 1. Sandbox API keys are prefixed with sk_test_ and point to sandbox.api.triage-demo.local. Production keys use sk_live_. Reference code DOC-007.",
+    "title": "Sandbox vs Production Environments (Part 1)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_008",
+    "source": "docs/api/pagination_cursor_part1.md",
+    "text": "Cursor-Based Pagination in REST Endpoints \u2014 Section 1. List endpoints accept limit (1-100, default 25) and cursor query parameters. Use next_cursor from the response payload to fetch the next page. Reference code DOC-008.",
+    "title": "Cursor-Based Pagination in REST Endpoints (Part 1)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_009",
+    "source": "docs/security/audit_log_export_part1.md",
+    "text": "Exporting Security Audit Logs \u2014 Section 1. Audit logs can be exported as CSV or JSONL from Admin > Audit Logs for up to 90 days. Reference code DOC-009.",
+    "title": "Exporting Security Audit Logs (Part 1)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_010",
+    "source": "docs/security/ip_allowlist_part1.md",
+    "text": "Configuring IP Allowlists \u2014 Section 1. Enterprise tenants can restrict API access by adding CIDR blocks under Admin > Network > IP Allowlist. Reference code DOC-010.",
+    "title": "Configuring IP Allowlists (Part 1)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_011",
+    "source": "docs/auth/oauth_scopes_part1.md",
+    "text": "OAuth 2.0 Token Scopes Reference \u2014 Section 1. Available OAuth scopes are read:tickets, write:tickets, read:metrics, and admin:org. Access tokens expire after 3600 seconds. Reference code DOC-011.",
+    "title": "OAuth 2.0 Token Scopes Reference (Part 1)"
+  },
+  {
+    "category": "sdk",
+    "doc_id": "doc_012",
+    "source": "docs/sdk/sdk_401_403_part1.md",
+    "text": "Troubleshooting HTTP 401 and 403 SDK Errors \u2014 Section 1. HTTP 401 means the API key or Bearer token is missing or expired. HTTP 403 means the token lacks the required scope or is blocked by an IP allowlist. Reference code DOC-012.",
+    "title": "Troubleshooting HTTP 401 and 403 SDK Errors (Part 1)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_013",
+    "source": "docs/auth/api_key_rotation_part2.md",
+    "text": "API Key Rotation Guide \u2014 Section 2. To rotate an API key, open Settings > Developer > API Keys and click 'Generate New Key'. Old keys remain active for a 24-hour grace period. Pass the key in the X-API-Key header. Reference code DOC-013.",
+    "title": "API Key Rotation Guide (Part 2)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_014",
+    "source": "docs/auth/sso_saml_setup_part2.md",
+    "text": "Configuring SAML 2.0 Single Sign-On \u2014 Section 2. Configure SAML SSO under Admin > Security > SSO. Upload your IdP metadata XML and set the ACS URL to https://app.triage-demo.local/sso/acs. NameID format must be emailAddress. Reference code DOC-014.",
+    "title": "Configuring SAML 2.0 Single Sign-On (Part 2)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_015",
+    "source": "docs/auth/mfa_reset_part2.md",
+    "text": "Resetting Two-Factor Authentication (MFA) \u2014 Section 2. Users locked out of MFA can use one of their 10 recovery codes at login, or an Org Admin can click 'Reset MFA' in Users > Security. Reference code DOC-015.",
+    "title": "Resetting Two-Factor Authentication (MFA) (Part 2)"
+  },
+  {
+    "category": "webhooks",
+    "doc_id": "doc_016",
+    "source": "docs/webhooks/webhook_hmac_part2.md",
+    "text": "Verifying Webhook HMAC Signatures \u2014 Section 2. Every webhook request includes the X-Triage-Signature header computed as HMAC-SHA256 of the raw request body using your webhook signing secret. Reference code DOC-016.",
+    "title": "Verifying Webhook HMAC Signatures (Part 2)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_017",
+    "source": "docs/api/rate_limit_headers_part2.md",
+    "text": "Understanding API Rate Limit Headers \u2014 Section 2. Responses include X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After headers. Default burst limit is 600 requests per minute; HTTP 429 indicates throttling. Reference code DOC-017.",
+    "title": "Understanding API Rate Limit Headers (Part 2)"
+  },
+  {
+    "category": "billing",
+    "doc_id": "doc_018",
+    "source": "docs/billing/invoice_download_part2.md",
+    "text": "Downloading Monthly PDF Invoices \u2014 Section 2. Billing owners can download PDF invoices from Billing > History. Invoices are generated on the 1st of each month at 02:00 UTC. Reference code DOC-018.",
+    "title": "Downloading Monthly PDF Invoices (Part 2)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_019",
+    "source": "docs/api/sandbox_keys_part2.md",
+    "text": "Sandbox vs Production Environments \u2014 Section 2. Sandbox API keys are prefixed with sk_test_ and point to sandbox.api.triage-demo.local. Production keys use sk_live_. Reference code DOC-019.",
+    "title": "Sandbox vs Production Environments (Part 2)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_020",
+    "source": "docs/api/pagination_cursor_part2.md",
+    "text": "Cursor-Based Pagination in REST Endpoints \u2014 Section 2. List endpoints accept limit (1-100, default 25) and cursor query parameters. Use next_cursor from the response payload to fetch the next page. Reference code DOC-020.",
+    "title": "Cursor-Based Pagination in REST Endpoints (Part 2)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_021",
+    "source": "docs/security/audit_log_export_part2.md",
+    "text": "Exporting Security Audit Logs \u2014 Section 2. Audit logs can be exported as CSV or JSONL from Admin > Audit Logs for up to 90 days. Reference code DOC-021.",
+    "title": "Exporting Security Audit Logs (Part 2)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_022",
+    "source": "docs/security/ip_allowlist_part2.md",
+    "text": "Configuring IP Allowlists \u2014 Section 2. Enterprise tenants can restrict API access by adding CIDR blocks under Admin > Network > IP Allowlist. Reference code DOC-022.",
+    "title": "Configuring IP Allowlists (Part 2)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_023",
+    "source": "docs/auth/oauth_scopes_part2.md",
+    "text": "OAuth 2.0 Token Scopes Reference \u2014 Section 2. Available OAuth scopes are read:tickets, write:tickets, read:metrics, and admin:org. Access tokens expire after 3600 seconds. Reference code DOC-023.",
+    "title": "OAuth 2.0 Token Scopes Reference (Part 2)"
+  },
+  {
+    "category": "sdk",
+    "doc_id": "doc_024",
+    "source": "docs/sdk/sdk_401_403_part2.md",
+    "text": "Troubleshooting HTTP 401 and 403 SDK Errors \u2014 Section 2. HTTP 401 means the API key or Bearer token is missing or expired. HTTP 403 means the token lacks the required scope or is blocked by an IP allowlist. Reference code DOC-024.",
+    "title": "Troubleshooting HTTP 401 and 403 SDK Errors (Part 2)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_025",
+    "source": "docs/auth/api_key_rotation_part3.md",
+    "text": "API Key Rotation Guide \u2014 Section 3. To rotate an API key, open Settings > Developer > API Keys and click 'Generate New Key'. Old keys remain active for a 24-hour grace period. Pass the key in the X-API-Key header. Reference code DOC-025.",
+    "title": "API Key Rotation Guide (Part 3)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_026",
+    "source": "docs/auth/sso_saml_setup_part3.md",
+    "text": "Configuring SAML 2.0 Single Sign-On \u2014 Section 3. Configure SAML SSO under Admin > Security > SSO. Upload your IdP metadata XML and set the ACS URL to https://app.triage-demo.local/sso/acs. NameID format must be emailAddress. Reference code DOC-026.",
+    "title": "Configuring SAML 2.0 Single Sign-On (Part 3)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_027",
+    "source": "docs/auth/mfa_reset_part3.md",
+    "text": "Resetting Two-Factor Authentication (MFA) \u2014 Section 3. Users locked out of MFA can use one of their 10 recovery codes at login, or an Org Admin can click 'Reset MFA' in Users > Security. Reference code DOC-027.",
+    "title": "Resetting Two-Factor Authentication (MFA) (Part 3)"
+  },
+  {
+    "category": "webhooks",
+    "doc_id": "doc_028",
+    "source": "docs/webhooks/webhook_hmac_part3.md",
+    "text": "Verifying Webhook HMAC Signatures \u2014 Section 3. Every webhook request includes the X-Triage-Signature header computed as HMAC-SHA256 of the raw request body using your webhook signing secret. Reference code DOC-028.",
+    "title": "Verifying Webhook HMAC Signatures (Part 3)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_029",
+    "source": "docs/api/rate_limit_headers_part3.md",
+    "text": "Understanding API Rate Limit Headers \u2014 Section 3. Responses include X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After headers. Default burst limit is 600 requests per minute; HTTP 429 indicates throttling. Reference code DOC-029.",
+    "title": "Understanding API Rate Limit Headers (Part 3)"
+  },
+  {
+    "category": "billing",
+    "doc_id": "doc_030",
+    "source": "docs/billing/invoice_download_part3.md",
+    "text": "Downloading Monthly PDF Invoices \u2014 Section 3. Billing owners can download PDF invoices from Billing > History. Invoices are generated on the 1st of each month at 02:00 UTC. Reference code DOC-030.",
+    "title": "Downloading Monthly PDF Invoices (Part 3)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_031",
+    "source": "docs/api/sandbox_keys_part3.md",
+    "text": "Sandbox vs Production Environments \u2014 Section 3. Sandbox API keys are prefixed with sk_test_ and point to sandbox.api.triage-demo.local. Production keys use sk_live_. Reference code DOC-031.",
+    "title": "Sandbox vs Production Environments (Part 3)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_032",
+    "source": "docs/api/pagination_cursor_part3.md",
+    "text": "Cursor-Based Pagination in REST Endpoints \u2014 Section 3. List endpoints accept limit (1-100, default 25) and cursor query parameters. Use next_cursor from the response payload to fetch the next page. Reference code DOC-032.",
+    "title": "Cursor-Based Pagination in REST Endpoints (Part 3)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_033",
+    "source": "docs/security/audit_log_export_part3.md",
+    "text": "Exporting Security Audit Logs \u2014 Section 3. Audit logs can be exported as CSV or JSONL from Admin > Audit Logs for up to 90 days. Reference code DOC-033.",
+    "title": "Exporting Security Audit Logs (Part 3)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_034",
+    "source": "docs/security/ip_allowlist_part3.md",
+    "text": "Configuring IP Allowlists \u2014 Section 3. Enterprise tenants can restrict API access by adding CIDR blocks under Admin > Network > IP Allowlist. Reference code DOC-034.",
+    "title": "Configuring IP Allowlists (Part 3)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_035",
+    "source": "docs/auth/oauth_scopes_part3.md",
+    "text": "OAuth 2.0 Token Scopes Reference \u2014 Section 3. Available OAuth scopes are read:tickets, write:tickets, read:metrics, and admin:org. Access tokens expire after 3600 seconds. Reference code DOC-035.",
+    "title": "OAuth 2.0 Token Scopes Reference (Part 3)"
+  },
+  {
+    "category": "sdk",
+    "doc_id": "doc_036",
+    "source": "docs/sdk/sdk_401_403_part3.md",
+    "text": "Troubleshooting HTTP 401 and 403 SDK Errors \u2014 Section 3. HTTP 401 means the API key or Bearer token is missing or expired. HTTP 403 means the token lacks the required scope or is blocked by an IP allowlist. Reference code DOC-036.",
+    "title": "Troubleshooting HTTP 401 and 403 SDK Errors (Part 3)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_037",
+    "source": "docs/auth/api_key_rotation_part4.md",
+    "text": "API Key Rotation Guide \u2014 Section 4. To rotate an API key, open Settings > Developer > API Keys and click 'Generate New Key'. Old keys remain active for a 24-hour grace period. Pass the key in the X-API-Key header. Reference code DOC-037.",
+    "title": "API Key Rotation Guide (Part 4)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_038",
+    "source": "docs/auth/sso_saml_setup_part4.md",
+    "text": "Configuring SAML 2.0 Single Sign-On \u2014 Section 4. Configure SAML SSO under Admin > Security > SSO. Upload your IdP metadata XML and set the ACS URL to https://app.triage-demo.local/sso/acs. NameID format must be emailAddress. Reference code DOC-038.",
+    "title": "Configuring SAML 2.0 Single Sign-On (Part 4)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_039",
+    "source": "docs/auth/mfa_reset_part4.md",
+    "text": "Resetting Two-Factor Authentication (MFA) \u2014 Section 4. Users locked out of MFA can use one of their 10 recovery codes at login, or an Org Admin can click 'Reset MFA' in Users > Security. Reference code DOC-039.",
+    "title": "Resetting Two-Factor Authentication (MFA) (Part 4)"
+  },
+  {
+    "category": "webhooks",
+    "doc_id": "doc_040",
+    "source": "docs/webhooks/webhook_hmac_part4.md",
+    "text": "Verifying Webhook HMAC Signatures \u2014 Section 4. Every webhook request includes the X-Triage-Signature header computed as HMAC-SHA256 of the raw request body using your webhook signing secret. Reference code DOC-040.",
+    "title": "Verifying Webhook HMAC Signatures (Part 4)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_041",
+    "source": "docs/api/rate_limit_headers_part4.md",
+    "text": "Understanding API Rate Limit Headers \u2014 Section 4. Responses include X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After headers. Default burst limit is 600 requests per minute; HTTP 429 indicates throttling. Reference code DOC-041.",
+    "title": "Understanding API Rate Limit Headers (Part 4)"
+  },
+  {
+    "category": "billing",
+    "doc_id": "doc_042",
+    "source": "docs/billing/invoice_download_part4.md",
+    "text": "Downloading Monthly PDF Invoices \u2014 Section 4. Billing owners can download PDF invoices from Billing > History. Invoices are generated on the 1st of each month at 02:00 UTC. Reference code DOC-042.",
+    "title": "Downloading Monthly PDF Invoices (Part 4)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_043",
+    "source": "docs/api/sandbox_keys_part4.md",
+    "text": "Sandbox vs Production Environments \u2014 Section 4. Sandbox API keys are prefixed with sk_test_ and point to sandbox.api.triage-demo.local. Production keys use sk_live_. Reference code DOC-043.",
+    "title": "Sandbox vs Production Environments (Part 4)"
+  },
+  {
+    "category": "api",
+    "doc_id": "doc_044",
+    "source": "docs/api/pagination_cursor_part4.md",
+    "text": "Cursor-Based Pagination in REST Endpoints \u2014 Section 4. List endpoints accept limit (1-100, default 25) and cursor query parameters. Use next_cursor from the response payload to fetch the next page. Reference code DOC-044.",
+    "title": "Cursor-Based Pagination in REST Endpoints (Part 4)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_045",
+    "source": "docs/security/audit_log_export_part4.md",
+    "text": "Exporting Security Audit Logs \u2014 Section 4. Audit logs can be exported as CSV or JSONL from Admin > Audit Logs for up to 90 days. Reference code DOC-045.",
+    "title": "Exporting Security Audit Logs (Part 4)"
+  },
+  {
+    "category": "security",
+    "doc_id": "doc_046",
+    "source": "docs/security/ip_allowlist_part4.md",
+    "text": "Configuring IP Allowlists \u2014 Section 4. Enterprise tenants can restrict API access by adding CIDR blocks under Admin > Network > IP Allowlist. Reference code DOC-046.",
+    "title": "Configuring IP Allowlists (Part 4)"
+  },
+  {
+    "category": "auth",
+    "doc_id": "doc_047",
+    "source": "docs/auth/oauth_scopes_part4.md",
+    "text": "OAuth 2.0 Token Scopes Reference \u2014 Section 4. Available OAuth scopes are read:tickets, write:tickets, read:metrics, and admin:org. Access tokens expire after 3600 seconds. Reference code DOC-047.",
+    "title": "OAuth 2.0 Token Scopes Reference (Part 4)"
+  },
+  {
+    "category": "sdk",
+    "doc_id": "doc_048",
+    "source": "docs/sdk/sdk_401_403_part4.md",
+    "text": "Troubleshooting HTTP 401 and 403 SDK Errors \u2014 Section 4. HTTP 401 means the API key or Bearer token is missing or expired. HTTP 403 means the token lacks the required scope or is blocked by an IP allowlist. Reference code DOC-048.",
+    "title": "Troubleshooting HTTP 401 and 403 SDK Errors (Part 4)"
+  }
+]

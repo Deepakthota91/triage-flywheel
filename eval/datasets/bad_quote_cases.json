@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "bq_01",
+    "claim_text": "OrderValidator crashed on zip_code.",
+    "claimed_quote": "FatalCrashException at OrderValidator.run(OrderValidator.java:999) missing field zip_code",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:55:03Z ERROR NullPointerException at TaxCalculator.compute(TaxCalculator.java:142) missing field tax_region"
+  },
+  {
+    "case_id": "bq_02",
+    "claim_text": "Replica node 9 hit deadlock timeout.",
+    "claimed_quote": "CRITICAL deadlock_timeout_ms=50000 active_shards=16 on replica_node_9",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:56:02Z WARN connection_pool_utilization=100% max_connections=100"
+  },
+  {
+    "case_id": "bq_03",
+    "claim_text": "TLSv1.0 cipher mismatch on internal-vault.",
+    "claimed_quote": "cipher_suite_mismatch TLSv1.0 deprecated on internal-vault.corp",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T10:00:02Z ERROR tls_handshake_failed reason=certificate_expired cn=*.api.triage-demo.local"
+  },
+  {
+    "case_id": "bq_04",
+    "claim_text": "Kafka broker 77 went offline with disk corruption.",
+    "claimed_quote": "kafka_broker_offline broker_id=77 disk_corruption=true",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:52:10Z WARN consumer_lag=9850 partition=3 worker_concurrency=1"
+  },
+  {
+    "case_id": "bq_05",
+    "claim_text": "Native C++ segfault in libsearch.so.",
+    "claimed_quote": "Segmentation fault in native C++ parser library libsearch.so",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:56:11Z ERROR OutOfMemoryError: Java heap space limit_mb=2048 used_mb=2047"
+  },
+  {
+    "case_id": "bq_06",
+    "claim_text": "BGP route flap caused packet loss.",
+    "claimed_quote": "BGP route flap detected on ASN 64512 transit peering link",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:58:01Z ERROR DNSLookupError host=auth-service.internal rcode=NXDOMAIN server=10.96.0.10"
+  },
+  {
+    "case_id": "bq_07",
+    "claim_text": "WAF blocked subnet 198.51.100.0/24.",
+    "claimed_quote": "DDoS mitigation WAF_BLOCK_991 triggered from subnet 198.51.100.0/24",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:57:04Z WARN rate_limit_exceeded status=429 limit_rpm=60 policy=default_strict"
+  },
+  {
+    "case_id": "bq_08",
+    "claim_text": "Permissions error on pg_hba.conf.",
+    "claimed_quote": "Permission denied chmod 0600 required on /etc/postgresql/pg_hba.conf",
+    "is_fabricated": true,
+    "source_text": "2026-11-26T09:58:22Z ERROR PANIC: could not write to log file pg_wal/0000000100000042: No space left on device"
+  },
+  {
+    "case_id": "bq_09",
+    "claim_text": "Old keys expire in 5 minutes.",
+    "claimed_quote": "Pass the key in Authorization-Legacy-V1 header; old keys expire in 5 minutes.",
+    "is_fabricated": true,
+    "source_text": "Pass the key in the X-API-Key header. Old keys remain active for a 24-hour grace period."
+  },
+  {
+    "case_id": "bq_10",
+    "claim_text": "Webhooks use RSA-4096 signatures.",
+    "claimed_quote": "Webhooks use RSA-4096 signatures in the X-Webhook-RSA-Sig header.",
+    "is_fabricated": true,
+    "source_text": "Every webhook request includes the X-Triage-Signature header computed as HMAC-SHA256."
+  }
+]

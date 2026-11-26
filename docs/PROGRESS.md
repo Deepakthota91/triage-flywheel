@@ -2,7 +2,7 @@
 
 ## Phase Checklist
 - [x] Phase 0: Foundation (`make up && make test`, `make lint`, and `make test-live` all green)
-- [ ] Phase 1: Data and Mock World
+- [x] Phase 1: Data and Mock World (10 services, 14 scenarios, 48 docs, 156 tickets, 10 bad-quote cases; deterministic seed verified)
 - [ ] Phase 2: Triage Engine
 - [ ] Phase 3: Low-Tier RAG + Claim–Evidence Layer
 - [ ] Phase 4: Moderate-Tier Agent Loop
@@ -11,6 +11,15 @@
 - [ ] Phase 7: Dashboard
 - [ ] Phase 8: Benchmark and Report
 - [ ] Phase 9: Hardening and Docs
+
+---
+
+## Phase 1 Plan: Data and Mock World
+1. Define 10 services, dependency graph, and 14 fault scenarios (including hardware, third-party, seen-family, and unseen-family) in `mock_telemetry/scenarios.py`.
+2. Expose read-only telemetry endpoints (`/services/{service}/health|metrics|logs|deploys|dependencies`) in `mock_telemetry/main.py`.
+3. Implement deterministic `eval/seed_data.py` (`seed=42`) generating 48 RAG docs, 156 labeled tickets (52 Low, 62 Moderate, 42 Hard; 70/30 train/test; sentiment nuances), 10 bad-quote fabrication cases, and hidden grading profiles in `eval/hidden_profiles/`.
+4. Commit generated datasets and verify running `make seed` twice produces byte-identical files.
+5. Add unit tests in `tests/unit/test_phase1_data.py` and verify `make test && make lint` pass.
 
 ---
 

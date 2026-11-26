@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cust_001",
+    "name": "AcmeTenant-01",
+    "sla_class": "BRONZE"
+  },
+  {
+    "id": "cust_002",
+    "name": "AcmeTenant-02",
+    "sla_class": "SILVER"
+  },
+  {
+    "id": "cust_003",
+    "name": "AcmeTenant-03",
+    "sla_class": "GOLD"
+  },
+  {
+    "id": "cust_004",
+    "name": "AcmeTenant-04",
+    "sla_class": "PLATINUM"
+  },
+  {
+    "id": "cust_005",
+    "name": "AcmeTenant-05",
+    "sla_class": "BRONZE"
+  },
+  {
+    "id": "cust_006",
+    "name": "AcmeTenant-06",
+    "sla_class": "SILVER"
+  },
+  {
+    "id": "cust_007",
+    "name": "AcmeTenant-07",
+    "sla_class": "GOLD"
+  },
+  {
+    "id": "cust_008",
+    "name": "AcmeTenant-08",
+    "sla_class": "PLATINUM"
+  },
+  {
+    "id": "cust_009",
+    "name": "AcmeTenant-09",
+    "sla_class": "BRONZE"
+  },
+  {
+    "id": "cust_010",
+    "name": "AcmeTenant-10",
+    "sla_class": "SILVER"
+  },
+  {
+    "id": "cust_011",
+    "name": "AcmeTenant-11",
+    "sla_class": "GOLD"
+  },
+  {
+    "id": "cust_012",
+    "name": "AcmeTenant-12",
+    "sla_class": "PLATINUM"
+  },
+  {
+    "id": "cust_013",
+    "name": "AcmeTenant-13",
+    "sla_class": "BRONZE"
+  },
+  {
+    "id": "cust_014",
+    "name": "AcmeTenant-14",
+    "sla_class": "SILVER"
+  },
+  {
+    "id": "cust_015",
+    "name": "AcmeTenant-15",
+    "sla_class": "GOLD"
+  },
+  {
+    "id": "cust_016",
+    "name": "AcmeTenant-16",
+    "sla_class": "PLATINUM"
+  },
+  {
+    "id": "cust_017",
+    "name": "AcmeTenant-17",
+    "sla_class": "BRONZE"
+  },
+  {
+    "id": "cust_018",
+    "name": "AcmeTenant-18",
+    "sla_class": "SILVER"
+  },
+  {
+    "id": "cust_019",
+    "name": "AcmeTenant-19",
+    "sla_class": "GOLD"
+  },
+  {
+    "id": "cust_020",
+    "name": "AcmeTenant-20",
+    "sla_class": "PLATINUM"
+  }
+]
