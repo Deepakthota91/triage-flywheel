@@ -1,0 +1,9 @@
+# Architecture & Build Decisions (`triage-flywheel`)
+
+| Date | Topic | Decision | Rationale |
+|------|-------|----------|-----------|
+| 2026-11-26 | Spec Source | Use `PRD no antropic.md` as the authoritative spec | User explicitly pointed to `PRD no antropic.md` (Groq-only runtime, no Anthropic runtime dependency). |
+| 2026-11-26 | Python Version | Use Python 3.13 (`/opt/homebrew/bin/python3.13`) locally, `python:3.12-slim` in Docker | Local machine has 3.11, 3.13, 3.14 (no 3.12); `requires-python = ">=3.12"` supports both 3.12 in Docker and 3.13 locally. |
+| 2026-11-26 | Package Manager | Standard `venv` + `pip` locally (with `pyproject.toml` pinned deps) | `uv` is not installed on this machine; `Makefile` supports both `uv` if present or `.venv` fallback. |
+| 2026-11-26 | Docker / Live Groq | Write full `docker-compose.yml` and `make test-live`, verify offline unit tests locally | `docker` is not installed on this machine and `GROQ_API_KEY` is not yet configured; offline tests use the record/replay cache and SQLite/in-memory where needed until Postgres/Docker are available. |
+| 2026-11-26 | Groq Model IDs | `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `moonshotai/kimi-k2-instruct-0905` in `config.yaml` | Per PRD Section 6.2; to be verified against `console.groq.com/docs/models` when running `make test-live`. |

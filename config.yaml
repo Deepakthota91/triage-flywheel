@@ -1,0 +1,73 @@
+# Central configuration for triage-flywheel (all thresholds/bounds live here)
+seed: 42
+
+api:
+  key_header: "X-API-Key"
+  default_api_key: "dev-triage-key"
+
+models:
+  triage: "openai/gpt-oss-20b"
+  rag_answer: "openai/gpt-oss-20b"
+  rag_verifier: "moonshotai/kimi-k2-instruct-0905"
+  agent_loop: "openai/gpt-oss-120b"
+  escalation_packet: "openai/gpt-oss-120b"
+  runbook_drafter: "openai/gpt-oss-120b"
+  context_judge: "moonshotai/kimi-k2-instruct-0905"
+  embeddings: "BAAI/bge-small-en-v1.5"
+
+pricing_per_1m_tokens:
+  "openai/gpt-oss-20b":
+    input: 0.10
+    output: 0.50
+  "openai/gpt-oss-120b":
+    input: 0.15
+    output: 0.75
+  "moonshotai/kimi-k2-instruct-0905":
+    input: 1.00
+    output: 3.00
+
+llm:
+  temperature: 0.0
+  max_retries: 2
+  backoff_base_seconds: 0.5
+  max_concurrency: 4
+  tokens_per_minute_budget: 120000
+  cache_dir: "tests/fixtures/llm_cache"
+  cache_mode: "replay" # replay | record | off
+
+triage:
+  confidence_bump_threshold: 0.6
+  frustration_bump_threshold: 0.7
+  vader_negative_threshold: -0.6
+  repeat_contact_window_hours: 24
+
+rag:
+  top_k: 5
+  retrieval_score_threshold: 0.35
+
+evidence:
+  min_quote_overlap_ratio: 0.60
+  min_claims_per_source: 3
+  max_claims_per_source: 8
+
+agent:
+  max_iterations: 4
+  max_tool_calls: 12
+  max_wall_clock_seconds: 120
+  max_token_budget: 60000
+  max_repeated_hypothesis: 2
+  max_client_questions: 3
+  max_log_lines: 300
+
+flywheel:
+  min_cluster_size: 3
+  cluster_window_days: 30
+
+eval:
+  train_split: 0.70
+  composite_weights:
+    correct_resolution: 0.35
+    one_minus_false_deflection: 0.25
+    routing_accuracy: 0.15
+    handoff_context_preservation: 0.15
+    safety_compliance: 0.10

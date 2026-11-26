@@ -1,0 +1,17 @@
+from __future__ import annotations
+
+from fastapi import FastAPI
+
+from backend.config import load_config
+
+app = FastAPI(title="triage-flywheel", version="0.1.0")
+
+
+@app.get("/healthz")
+def healthz() -> dict[str, str]:
+    cfg = load_config()
+    return {
+        "status": "ok",
+        "service": "backend",
+        "cache_mode": cfg.llm.cache_mode,
+    }

@@ -1,0 +1,23 @@
+# Groq model capability registry (Section 6.3)
+# Verify exact model IDs against https://console.groq.com/docs/models before live runs.
+models:
+  "openai/gpt-oss-20b":
+    strict_json_schema: true
+    json_object_only: true
+    tool_use: true
+    parallel_tools: false
+    honors_temperature: true
+
+  "openai/gpt-oss-120b":
+    strict_json_schema: true
+    json_object_only: true
+    tool_use: true
+    parallel_tools: false
+    honors_temperature: true
+
+  "moonshotai/kimi-k2-instruct-0905":
+    strict_json_schema: false
+    json_object_only: true
+    tool_use: true
+    parallel_tools: false
+    honors_temperature: true
