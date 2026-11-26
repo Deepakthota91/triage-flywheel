@@ -1,86 +1,138 @@
 "use client";
 
-import { useState } from "react";
+import * as React from "react";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { PublicShell } from "@/site/public-shell";
+import { Button, Input } from "@/ui";
+import { ApiError, apiClient } from "@/lib/api/client";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
+const signupSchema = z.object({
+  agency_name: z.string().min(2, "Enter your agency name (at least 2 characters)."),
+  email: z.string().email("Enter a valid work email address."),
+  password: z.string().min(8, "Password must be at least 8 characters."),
+});
+
+type SignupForm = z.infer<typeof signupSchema>;
 
 export default function SignupPage() {
-  const [agencyName, setAgencyName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [verifyToken, setVerifyToken] = useState("");
-  const [apiKey, setApiKey] = useState("");
-  const [error, setError] = useState("");
+  const [submittedEmail, setSubmittedEmail] = React.useState<string | null>(null);
+  const [serverError, setServerError] = React.useState<string | null>(null);
 
-  async function handleSignup(e: React.FormEvent) {
-    e.preventDefault();
-    setError("");
-    const res = await fetch(`${API_BASE}/v1/auth/signup`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ agency_name: agencyName, email, password }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setError(data.detail || "Signup failed");
-      return;
-    }
-    setVerifyToken(data.verification_token || "");
-  }
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignupForm>({
+    resolver: zodResolver(signupSchema),
+  });
 
-  async function handleVerify() {
-    setError("");
-    const res = await fetch(`${API_BASE}/v1/auth/verify`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ verification_token: verifyToken }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setError(data.detail || "Verification failed");
-      return;
+  async function onSubmit(values: SignupForm) {
+    setServerError(null);
+    try {
+      const res = await apiClient.signup(values);
+      setSubmittedEmail(res.verification_email);
+    } catch (e) {
+      if (e instanceof ApiError) {
+        setServerError(e.message);
+      } else {
+        setServerError("Unable to create account. Try again.");
+      }
     }
-    setApiKey(data.api_key || "");
   }
 
   return (
-    <div className="card" style={{ maxWidth: 520, margin: "0 auto" }}>
-      <h2>Register Your Agency</h2>
-      {error && <p style={{ color: "#f87171" }}>{error}</p>}
-      <form onSubmit={handleSignup}>
-        <label>Agency Name</label>
-        <input value={agencyName} onChange={(e) => setAgencyName(e.target.value)} required />
-        <label>Admin Email</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <label>Password (min 8 chars)</label>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button className="btn" type="submit">
-          Sign Up
-        </button>
-      </form>
+    <PublicShell>
+      <div className="mx-auto max-w-[440px] space-y-6 py-16">
+        {submittedEmail ? (
+          <div className="space-y-4 rounded-[var(--radius-table)] border border-[var(--rule)] p-6">
+            <h1 className="text-[24px] font-semibold">Check your email</h1>
+            <p className="text-[14px] text-[var(--text-muted)]">
+              We sent a one-time verification link to{" "}
+              <strong className="text-[var(--ink)]">{submittedEmail}</strong>.
+              The link expires in 24 hours.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/verify-email?token=dev-verify-token"
+                className="inline-flex h-9 items-center rounded-[var(--radius-control)] bg-[var(--accent)] px-4 text-[14px] font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              >
+                Open verification step
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <>
+            <header className="space-y-2">
+              <h1 className="text-[24px] font-semibold tracking-tight">
+                Get your API key
+              </h1>
+              <p className="text-[14px] text-[var(--text-muted)]">
+                Create an agency workspace. Your first API key is generated
+                once you verify your email.
+              </p>
+            </header>
 
-      {verifyToken && (
-        <div style={{ marginTop: 20, borderTop: "1px solid #243055", paddingTop: 16 }}>
-          <p style={{ fontSize: 14 }}>
-            Verification token generated (check Mailpit in dev): <code>{verifyToken}</code>
-          </p>
-          <button className="btn" type="button" onClick={handleVerify}>
-            Verify Email &amp; Issue API Key
-          </button>
-        </div>
-      )}
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="space-y-4"
+              noValidate
+            >
+              {serverError ? (
+                <div
+                  role="alert"
+                  className="rounded-[var(--radius-control)] border border-[var(--danger)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-[14px] text-[var(--danger)]"
+                >
+                  {serverError}
+                </div>
+              ) : null}
 
-      {apiKey && (
-        <div className="card" style={{ marginTop: 16, background: "#0f172a" }}>
-          <strong>Your API Key (shown once — copy now):</strong>
-          <pre style={{ overflowX: "auto" }}>{apiKey}</pre>
-        </div>
-      )}
-    </div>
+              <Input
+                label="Agency name"
+                placeholder="MetroWater Board"
+                error={errors.agency_name?.message}
+                {...register("agency_name")}
+              />
+
+              <Input
+                label="Administrator email"
+                type="email"
+                autoComplete="email"
+                placeholder="admin@agency.gov"
+                error={errors.email?.message}
+                {...register("email")}
+              />
+
+              <Input
+                label="Password"
+                type="password"
+                autoComplete="new-password"
+                hint="At least 8 characters."
+                error={errors.password?.message}
+                {...register("password")}
+              />
+
+              <Button
+                type="submit"
+                variant="primary"
+                className="w-full"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Creating workspace…" : "Get your API key"}
+              </Button>
+            </form>
+
+            <p className="text-[13px] text-[var(--text-muted)]">
+              Already have an account?{" "}
+              <Link href="/login" className="text-[var(--accent)] hover:underline">
+                Log in
+              </Link>
+            </p>
+          </>
+        )}
+      </div>
+    </PublicShell>
   );
 }

@@ -1,40 +1,28 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "./globals.css";
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Triage Flywheel — Autonomous Tiered Incident Triage",
-  description: "Multi-tenant autonomous incident triage, grounded RAG, and HITL flywheel.",
+  title: "triage-flywheel — Grounded support from your agency's documents",
+  description:
+    "Connect your support channels to an AI triage engine that cites your agency's active documents, checks claims before replying, and routes unresolved cases to your team.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body>
-        <header style={{ borderBottom: "1px solid #243055", padding: "14px 24px" }}>
-          <nav
-            style={{
-              maxWidth: 1100,
-              margin: "0 auto",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 16,
-            }}
-          >
-            <Link href="/" style={{ fontWeight: 700, fontSize: 18, color: "#fff" }}>
-              Triage Flywheel
-            </Link>
-            <div style={{ display: "flex", gap: 18, fontSize: 14 }}>
-              <Link href="/docs">API Docs</Link>
-              <Link href="/status">Status</Link>
-              <Link href="/dashboard">Dashboard</Link>
-              <Link href="/login">Login</Link>
-              <Link href="/signup">Get API Key</Link>
-            </div>
-          </nav>
-        </header>
-        <main className="container">{children}</main>
+      <head>
+        <meta name="csrf-token" content="csrf-session-token" />
+      </head>
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

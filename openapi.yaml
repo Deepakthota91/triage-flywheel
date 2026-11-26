@@ -1,0 +1,257 @@
+openapi: 3.1.0
+info:
+  title: triage-flywheel Agency Platform API
+  version: 1.0.0
+  description: >
+    Multi-tenant autonomous customer support triage API. Agencies authenticate
+    server-to-server calls with an API key (`Authorization: Bearer tf_live_...`)
+    and dashboard calls with an HttpOnly session cookie + CSRF token.
+servers:
+  - url: https://api.triage-flywheel.example
+    description: Production API
+paths:
+  /v1/tickets:
+    post:
+      summary: Submit a customer support ticket
+      operationId: createTicket
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [external_id, customer_ref, subject, body, channel]
+              properties:
+                external_id: { type: string }
+                customer_ref: { type: string }
+                subject: { type: string }
+                body: { type: string }
+                channel: { type: string, enum: [web, email, chat, api] }
+                language: { type: string, default: en }
+                service_hint: { type: string }
+      responses:
+        "202":
+          description: Ticket accepted for triage
+        "429":
+          description: Rate limit or monthly quota exceeded
+  /v1/tickets/{id}:
+    get:
+      summary: Get ticket status, tier, answer, and citations
+      operationId: getTicket
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ticket detail
+        "404":
+          description: Ticket not found
+  /v1/tickets/{id}/client-answer:
+    post:
+      summary: Provide an answer to a structured follow-up question
+      operationId: submitClientAnswer
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer]
+              properties:
+                answer: { type: string }
+      responses:
+        "200":
+          description: Answer recorded and triage resumed
+  /v1/tickets/{id}/feedback:
+    post:
+      summary: Submit end-customer feedback on a resolved ticket
+      operationId: submitTicketFeedback
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [helpful]
+              properties:
+                helpful: { type: boolean }
+                comment: { type: string }
+      responses:
+        "200":
+          description: Feedback recorded
+  /v1/tickets/{id}/request-human:
+    post:
+      summary: Escalate a ticket immediately to the agency's human queue
+      operationId: requestHuman
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ticket moved to human queue
+  /v1/tickets/{id}/events:
+    get:
+      summary: Stream ticket progress via Server-Sent Events
+      operationId: streamTicketEvents
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: text/event-stream of ticket progress events
+  /v1/documents:
+    get:
+      summary: List agency documents
+      operationId: listDocuments
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: Paginated document list
+    post:
+      summary: Upload a document for ingestion
+      operationId: uploadDocument
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "202":
+          description: Document accepted for scanning and indexing
+  /v1/documents/url:
+    post:
+      summary: Fetch a public URL into the knowledge base
+      operationId: ingestDocumentUrl
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "202":
+          description: URL queued for SSRF-checked fetch and ingestion
+  /v1/documents/{id}:
+    get:
+      summary: Get document status and metadata
+      operationId: getDocument
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Document record
+    put:
+      summary: Upload a new document version
+      operationId: replaceDocument
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: New version queued
+    delete:
+      summary: Delete document, chunks, vectors, and stored file
+      operationId: deleteDocument
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Document deleted
+  /v1/documents/{id}/reindex:
+    post:
+      summary: Re-chunk and re-embed a document from its stored original
+      operationId: reindexDocument
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Re-index queued
+  /v1/ingest/status:
+    get:
+      summary: Get document ingestion counts by status and recent failures
+      operationId: getIngestStatus
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: Ingestion summary
+  /v1/faq/import:
+    post:
+      summary: Bulk import FAQ pairs from CSV
+      operationId: importFaqCsv
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "202":
+          description: FAQ CSV queued for indexing
+  /v1/config:
+    put:
+      summary: Update agency display name, tone, scope statement, SLA rules, and retention
+      operationId: updateTenantConfig
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: Updated configuration
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: tf_live_<prefix>_<secret>
