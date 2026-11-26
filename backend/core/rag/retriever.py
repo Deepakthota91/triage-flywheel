@@ -4,6 +4,7 @@ import json
 import math
 import re
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,8 @@ def _tokenize(text: str) -> list[str]:
 class IndexedChunk(BaseModel):
     doc_id: str
     tenant_id: str = "default"
+    service_id: str | None = None
+    valid_until: datetime | None = None
     source: str
     title: str
     category: str
@@ -64,9 +67,17 @@ class HybridRetriever:
         for d in docs:
             full_text = f"{d.get('title', '')} {d.get('text', '')}"
             emb = d.get("embedding") or self.embedder.embed(full_text)
+            raw_vu = d.get("valid_until")
+            parsed_vu = (
+                datetime.fromisoformat(raw_vu)
+                if isinstance(raw_vu, str)
+                else raw_vu
+            )
             chunk = IndexedChunk(
                 doc_id=str(d["doc_id"]),
                 tenant_id=str(d.get("tenant_id", "default")),
+                service_id=d.get("service_id"),
+                valid_until=parsed_vu,
                 source=str(d.get("source", "")),
                 title=str(d.get("title", "")),
                 category=str(d.get("category", "general")),
@@ -129,10 +140,16 @@ class HybridRetriever:
         return min(1.0, score / max_possible)
 
     def search(
-        self, query: str, top_k: int = 5, tenant_id: str | None = None
+        self,
+        query: str,
+        top_k: int = 5,
+        tenant_id: str | None = None,
+        service_id: str | None = None,
+        now: datetime | None = None,
     ) -> list[RetrievedChunk]:
         if not self.chunks:
             return []
+        ref_now = now or datetime.now(UTC)
         q_emb = self.embedder.embed(query)
         q_tokens = _tokenize(query)
 
@@ -140,6 +157,16 @@ class HybridRetriever:
         for idx, ch in enumerate(self.chunks):
             if tenant_id is not None and ch.tenant_id != tenant_id:
                 continue
+            if service_id is not None and ch.service_id != service_id:
+                continue
+            if ch.valid_until is not None:
+                vu = (
+                    ch.valid_until.replace(tzinfo=UTC)
+                    if ch.valid_until.tzinfo is None
+                    else ch.valid_until
+                )
+                if vu < ref_now:
+                    continue
             vec_s = cosine_similarity(q_emb, ch.embedding)
             kw_s = self._bm25_score(q_tokens, idx)
             hybrid = 0.45 * vec_s + 0.55 * kw_s

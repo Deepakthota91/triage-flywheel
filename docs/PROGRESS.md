@@ -9,12 +9,21 @@
 - [x] Phase 5: HITL Escalation (all 7 stop reasons pass validator; SLA queue & claim/resolve API green; live context_score=1.0, transfer=1.90s)
 - [x] Phase 6: Learning Flywheel (E2E 3+ resolutions -> draft -> approve -> Low-tier RAG tier drop; HIGH_RISK stripping & zero-leakage tests green)
 - [x] Phase T1: Tenancy and Auth (`tenants`, `users`, `sessions`, `api_keys`, `audit_log`, `tenant_id` + RLS, isolation & RBAC gates; 53 passed)
-- [ ] Phase T2: Knowledge Base and Ingestion (MinIO, parsers, chunker, expiry enforcement, coverage gaps)
+- [x] Phase T2: Knowledge Base and Ingestion (20-page PDF < 60s, checksum no-op, expiry enforcement P5, SSRF/scanner/poisoned-doc security; 61 passed)
 - [ ] Phase T3: Tenant HITL, Notifications, and Signed Webhooks
 - [ ] Phase T4: Agency Dashboard (Next.js) + Stats SQL Ground Truth
 - [ ] Phase T5: Public Website + Onboarding Flow
 - [ ] Phase T6: Hardening & Security (OWASP ASVS L1, SSRF, deletion receipt)
 - [ ] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`make seed-tenants && make demo`)
+
+---
+
+## Phase T2 Plan: Knowledge Base and Ingestion
+1. Add `pypdf`, `python-docx`, `beautifulsoup4`, `python-multipart` to `pyproject.toml` and install; add MinIO/Mailpit to `docker-compose.yml`.
+2. Add `Service`, `Document`, `DocumentVersion`, `IngestJob`, `CoverageGap` models + `DocChunk` metadata columns in `backend/db/models.py` and `0008_kb_ingestion_tables.py`.
+3. Implement `backend/ingestion/`: SSRF guard (`ssrf.py`), file scanner (`scanner.py`), PDF/DOCX/MD/TXT/HTML/CSV parsers (`parsers.py`), heading-aware chunker (`chunker.py`), tenant-prefixed storage (`storage.py`), and status-machine pipeline with idempotency, zero-downtime versioning, and `valid_until` expiry enforcement (`pipeline.py`).
+4. Expose `/v1/services`, `/v1/documents`, `/v1/documents/url`, `/v1/faq/import`, `/v1/ingest/status` in `backend/app/api_public/documents.py` and update `HybridRetriever` to block expired chunks.
+5. Verify 20-page PDF fixture (< 60s), checksum no-op, expiry block, delete cleanup, SSRF/scanner/poisoned-doc security tests, and `make test && make lint`.
 
 ---
 
