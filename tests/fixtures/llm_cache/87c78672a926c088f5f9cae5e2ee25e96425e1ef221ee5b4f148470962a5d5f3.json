@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. We have incident: checkout-service regression after v2.14.3 deploy. Also api-gateway failing. So we need to get dependency graph for checkout-service and maybe api-gateway, and recent deploys for checkout-service. That's two calls. Let's call get_dependency_graph for checkout-service, and get_recent_deploys for checkout-service.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"checkout-service\"}",
+              "name": "get_dependency_graph"
+            },
+            "id": "fc_e2ebecb7-35ce-4509-8ab7-18f3f5fb60bb",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696491,
+  "id": "chatcmpl-1c4427fe-5583-46e9-ac1e-0d9bad184c35",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4a7bb72c24",
+  "usage": {
+    "completion_time": 0.263116352,
+    "completion_tokens": 125,
+    "completion_tokens_details": {
+      "reasoning_tokens": 96
+    },
+    "prompt_time": 0.061177202,
+    "prompt_tokens": 409,
+    "queue_time": 0.159773421,
+    "total_time": 0.324293554,
+    "total_tokens": 534
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxkyfqetkamwymwmtz5f40",
+    "seed": 917200058
+  }
+}

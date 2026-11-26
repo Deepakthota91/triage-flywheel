@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"action\":\"CONTINUE\",\"stage_next\":\"DIAGNOSE\",\"focus\":\"write_volume\",\"hypothesis_id\":\"hyp_1\",\"hypothesis_text\":\"WAL volume is full due to high write volume from upstream services (auth-service, checkout-service, payment-worker, billing-cron)\",\"root_cause_id\":\"\",\"remediation_draft\":\"\",\"confidence\":0.6,\"client_question\":\"\",\"rationale\":\"Disk usage metric shows the WAL volume reached 100% within the last hour, confirming the volume is full. However, the hypothesis attributes the fill to high write volume from upstream services, which has not yet been verified. The next diagnostic step is to examine write\u2011volume metrics or relevant logs to confirm whether write traffic spiked and caused the disk to fill.\"}",
+        "function_call": null,
+        "reasoning": "We need to output EvaluateDecision JSON. Current stage is DIAGNOSE iteration 2. We have new observation: disk_used_pct reached 100% in last point. That suggests WAL volume full due to high write volume. We need to decide next action. At DIAGNOSE stage, we likely continue diagnosing or move to VERIFY if we have enough evidence. We have metric showing full disk. That is strong evidence that root cause is disk full. However we might still need to verify by checking write volume metrics or logs. The hypothesis is that high write volume caused full disk. We have only disk usage metric, not write volume. To verify root cause, we could check write volume metric. So likely continue diagnosing: action CONTINUE, stage_next DIAGNOSE, focus maybe \"write_volume\". Provide hypothesis id hyp_1, hypothesis_text same. root_cause_id maybe not yet determined, but we can set placeholder? The schema requires root_cause_id. Should we set empty? Must be string. Could set \"rc_unknown\". But instruction: never invent metrics or log lines. root_cause_id is identifier for root cause; we may not have determined yet. Could set empty string? Not allowed? It is string, but could be empty. Probably better to set empty string. But required field must be present. Use \"\".\n\nProvide confidence maybe 0.6. Provide rationale.\n\nThus JSON.",
+        "role": "assistant",
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795696825,
+  "id": "chatcmpl-232b17f2-e95d-4579-b697-37e06ed3f995",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e5b4e54fbb",
+  "usage": {
+    "completion_time": 1.625725209,
+    "completion_tokens": 455,
+    "completion_tokens_details": {
+      "reasoning_tokens": 288
+    },
+    "prompt_time": 0.744916215,
+    "prompt_tokens": 732,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.38328563,
+    "total_time": 2.370641424,
+    "total_tokens": 1187
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxy2a7em79p2b56qn8y9cd",
+    "seed": 401943226
+  }
+}

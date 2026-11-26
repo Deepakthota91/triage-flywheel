@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypotheses. The hypothesis: backlog caused by surge in requests from upstream services (checkout-service or billing-cron) overwhelming payment-worker capacity.\n\nWe need to gather evidence: maybe metrics of payment-worker queue depth, error_rate, latency, also upstream request rates. Also check recent deploys for payment-worker.\n\nWe can make up to 2 read-only tool calls. Choose get_metrics for payment-worker queue_depth and maybe get_metrics for checkout-service request rate? There's no metric for request rate, but maybe error_rate or latency. Could also get recent deploys for payment-worker.\n\nBetter: get_metrics for payment-worker queue_depth, and get_metrics for checkout-service latency or error_rate to see surge. But metric list includes error_rate, latency_ms, etc. So we can get error_rate for checkout-service.\n\nLet's do two calls: payment-worker queue_depth, and checkout-service error_rate.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"queue_depth\",\"service\":\"payment-worker\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_bd5fdbad-9798-4635-8489-62b7d396d9a4",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696605,
+  "id": "chatcmpl-130ad0d7-88cf-42a2-b30a-c8c527b694ed",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_90620edd96",
+  "usage": {
+    "completion_time": 0.472063893,
+    "completion_tokens": 225,
+    "completion_tokens_details": {
+      "reasoning_tokens": 181
+    },
+    "prompt_time": 0.028438444,
+    "prompt_tokens": 639,
+    "queue_time": 0.369173724,
+    "total_time": 0.500502337,
+    "total_tokens": 864
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxqd3geb98w03c2kb73m5c",
+    "seed": 830029414
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypothesis that Redis is hitting maxmemory and evicting keys. We have memory_pct metric showing 1% usage, which suggests not hitting maxmemory. Need eviction stats: evicted_keys_per_sec metric. Also maybe error_rate from auth-service. Use get_metrics for evicted_keys_per_sec on redis-cache. Also maybe get_metrics error_rate on auth-service. But limit to 2 calls. Let's get evicted_keys_per_sec for redis-cache. And maybe get_metrics memory_pct already done, but we need eviction. So second call: get_metrics metric=evicted_keys_per_sec service=redis-cache.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"evicted_keys_per_sec\",\"service\":\"redis-cache\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_76be9206-d66b-4c27-953a-93c5d801a0f2",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696891,
+  "id": "chatcmpl-16e44dc8-d6fd-476a-8200-bccbdc6848d1",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c868cf1eaa",
+  "usage": {
+    "completion_time": 0.367419907,
+    "completion_tokens": 175,
+    "completion_tokens_details": {
+      "reasoning_tokens": 128
+    },
+    "prompt_time": 0.650210509,
+    "prompt_tokens": 754,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.376380965,
+    "total_time": 1.017630416,
+    "total_tokens": 929
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8by044me6vb6dzg5bfjsysz",
+    "seed": 548080650
+  }
+}

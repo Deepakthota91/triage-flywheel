@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypothesis about DB connection pool health for payment-worker. Use get_metrics for db_connections_used maybe. Also maybe get_recent_deploys to see recent changes. Two calls max. Let's fetch db_connections_used metric for payment-worker. Also maybe error_rate already known but we can get. Use get_metrics metric=db_connections_used service=payment-worker. Also maybe get_metrics metric=memory_pct to see if OOM? But focus DB pool. Use one call for db_connections_used. Second call maybe get_recent_deploys for payment-worker to see recent changes.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"db_connections_used\",\"service\":\"payment-worker\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_873503b7-6589-49cc-9f7f-09168992c1cf",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696502,
+  "id": "chatcmpl-8c622ac1-8d9d-4a90-80db-53dd271ea9b9",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_02b0d31eca",
+  "usage": {
+    "completion_time": 0.338310552,
+    "completion_tokens": 161,
+    "completion_tokens_details": {
+      "reasoning_tokens": 116
+    },
+    "prompt_time": 0.0293259,
+    "prompt_tokens": 610,
+    "queue_time": 0.318791965,
+    "total_time": 0.367636452,
+    "total_tokens": 771
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxm8rme5y95dygz3fw2rwt",
+    "seed": 284843149
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We have a hypothesis that WAL volume is full due to high write volume from upstream services. Need to test concrete hypotheses using get_metrics, get_logs, get_recent_deploys, or search_runbooks. We have already one metric: disk_used_pct shows 100% at 10:00. Need to see write volume metrics: maybe queue_depth? Not sure. Could look at write volume metric? Not listed. Could look at latency, error_rate. Perhaps check write-related metric like \"disk_write_bytes\" not available. Could check \"error_rate\" for orders-db. Also check logs for orders-db for WAL full errors. Also check upstream services write volume: maybe \"http_429_count\"? Not relevant. Could check \"jwt_reject_rate\"? No.\n\nWe can get logs for orders-db for recent errors. Also get metrics for orders-db error_rate. That would test if errors are due to WAL full. Also maybe get metrics for write volume from upstream services: maybe \"disk_used_pct\" for those services? Not relevant.\n\nWe have limit of 2 tool calls. Choose get_logs for orders-db and get_metrics error_rate for orders-db. That should give evidence.\n\nProceed.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"WAL|full|error\",\"service\":\"orders-db\",\"window\":\"1h\"}",
+              "name": "get_logs"
+            },
+            "id": "fc_50f92a51-1e2a-4982-b248-70ae2012ef2d",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696831,
+  "id": "chatcmpl-9fdc60f7-ea42-4d9d-bd10-5542a2e7c53e",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_86dc843b12",
+  "usage": {
+    "completion_time": 0.607270134,
+    "completion_tokens": 289,
+    "completion_tokens_details": {
+      "reasoning_tokens": 241
+    },
+    "prompt_time": 1.924356242,
+    "prompt_tokens": 695,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.157793662,
+    "total_time": 2.531626376,
+    "total_tokens": 984
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxy87yenbafa3n92kvrxx3",
+    "seed": 1753407616
+  }
+}

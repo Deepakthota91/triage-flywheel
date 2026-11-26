@@ -5,12 +5,21 @@
 - [x] Phase 1: Data and Mock World (10 services, 14 scenarios, 48 docs, 156 tickets, 10 bad-quote cases; deterministic seed verified)
 - [x] Phase 2: Triage Engine (90.0% routing accuracy, 100.0% sentiment accuracy on 30 stratified tickets; all override & VADER tests green)
 - [x] Phase 3: Low-Tier RAG + Claim–Evidence Layer (100% Low-tier accuracy on 12 tickets, 0 uncited, 3/3 adversarial escalated, 10/10 bad quotes caught)
-- [ ] Phase 4: Moderate-Tier Agent Loop
+- [x] Phase 4: Moderate-Tier Agent Loop (90.0% root-cause accuracy on 10 scenarios; safety, bounds, plateau, stage-subset, dedup, & pause/resume tests green)
 - [ ] Phase 5: HITL Escalation
 - [ ] Phase 6: Learning Flywheel
 - [ ] Phase 7: Dashboard
 - [ ] Phase 8: Benchmark and Report
 - [ ] Phase 9: Hardening and Docs
+
+---
+
+## Phase 4 Plan: Moderate-Tier Agent Loop
+1. Add `AgentRun`, `AgentStep`, `IncidentEntity`, and `IncidentEdge` models + migration `0004_agent_tables.py`.
+2. Implement deterministic `log_filter.py` (±5 context, chatter summary, 300-line cap, prompt-injection sanitization).
+3. Implement `ReadOnlyToolRegistry` (startup write-tool rejection, stage-subset enforcement, query dedup) and `TelemetryAdapter` (`tools.py`).
+4. Implement light entity/edge incident state (`incident_state.py`) and LangGraph cyclic loop (`graph.py`) with two-step Groq tool/decision calls, bounds, plateau stop, `VERIFY` + `EvidenceVerifier` gate, and DB checkpointing/resume.
+5. Write unit & safety tests (`tests/safety/test_agent_safety.py`, `tests/unit/test_phase4_agent.py`) + live Moderate eval (`eval/eval_agent.py` ≥ 70% root-cause gate).
 
 ---
 

@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to verify hypothesis that search-index memory leak causing OOM kills. We can get metrics memory_pct for search-index, also maybe get logs for OOM events. Use at most 2 read-only calls. Let's call get_metrics memory_pct for search-index over 1h. Also get_logs for search-index with query \"OOM\" or similar.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"memory_pct\",\"service\":\"search-index\",\"window\":\"1h\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_42f8b79f-e5a0-447d-aab0-0ac76d663083",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696700,
+  "id": "chatcmpl-1fe564f5-33eb-42e3-933a-9edef3d5d0d8",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4200b3f836",
+  "usage": {
+    "completion_time": 0.243147839,
+    "completion_tokens": 116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 72
+    },
+    "prompt_time": 0.025960845,
+    "prompt_tokens": 606,
+    "queue_time": 0.319524534,
+    "total_time": 0.269108684,
+    "total_tokens": 722
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxtaa3e9xr3f352qeh1yt4",
+    "seed": 1553296780
+  }
+}

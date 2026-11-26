@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. We need to gather evidence: likely check health of api-gateway, its dependencies, recent deploys. We can call get_service_health for api-gateway, and get_recent_deploys for api-gateway. That's two calls. Then summarize affected services: maybe downstream services like auth-service, checkout-service, etc. But we need evidence. Let's call get_service_health for api-gateway.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"api-gateway\"}",
+              "name": "get_service_health"
+            },
+            "id": "fc_834064ca-5c70-4242-841b-7360c52ffb94",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696770,
+  "id": "chatcmpl-ea9a626e-04ef-430b-8f7e-a58a0a7b63d7",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_854fa9be4c",
+  "usage": {
+    "completion_time": 0.285919117,
+    "completion_tokens": 136,
+    "completion_tokens_details": {
+      "reasoning_tokens": 106
+    },
+    "prompt_time": 0.02751203,
+    "prompt_tokens": 403,
+    "queue_time": 0.447251897,
+    "total_time": 0.313431147,
+    "total_tokens": 539
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxwf1xe00r17sma6w1kz74",
+    "seed": 1403550432
+  }
+}

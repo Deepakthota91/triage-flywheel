@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypotheses. Hypothesis: CoreDNS misconfigured or failing causing NXDOMAIN for auth-service DNS lookups. Need metrics about dns_errors for auth-service already shown low (0.01). Maybe need CoreDNS service metrics? There's no CoreDNS listed as known service. But we can check dns_errors for other services like api-gateway. Also maybe check logs for auth-service for DNS errors. Use get_logs for auth-service with query \"NXDOMAIN\". Also maybe get_metrics for dns_errors on api-gateway. That's two calls. Let's do that.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"NXDOMAIN\",\"service\":\"auth-service\",\"window\":\"15m\"}",
+              "name": "get_logs"
+            },
+            "id": "fc_c14b7522-f544-422f-a7b0-977c73022726",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696744,
+  "id": "chatcmpl-4c46ffe0-35ca-4f8d-859a-3c571e956307",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_0708ac49a5",
+  "usage": {
+    "completion_time": 0.33625273,
+    "completion_tokens": 159,
+    "completion_tokens_details": {
+      "reasoning_tokens": 115
+    },
+    "prompt_time": 0.041830395,
+    "prompt_tokens": 748,
+    "queue_time": 0.25745697,
+    "total_time": 0.378083125,
+    "total_tokens": 907
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxvngcerctggnqd3ka69yk",
+    "seed": 1090605288
+  }
+}

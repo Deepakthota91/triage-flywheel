@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We have a ticket about payment-worker queue backlog. Already have metric queue_depth showing rise to 9850. Need to test hypotheses. Hypothesis: surge from upstream services (checkout-service or billing-cron) overwhelming capacity.\n\nWe need to check metrics for upstream request rates or error rates. Could get metrics for checkout-service request rate? Not listed metric types: error_rate, latency_ms, db_connections_used, queue_depth, memory_pct, disk_used_pct, http_429_count, evicted_keys_per_sec, jwt_reject_rate, tls_handshake_failures, dns_errors. No request_rate metric. Could check error_rate for checkout-service maybe high errors causing retries? Or queue depth for payment-worker is high. Also maybe check recent deploys for payment-worker to see if recent change caused slowdown. Also check logs for payment-worker errors.\n\nWe can pick at most 2 read-only tool calls. Choose get_metrics for payment-worker latency_ms to see processing slowdown, and get_recent_deploys for payment-worker to see recent changes. Or get_logs for payment-worker to see errors. Let's do get_metrics latency_ms and get_recent_deploys.\n\n",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"latency_ms\",\"service\":\"payment-worker\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_c4024fb2-43b3-4deb-bd91-a81da762d857",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696622,
+  "id": "chatcmpl-c0072621-d486-4f6b-acf4-80499420186e",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9241e9962b",
+  "usage": {
+    "completion_time": 0.577813891,
+    "completion_tokens": 277,
+    "completion_tokens_details": {
+      "reasoning_tokens": 232
+    },
+    "prompt_time": 0.107953927,
+    "prompt_tokens": 780,
+    "queue_time": 0.37352826,
+    "total_time": 0.685767818,
+    "total_tokens": 1057
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxqxsje6ashem0hqskj6e9",
+    "seed": 453365836
+  }
+}

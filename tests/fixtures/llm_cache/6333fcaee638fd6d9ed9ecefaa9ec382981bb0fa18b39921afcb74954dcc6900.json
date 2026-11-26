@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We have a ticket about CoreDNS NXDOMAIN failures for internal auth-service. The working memory already shows metrics: dns_errors metric for auth-service is low (0.01). Logs for auth-service with query NXDOMAIN show no matches. Need to investigate CoreDNS telemetry and logs. We have services list includes api-gateway, auth-service, etc. CoreDNS is not listed as a known service, but maybe part of infrastructure. However we can still query get_metrics for CoreDNS? The tool expects a service name; maybe \"core-dns\" or \"coredns\". Not listed. Could try get_metrics for \"api-gateway\" dns_errors? But we need evidence about CoreDNS failures. Could also get logs for \"api-gateway\" with NXDOMAIN. Or get metrics for \"api-gateway\" error_rate. But we need to test hypothesis: CoreDNS misconfigured causing NXDOMAIN for auth-service DNS lookups. Evidence: auth-service logs show no NXDOMAIN, but maybe DNS errors are captured elsewhere (e.g., CoreDNS service). So we should query metrics for CoreDNS dns_errors, if service exists. Let's try get_metrics for service \"core-dns\".",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"dns_errors\",\"service\":\"core-dns\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_384f8cc8-1f23-4dbf-891b-a8dae89b6022",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696759,
+  "id": "chatcmpl-da9c78c2-f503-4857-ba99-a18990f7c69f",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_fe269835c7",
+  "usage": {
+    "completion_time": 0.594926667,
+    "completion_tokens": 285,
+    "completion_tokens_details": {
+      "reasoning_tokens": 240
+    },
+    "prompt_time": 0.039177577,
+    "prompt_tokens": 820,
+    "queue_time": 0.326751068,
+    "total_time": 0.634104244,
+    "total_tokens": 1105
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxw3nzenz8vhne1k8k5g0x",
+    "seed": 1913504977
+  }
+}

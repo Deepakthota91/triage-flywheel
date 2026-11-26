@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypotheses. Hypothesis: Redis maxmemory eviction causing auth-service errors. Need metrics: redis memory usage, eviction rate. Also auth-service error rate. Use get_metrics for redis-cache memory_pct and evicted_keys_per_sec. Also auth-service error_rate. That's two calls.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"memory_pct\",\"service\":\"redis-cache\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_d05ae144-3361-4101-81dd-d599fc0c80e8",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696875,
+  "id": "chatcmpl-88be2874-26b9-4807-adda-323ef09855e0",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e1a78f200e",
+  "usage": {
+    "completion_time": 0.223831175,
+    "completion_tokens": 104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 60
+    },
+    "prompt_time": 0.071366673,
+    "prompt_tokens": 636,
+    "queue_time": 0.390672354,
+    "total_time": 0.295197848,
+    "total_tokens": 740
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxzn0we66vsxw5mvd0evvk",
+    "seed": 1499413554
+  }
+}

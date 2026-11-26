@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to diagnose cause of OOMKill loop in search-index. Likely memory leak in search-index itself, maybe due to high memory usage, maybe due to redis cache usage. We need to test hypotheses: memory leak in search-index, maybe high memory usage metrics, maybe recent deploy introduced leak, maybe redis cache evictions causing load.\n\nWe can call get_metrics for memory_pct on search-index, also maybe get_metrics for evicted_keys_per_sec on redis-cache. Also get_recent_deploys for search-index. That's two calls. Let's do that.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"memory_pct\",\"service\":\"search-index\",\"window\":\"1h\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_3dd86a20-e5ef-4a57-9b3d-3d17dfc9bf91",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696668,
+  "id": "chatcmpl-b200c0bd-b673-4fcf-99a1-9266d4320483",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_86dc843b12",
+  "usage": {
+    "completion_time": 0.33083187,
+    "completion_tokens": 158,
+    "completion_tokens_details": {
+      "reasoning_tokens": 114
+    },
+    "prompt_time": 0.034018943,
+    "prompt_tokens": 604,
+    "queue_time": 0.156842084,
+    "total_time": 0.364850813,
+    "total_tokens": 762
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxsbknefe937shjcrjwdfb",
+    "seed": 1949086332
+  }
+}

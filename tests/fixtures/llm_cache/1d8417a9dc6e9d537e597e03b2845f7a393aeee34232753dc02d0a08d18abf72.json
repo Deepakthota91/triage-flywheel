@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. The incident: edge TLS certificate failure for edge-proxy causing HTTPS handshake failures at 10:00 UTC. Need to see health of edge-proxy and its dependencies. Likely edge-proxy depends on auth-service? Not sure. We need to call get_service_health for edge-proxy and maybe get_recent_deploys for edge-proxy. That's two calls. Or also get_dependency_graph for edge-proxy to see downstream services. But we have limit 2 calls. We need to identify services affected: edge-proxy is failing TLS handshake, so any service that receives traffic via edge-proxy will be impacted: api-gateway, auth-service, checkout-service, etc. But we need evidence. Let's call get_service_health for edge-proxy. Then get_recent_deploys for edge-proxy.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"edge-proxy\"}",
+              "name": "get_service_health"
+            },
+            "id": "fc_2f7967a0-875c-4b41-a9c7-5db598bc3709",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696544,
+  "id": "chatcmpl-1c9e4d22-1ddd-4bc8-a9ec-997433af5503",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_27194a498a",
+  "usage": {
+    "completion_time": 0.461597872,
+    "completion_tokens": 220,
+    "completion_tokens_details": {
+      "reasoning_tokens": 190
+    },
+    "prompt_time": 0.018442105,
+    "prompt_tokens": 422,
+    "queue_time": 0.159378534,
+    "total_time": 0.480039977,
+    "total_tokens": 642
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxnjb4e9sv7asbctz6968s",
+    "seed": 1719582218
+  }
+}

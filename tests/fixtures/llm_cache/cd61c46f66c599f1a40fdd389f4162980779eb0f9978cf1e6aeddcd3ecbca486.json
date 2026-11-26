@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to verify hypothesis: rate limit too low causing high 429. Need to check metrics: http_429_count, error_rate, maybe latency. Also service health. Use at most 2 read-only calls. Let's get metrics http_429_count for api-gateway, and maybe get_service_health.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"http_429_count\",\"service\":\"api-gateway\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_0ed6bddc-58a9-4a83-9619-00c480152c37",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696793,
+  "id": "chatcmpl-533e6ec5-81f4-4f48-bb57-aaca5c3e7782",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_f640395b96",
+  "usage": {
+    "completion_time": 0.229701157,
+    "completion_tokens": 110,
+    "completion_tokens_details": {
+      "reasoning_tokens": 63
+    },
+    "prompt_time": 0.202004628,
+    "prompt_tokens": 576,
+    "queue_time": 0.545463968,
+    "total_time": 0.431705785,
+    "total_tokens": 686
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxx4exe52vd5gt2s94em0b",
+    "seed": 1845890564
+  }
+}

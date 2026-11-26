@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to diagnose. Hypothesis: TLS cert expired. Need to test via metrics: maybe tls_handshake_failures metric for edge-proxy. Also maybe check recent deploys for edge-proxy. Use at most 2 calls. Let's get metrics tls_handshake_failures for edge-proxy. Also maybe get recent deploys. That should give evidence.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"tls_handshake_failures\",\"service\":\"edge-proxy\",\"window\":\"1h\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_53ea10bb-01fb-4afb-b4fb-e020a071e7d8",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696563,
+  "id": "chatcmpl-6d5027bf-cc0e-4806-95d2-8396655b3114",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_df9620fe21",
+  "usage": {
+    "completion_time": 0.260168585,
+    "completion_tokens": 122,
+    "completion_tokens_details": {
+      "reasoning_tokens": 74
+    },
+    "prompt_time": 0.068459045,
+    "prompt_tokens": 658,
+    "queue_time": 0.370354652,
+    "total_time": 0.32862763,
+    "total_tokens": 780
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxp4cxeyzvvajpy3rjg5ag",
+    "seed": 1707916945
+  }
+}

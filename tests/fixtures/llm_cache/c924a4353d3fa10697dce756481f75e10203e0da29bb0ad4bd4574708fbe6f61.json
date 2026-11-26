@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to diagnose. We can query metrics for checkout-service, maybe error_rate, latency. Also logs. Use at most 2 calls. Let's get metrics error_rate and latency for checkout-service.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"error_rate\",\"service\":\"checkout-service\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_c146ed79-ece4-4353-990b-d1a1a10090e6",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696493,
+  "id": "chatcmpl-9e45248b-0f83-4ba2-8fe0-58666b215738",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a655021f7d",
+  "usage": {
+    "completion_time": 0.181535647,
+    "completion_tokens": 85,
+    "completion_tokens_details": {
+      "reasoning_tokens": 41
+    },
+    "prompt_time": 0.030954716,
+    "prompt_tokens": 637,
+    "queue_time": 0.158550083,
+    "total_time": 0.212490363,
+    "total_tokens": 722
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxm0beeze9maps6njcgvcs",
+    "seed": 143912598
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. We need to gather evidence: likely check health of redis-cache, auth-service, maybe others. Also get dependency graph for auth-service to see downstream/upstream. Also recent deploys for redis-cache and auth-service. We have only 2 calls. Choose get_service_health for redis-cache and auth-service? Or get_dependency_graph for auth-service and get_recent_deploys for redis-cache? The goal: identify affected services and recent changes. Probably need health of redis-cache (eviction storm) and auth-service (failing). Also need recent deploys for those services. That's two calls: get_service_health for redis-cache, get_recent_deploys for auth-service? But we also need dependency graph to see other services impacted. Could combine: get_dependency_graph for auth-service (to see downstream services like api-gateway, etc). And get_recent_deploys for redis-cache (maybe config change). That's two calls. Then we can infer affected services: any that depend on redis-cache (auth-service, maybe session store for other services). Let's do get_dependency_graph for auth-service and get_recent_deploys for redis-cache.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"auth-service\"}",
+              "name": "get_dependency_graph"
+            },
+            "id": "fc_c17d8fa8-7fda-4f65-b3a3-fc835fbf1e8f",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696863,
+  "id": "chatcmpl-ea78fb64-65ca-4f61-bdfe-9ead39f6cda6",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_19b184c447",
+  "usage": {
+    "completion_time": 0.618405952,
+    "completion_tokens": 284,
+    "completion_tokens_details": {
+      "reasoning_tokens": 255
+    },
+    "prompt_time": 0.00796253,
+    "prompt_tokens": 405,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.378066524,
+    "total_time": 0.626368482,
+    "total_tokens": 689
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxz96jetfbqk5dbrxgdyjc",
+    "seed": 957118059
+  }
+}

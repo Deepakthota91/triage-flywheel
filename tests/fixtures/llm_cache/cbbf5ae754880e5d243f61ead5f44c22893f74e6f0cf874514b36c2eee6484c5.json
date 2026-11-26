@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to diagnose why payment-worker is stuck. We have hypothesis about external API latency and DB pool exhaustion. We have metric db_connections_used showing very low usage (0.01). So DB pool exhaustion unlikely. Need other metrics: maybe queue_depth, latency, error_rate, http_429_count, etc. Also logs for payment-worker to see errors or timeouts. We can make up to 2 tool calls. Choose get_metrics for queue_depth and maybe latency_ms or external API latency? There's metric maybe latency_ms for payment-worker (processing latency). Also get_logs for payment-worker for recent errors. Let's fetch queue_depth and maybe latency_ms. Use two calls.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"queue_depth\",\"service\":\"payment-worker\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_2c634a4d-cc8c-4668-a888-2ab36abb2f81",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696512,
+  "id": "chatcmpl-da40ae58-b3dd-4d94-b17f-7839261f90c4",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_02b0d31eca",
+  "usage": {
+    "completion_time": 0.598955849,
+    "completion_tokens": 180,
+    "completion_tokens_details": {
+      "reasoning_tokens": 136
+    },
+    "prompt_time": 0.040214695,
+    "prompt_tokens": 774,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.318677059,
+    "total_time": 0.639170544,
+    "total_tokens": 954
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxmjmnee4az2kcsvaff8pw",
+    "seed": 686627148
+  }
+}

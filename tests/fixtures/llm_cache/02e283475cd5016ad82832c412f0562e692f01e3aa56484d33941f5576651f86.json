@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypothesis about NTP clock skew causing JWT validation failures. Need evidence: maybe check NTP offset metrics? Not listed. Could check jwt_reject_rate already shows increase. Need to see if auth-service's system clock is skewed relative to others. Could check logs for time differences? Maybe logs contain timestamps. Could also check metrics like tls_handshake_failures? Not relevant. Could check recent deploys? Not needed. Could check logs for NTP sync errors. Use get_logs for auth-service with query \"NTP\" or \"clock\". Also maybe check redis-cache logs for time differences. Use at most 2 calls. So call get_logs for auth-service, query \"NTP|clock|skew\". And get_logs for orders-db maybe. But hypothesis about NTP between auth-service and dependent services. Could also get metrics for system time offset if available, but not in list. So logs.\n\nProceed.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"NTP|clock|skew\",\"service\":\"auth-service\",\"window\":\"15m\"}",
+              "name": "get_logs"
+            },
+            "id": "fc_f1494a38-b949-41fa-b804-4411a995d6e6",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696974,
+  "id": "chatcmpl-c2556374-e489-495f-a5d1-9d8a635ed14c",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_27194a498a",
+  "usage": {
+    "completion_time": 0.50300568,
+    "completion_tokens": 240,
+    "completion_tokens_details": {
+      "reasoning_tokens": 191
+    },
+    "prompt_time": 0.031570902,
+    "prompt_tokens": 759,
+    "queue_time": 0.158707225,
+    "total_time": 0.534576582,
+    "total_tokens": 999
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8by2npfessrkmks4zvkphnn",
+    "seed": 1870663539
+  }
+}

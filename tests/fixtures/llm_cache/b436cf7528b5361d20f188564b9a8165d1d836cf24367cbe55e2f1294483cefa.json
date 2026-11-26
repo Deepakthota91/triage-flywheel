@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. We need to gather evidence: likely check health of search-index, its dependencies. Use get_service_health for search-index, maybe get_dependency_graph for search-index to see upstream/downstream services. Also get_recent_deploys for search-index. That's 3 calls, but limit 2. We need to pick at most 2. Perhaps combine: get_dependency_graph for search-index, and get_recent_deploys for search-index. Or health and dependency. The question: \"Identify affected services and recent changes.\" So we need health of search-index and recent deploys. Also dependencies to see other services impacted. Could do get_dependency_graph and get_recent_deploys. That gives dependencies and recent changes. Health maybe not needed because we know it's failing. But to identify affected services, dependencies help. So call get_dependency_graph for search-index, and get_recent_deploys for search-index.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"search-index\"}",
+              "name": "get_dependency_graph"
+            },
+            "id": "fc_f64735e7-f11e-4a62-b080-42d8a6c0c77d",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696655,
+  "id": "chatcmpl-f116fe7a-4375-414d-9808-42bf941116b0",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_47082602e2",
+  "usage": {
+    "completion_time": 0.500404721,
+    "completion_tokens": 236,
+    "completion_tokens_details": {
+      "reasoning_tokens": 207
+    },
+    "prompt_time": 0.017685181,
+    "prompt_tokens": 404,
+    "queue_time": 0.290249517,
+    "total_time": 0.518089902,
+    "total_tokens": 640
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxry37ezc8bt23wmyzhh8y",
+    "seed": 217793484
+  }
+}

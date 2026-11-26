@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypotheses. Hypothesis: CoreDNS misconfigured/failing causing NXDOMAIN for auth-service DNS lookups. Need metrics/logs for auth-service DNS errors? There's metric jwt_reject_rate, dns_errors maybe. Use get_metrics for auth-service dns_errors. Also maybe get_logs for auth-service for DNS errors. That's two calls.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"dns_errors\",\"service\":\"auth-service\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_75d83b87-40af-45fb-bfcd-ecb063b400cd",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696728,
+  "id": "chatcmpl-12a81e47-78e2-4f87-90f9-fa47b4787660",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4a7bb72c24",
+  "usage": {
+    "completion_time": 0.244345549,
+    "completion_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "prompt_time": 0.042034659,
+    "prompt_tokens": 635,
+    "queue_time": 0.15645634,
+    "total_time": 0.286380208,
+    "total_tokens": 750
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxv5k0e1w8b9jv1c4er7b8",
+    "seed": 2034271319
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to verify leading hypothesis. There's no hypothesis text given. Probably we need to hypothesize that checkout-service error_rate spike due to downstream dependency failure. We need to verify by checking metrics/logs for checkout-service and its dependencies. Use at most 2 read-only calls.\n\nWe can get error_rate metric for checkout-service. Also maybe latency. Also health status. Let's call get_metrics for checkout-service error_rate and latency. Then maybe get_service_health for checkout-service. That's two calls.\n\n",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"error_rate\",\"service\":\"checkout-service\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_fc24b60a-95a3-4043-abe2-bca60c8b6b0e",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696496,
+  "id": "chatcmpl-2d5373e0-255d-405b-a54a-f9f08b9af5d6",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_02b0d31eca",
+  "usage": {
+    "completion_time": 0.311288666,
+    "completion_tokens": 144,
+    "completion_tokens_details": {
+      "reasoning_tokens": 100
+    },
+    "prompt_time": 0.04454837,
+    "prompt_tokens": 575,
+    "queue_time": 0.326812584,
+    "total_time": 0.355837036,
+    "total_tokens": 719
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxm2vdea99kpd89qnjmm2m",
+    "seed": 244364075
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test hypothesis hyp_1: backlog caused by surge in requests from upstream services (checkout-service or billing-cron) overwhelming payment-worker capacity.\n\nWe have metrics for payment-worker queue depth showing huge increase. Need to see upstream request rates. Could get metrics for request rate from checkout-service or billing-cron? Metrics list includes error_rate, latency_ms, db_connections_used, queue_depth, memory_pct, disk_used_pct, http_429_count, evicted_keys_per_sec, jwt_reject_rate, tls_handshake_failures, dns_errors. Not request rate. Could look at latency or error_rate of upstream services. Maybe check get_metrics for latency_ms of checkout-service and billing-cron. Also maybe queue depth of payment-worker already high. To test surge, we could check recent deploys of upstream services to see if new code causing surge. But hypothesis is surge in requests, not code change. Could check logs for checkout-service for high request volume? Not available metric. Could check get_metrics for latency_ms of checkout-service; high latency may indicate overload. But we have only two calls allowed. Choose get_metrics for checkout-service request count? Not available. Could use get_metrics for http_429_count for checkout-service? Not listed. Maybe use get_metrics for latency_ms of checkout-service and billing-cron.\n\nLet's call get_metrics for latency_ms of checkout-service 15m.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"latency_ms\",\"service\":\"checkout-service\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_16cf2bb0-25d1-4445-93fd-3a30afc4aefb",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696641,
+  "id": "chatcmpl-c852be7f-3d0e-4832-b151-e7fc7473f76c",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9241e9962b",
+  "usage": {
+    "completion_time": 1.044097964,
+    "completion_tokens": 327,
+    "completion_tokens_details": {
+      "reasoning_tokens": 282
+    },
+    "prompt_time": 0.084097546,
+    "prompt_tokens": 901,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.370622991,
+    "total_time": 1.12819551,
+    "total_tokens": 1228
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxrgeverqsn9c0sbghnacz",
+    "seed": 450283273
+  }
+}

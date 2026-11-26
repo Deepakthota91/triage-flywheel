@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. We need to gather evidence: likely check health of payment-worker, maybe its dependencies like orders-db, redis-cache, notification-svc, billing-cron? Also check recent deploys for payment-worker and maybe related services.\n\nWe have to pick at most 2 calls. Could call get_service_health for payment-worker, and get_dependency_graph for payment-worker to see upstream/downstream. Or get_recent_deploys for payment-worker. Probably need both health and recent deploys. That's two calls. Let's do get_service_health for payment-worker and get_recent_deploys for payment-worker.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"payment-worker\"}",
+              "name": "get_service_health"
+            },
+            "id": "fc_e9c730a1-83d0-42f6-8bbc-e6f26574254e",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696498,
+  "id": "chatcmpl-997d8b20-1bf5-4ddb-af34-3375bd4b6a3d",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8655ddce88",
+  "usage": {
+    "completion_time": 0.368637598,
+    "completion_tokens": 173,
+    "completion_tokens_details": {
+      "reasoning_tokens": 144
+    },
+    "prompt_time": 0.023805097,
+    "prompt_tokens": 413,
+    "queue_time": 0.369639871,
+    "total_time": 0.392442695,
+    "total_tokens": 586
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxm5f2ejh9e9crna2z9c3s",
+    "seed": 1783037727
+  }
+}

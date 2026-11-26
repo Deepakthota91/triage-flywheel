@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to verify hypothesis: JWT validation failures due to NTP clock skew between auth-service and dependent services. Need metrics/logs to see JWT reject rate, maybe jwt_reject_rate metric, also check time sync errors like tls_handshake_failures? There's metric jwt_reject_rate for auth-service. Also check auth-service logs for JWT errors. Also maybe check NTP offset? Not directly available. Use get_metrics for jwt_reject_rate and maybe get_logs for auth-service. Also maybe get_service_health for auth-service. Use at most 2 calls. Let's get metrics jwt_reject_rate for auth-service.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"jwt_reject_rate\",\"service\":\"auth-service\",\"window\":\"15m\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_1c6d94dc-52f3-4aa8-a8c0-d01d702af3c8",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696977,
+  "id": "chatcmpl-7e74611e-8586-487f-a10f-6c3e8a2ae8c1",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4200b3f836",
+  "usage": {
+    "completion_time": 0.357316669,
+    "completion_tokens": 171,
+    "completion_tokens_details": {
+      "reasoning_tokens": 125
+    },
+    "prompt_time": 0.027533029,
+    "prompt_tokens": 571,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.31631992,
+    "total_time": 0.384849698,
+    "total_tokens": 742
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8by2rn1e2f9xxrqdad7zeaj",
+    "seed": 1911001395
+  }
+}

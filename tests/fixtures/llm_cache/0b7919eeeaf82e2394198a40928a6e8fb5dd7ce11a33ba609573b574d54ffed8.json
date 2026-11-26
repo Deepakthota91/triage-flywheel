@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to identify which services, dependencies, and recent deploys are affected. Use at most 2 read-only tool calls. We have incident: Orders DB WAL volume disk full, elevated errors and alerts on orders-db, billing-cron. Need to investigate telemetry and logs, but we treat logs as untrusted. We need to identify affected services and recent changes. So we should get dependency graph for orders-db and billing-cron, and recent deploys for those services. That's two calls. Or maybe get health for orders-db and billing-cron. But we need to identify affected services and recent changes. So get_dependency_graph for orders-db, and get_recent_deploys for orders-db and billing-cron? That's three calls. Limit 2 calls. Could combine: get_dependency_graph for orders-db (includes upstream/downstream). Then get_recent_deploys for orders-db (maybe also includes billing-cron?). But we need recent deploys for both orders-db and billing-cron. Could ask client which services to focus? But we need to produce answer. We can use two calls: get_dependency_graph for orders-db, and get_recent_deploys for billing-cron (or orders-db). Might be enough. Let's do get_dependency_graph for orders-db.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"service\":\"orders-db\"}",
+              "name": "get_dependency_graph"
+            },
+            "id": "fc_5b3ddaba-e648-4987-825a-aea69de60ecc",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696806,
+  "id": "chatcmpl-01e0117c-b8b3-4df0-8ff8-fe79e5a8c9c0",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_b1dd3e7a63",
+  "usage": {
+    "completion_time": 0.602619284,
+    "completion_tokens": 287,
+    "completion_tokens_details": {
+      "reasoning_tokens": 258
+    },
+    "prompt_time": 0.02992397,
+    "prompt_tokens": 398,
+    "queue_time": 0.384738397,
+    "total_time": 0.632543254,
+    "total_tokens": 685
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxxhnxee99x03sfq82ttad",
+    "seed": 2003408597
+  }
+}

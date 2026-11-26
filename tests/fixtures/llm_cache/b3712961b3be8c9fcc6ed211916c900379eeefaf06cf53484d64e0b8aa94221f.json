@@ -1,0 +1,51 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": null,
+        "function_call": null,
+        "reasoning": "We need to test concrete hypotheses. The main hypothesis: WAL volume full due to high write volume from upstream services. We need to gather metrics: maybe write volume, WAL usage, disk usage, error_rate. Also logs from orders-db for errors about WAL full. Also maybe metrics from upstream services for write rates? But we have limited calls (max 2). Choose get_metrics for orders-db: metric maybe disk_used_pct or maybe something like \"disk_used_pct\" for WAL volume? There's metric \"disk_used_pct\". Also maybe \"error_rate\". Could also get logs from orders-db for WAL errors. That's two calls: get_metrics and get_logs.\n\nLet's do get_metrics for orders-db metric disk_used_pct over maybe 1h.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"metric\":\"disk_used_pct\",\"service\":\"orders-db\",\"window\":\"1h\"}",
+              "name": "get_metrics"
+            },
+            "id": "fc_bfecd982-5445-434c-b6e3-3a4fc8112ef3",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795696819,
+  "id": "chatcmpl-179a00eb-c7ad-42f7-9246-3d5168446c0d",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a655021f7d",
+  "usage": {
+    "completion_time": 0.406708817,
+    "completion_tokens": 195,
+    "completion_tokens_details": {
+      "reasoning_tokens": 150
+    },
+    "prompt_time": 0.530168808,
+    "prompt_tokens": 580,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "queue_time": 0.15895091,
+    "total_time": 0.936877625,
+    "total_tokens": 775
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+    "id": "req_01m8bxxy12edhtgsc9r9tmmsw1",
+    "seed": 1162643126
+  }
+}
