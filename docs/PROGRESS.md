@@ -8,9 +8,22 @@
 - [x] Phase 4: Moderate-Tier Agent Loop (90.0% root-cause accuracy on 10 scenarios; safety, bounds, plateau, stage-subset, dedup, & pause/resume tests green)
 - [x] Phase 5: HITL Escalation (all 7 stop reasons pass validator; SLA queue & claim/resolve API green; live context_score=1.0, transfer=1.90s)
 - [x] Phase 6: Learning Flywheel (E2E 3+ resolutions -> draft -> approve -> Low-tier RAG tier drop; HIGH_RISK stripping & zero-leakage tests green)
-- [ ] Phase 7: Dashboard
-- [ ] Phase 8: Benchmark and Report
-- [ ] Phase 9: Hardening and Docs
+- [x] Phase T1: Tenancy and Auth (`tenants`, `users`, `sessions`, `api_keys`, `audit_log`, `tenant_id` + RLS, isolation & RBAC gates; 53 passed)
+- [ ] Phase T2: Knowledge Base and Ingestion (MinIO, parsers, chunker, expiry enforcement, coverage gaps)
+- [ ] Phase T3: Tenant HITL, Notifications, and Signed Webhooks
+- [ ] Phase T4: Agency Dashboard (Next.js) + Stats SQL Ground Truth
+- [ ] Phase T5: Public Website + Onboarding Flow
+- [ ] Phase T6: Hardening & Security (OWASP ASVS L1, SSRF, deletion receipt)
+- [ ] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`make seed-tenants && make demo`)
+
+---
+
+## Phase T1 Plan: Tenancy and Auth
+1. Add `argon2-cffi==23.1.0` to `pyproject.toml` and install into `.venv`.
+2. Add `Tenant`, `User`, `UserSession`, `ApiKey`, `AuditLog` tables and `tenant_id` columns + Postgres RLS policies in `backend/db/models.py` and `0007_tenancy_auth_tables.py`.
+3. Implement `backend/tenancy/` (`TenantContext`, `set_rls_context`, `TenantRepository`) and `backend/auth/` (`argon2id` passwords, `tf_live_` SHA-256 API keys with rotation/grace/revoke, signup/verify/login/lockout, RBAC).
+4. Add `/v1/auth/*`, `/v1/keys/*`, and tenant-scoped `/v1/escalations` + `/v1/runbooks` endpoints (404 on IDOR, never read `tenant_id` from caller input).
+5. Write `tests/isolation/test_t1_isolation.py` covering cross-tenant isolation, canary strings, IDOR 404s, RBAC matrix, key rotation/revocation, and plaintext secret checks.
 
 ---
 

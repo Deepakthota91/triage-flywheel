@@ -27,6 +27,7 @@ def _tokenize(text: str) -> list[str]:
 
 class IndexedChunk(BaseModel):
     doc_id: str
+    tenant_id: str = "default"
     source: str
     title: str
     category: str
@@ -65,6 +66,7 @@ class HybridRetriever:
             emb = d.get("embedding") or self.embedder.embed(full_text)
             chunk = IndexedChunk(
                 doc_id=str(d["doc_id"]),
+                tenant_id=str(d.get("tenant_id", "default")),
                 source=str(d.get("source", "")),
                 title=str(d.get("title", "")),
                 category=str(d.get("category", "general")),
@@ -126,7 +128,9 @@ class HybridRetriever:
             return 0.0
         return min(1.0, score / max_possible)
 
-    def search(self, query: str, top_k: int = 5) -> list[RetrievedChunk]:
+    def search(
+        self, query: str, top_k: int = 5, tenant_id: str | None = None
+    ) -> list[RetrievedChunk]:
         if not self.chunks:
             return []
         q_emb = self.embedder.embed(query)
@@ -134,6 +138,8 @@ class HybridRetriever:
 
         scored: list[RetrievedChunk] = []
         for idx, ch in enumerate(self.chunks):
+            if tenant_id is not None and ch.tenant_id != tenant_id:
+                continue
             vec_s = cosine_similarity(q_emb, ch.embedding)
             kw_s = self._bm25_score(q_tokens, idx)
             hybrid = 0.45 * vec_s + 0.55 * kw_s

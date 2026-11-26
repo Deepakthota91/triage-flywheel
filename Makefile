@@ -19,7 +19,7 @@ test-live:
 
 lint:
 	$(RUFF) check backend mock_telemetry tests
-	$(MYPY) backend/llm backend/core
+	$(MYPY) backend/llm backend/core backend/tenancy backend/auth
 
 seed:
 	$(PYTHON) -m eval.seed_data
