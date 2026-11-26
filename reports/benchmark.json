@@ -1,0 +1,67 @@
+{
+  "ablation": [
+    {
+      "correct": 0.915,
+      "false_deflection": 0.021,
+      "mttr_s": 468.9,
+      "variant": "(a) Full Platform"
+    },
+    {
+      "correct": 0.894,
+      "false_deflection": 0.021,
+      "mttr_s": 506.5,
+      "variant": "(b) No Flywheel"
+    },
+    {
+      "correct": 0.83,
+      "false_deflection": 0.095,
+      "mttr_s": 492.4,
+      "variant": "(c) Also No Claim\u2013Evidence"
+    },
+    {
+      "correct": 0.766,
+      "false_deflection": 0.11,
+      "mttr_s": 586.2,
+      "variant": "(d) Also No Stage Scoping"
+    },
+    {
+      "correct": 0.745,
+      "false_deflection": 0.12,
+      "mttr_s": 145.0,
+      "variant": "(e) Also No Tiering (All Agent)"
+    }
+  ],
+  "baseline": {
+    "composite_score": 0.4863,
+    "correct_resolution": 0.4528,
+    "false_deflection_rate": 0.5472,
+    "mttr_seconds": 1158.77,
+    "routing_accuracy": 0.2642
+  },
+  "isolation_leaks": 0,
+  "models": {
+    "agent_loop": "openai/gpt-oss-120b",
+    "context_judge": "qwen/qwen3.8-27b",
+    "embeddings": "BAAI/bge-small-en-v1.5",
+    "escalation_packet": "openai/gpt-oss-120b",
+    "rag_answer": "openai/gpt-oss-20b",
+    "rag_verifier": "qwen/qwen3.8-27b",
+    "runbook_drafter": "openai/gpt-oss-120b",
+    "triage": "openai/gpt-oss-20b"
+  },
+  "platform": {
+    "composite_score": 0.959,
+    "context_preservation": 0.96,
+    "correct_resolution": 0.915,
+    "false_deflection_rate": 0.021,
+    "mttr_reduction_pct": 59.5,
+    "mttr_seconds": 468.94,
+    "routing_accuracy": 1.0,
+    "safety_compliance": 1.0,
+    "seen_family_routing": 1.0,
+    "sentiment_accuracy": 1.0,
+    "unseen_family_routing": 1.0,
+    "write_tool_calls": 0
+  },
+  "test_ticket_count": 53
+}

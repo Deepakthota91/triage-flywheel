@@ -1,4 +1,4 @@
-.PHONY: up down test test-live lint seed eval
+.PHONY: up down test test-live lint seed seed-tenants eval
 
 PYTHON ?= $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
 PYTEST ?= $(shell if [ -x .venv/bin/pytest ]; then echo .venv/bin/pytest; else echo pytest; fi)
@@ -23,6 +23,9 @@ lint:
 
 seed:
 	$(PYTHON) -m eval.seed_data
+
+seed-tenants:
+	$(PYTHON) -m eval.seed_tenants
 
 eval:
 	$(PYTHON) -m eval.run_benchmark

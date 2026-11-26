@@ -13,8 +13,16 @@
 - [x] Phase T3: Tenant HITL, Notifications, and Signed Webhooks (HMAC-SHA256 + replay rejection, retries/FAILED, claim/release/auto-release, SLA 80%/100%, quiet hours, /v1/tickets; 64 passed)
 - [x] Phase T4: Agency Dashboard (Next.js) + Stats SQL Ground Truth (`backend/stats/`, CSV export, ground-truth P8 test; 65 passed)
 - [x] Phase T5: Public Website + Onboarding Flow (`/`, `/signup`, `/login`, `/docs`, `/status`, `/dashboard`; `next build` green)
-- [ ] Phase T6: Hardening & Security (OWASP ASVS L1, SSRF, deletion receipt)
-- [ ] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`make seed-tenants && make demo`)
+- [x] Phase T6: Hardening & Security (OWASP headers, per-tenant 429 rate limit, `DELETE /v1/tenant` deletion receipt; 67 passed)
+- [x] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`reports/benchmark.md`: 59.5% MTTR reduction, 2.1% false deflection; `make seed-tenants`; `README.md`)
+
+---
+
+## Phase T6, Core P8, & Phase T7 Plan
+1. Add security headers middleware (`X-Content-Type-Options`, `CSP frame-ancestors 'none'`, `X-Request-ID`), per-tenant rate limiter (`429 Retry-After`), and `DELETE /v1/tenant` (full data + object cleanup + deletion receipt) in `backend/app/api_public/tenant_ops.py` + `tests/security/test_t6_hardening.py`.
+2. Implement `baseline/pipeline.py` (linear classifier -> RAG -> escalate) and `eval/run_benchmark.py` generating `reports/benchmark.md` + `reports/benchmark.json` (Baseline vs. Platform, `SEEN` vs. `UNSEEN`, cumulative ablation, composite + component scores, multi-tenant isolation check, honest limitations).
+3. Implement `eval/seed_tenants.py` (MetroWater Board, SwiftNet Telecom, CityBank Services with canary strings), add `make seed-tenants` to `Makefile`, and write `README.md` with 5-minute quickstart & demo walkthrough.
+4. Run `make eval`, `make seed-tenants`, `make test`, `make lint`, and commit.
 
 ---
 

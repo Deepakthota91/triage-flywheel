@@ -12,6 +12,7 @@ from backend.core.hitl.queue import claim_escalation, release_escalation, resolv
 from backend.db.models import Escalation, Runbook
 from backend.notifications import deliver_webhook_event
 from backend.tenancy.context import TenantContext, TenantRepository
+from backend.tenancy.deletion import delete_tenant_and_issue_receipt
 
 router = APIRouter(prefix="/v1", tags=["v1-tenant"])
 AnyCtx = Annotated[TenantContext, Depends(get_any_tenant_context)]
@@ -158,3 +159,12 @@ def approve_tenant_runbook(
     rb.status = "APPROVED"
     db.commit()
     return {"id": rb.id, "status": rb.status}
+
+
+@router.delete("/tenant")
+def delete_my_tenant(ctx: AnyCtx, db: DbSession) -> dict[str, Any]:
+    try:
+        require_role(ctx, {"ADMIN"})
+    except RBACError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return delete_tenant_and_issue_receipt(session=db, ctx=ctx)
