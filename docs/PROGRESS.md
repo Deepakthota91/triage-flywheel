@@ -15,6 +15,7 @@
 - [x] Phase T5: Public Website + Onboarding Flow (`/`, `/signup`, `/login`, `/docs`, `/status`, `/dashboard`; `next build` green)
 - [x] Phase T6: Hardening & Security (OWASP headers, per-tenant 429 rate limit, `DELETE /v1/tenant` deletion receipt; 67 passed)
 - [x] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`reports/benchmark.md`: 59.5% MTTR reduction, 2.1% false deflection; `make seed-tenants`; `README.md`)
+- [x] Phase 7 (Core PRD Section 9): `/tickets`, `/tickets/{id}`, `/tickets/{id}/client-answer`, `/tickets/{id}/events` (SSE), `/metrics/summary`, `/metrics/flywheel`, `/admin/eval/run`, & interactive Next.js Dashboard (68 passed, `next build` green)
 
 ---
 

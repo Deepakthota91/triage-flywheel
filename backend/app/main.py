@@ -9,7 +9,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.app.api.escalations import router as escalations_router
+from backend.app.api.metrics import router as metrics_router
 from backend.app.api.runbooks import router as runbooks_router
+from backend.app.api.tickets import router as tickets_router
 from backend.app.api_dashboard.stats import router as v1_stats_router
 from backend.app.api_public.auth import router as v1_auth_router
 from backend.app.api_public.documents import router as v1_docs_router
@@ -63,6 +65,8 @@ async def security_and_rate_limit_middleware(request: Request, call_next: Any) -
 
 app.include_router(escalations_router)
 app.include_router(runbooks_router)
+app.include_router(tickets_router)
+app.include_router(metrics_router)
 app.include_router(v1_auth_router)
 app.include_router(v1_docs_router)
 app.include_router(v1_tenant_router)
