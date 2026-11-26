@@ -92,9 +92,47 @@ def claim_escalation(session: Session, escalation_id: str, engineer: str) -> Esc
     if row is None:
         raise KeyError(f"Escalation '{escalation_id}' not found")
     row.claimed_by = engineer
+    row.claimed_at = datetime.now(UTC)
     row.status = "CLAIMED"
     session.commit()
     return row
+
+
+def release_escalation(session: Session, escalation_id: str) -> Escalation:
+    row = session.get(Escalation, escalation_id)
+    if row is None:
+        raise KeyError(f"Escalation '{escalation_id}' not found")
+    row.claimed_by = None
+    row.claimed_at = None
+    row.status = "OPEN"
+    session.commit()
+    return row
+
+
+def auto_release_stale_claims(
+    session: Session, idle_minutes: int = 30, now: datetime | None = None
+) -> int:
+    ref_now = now or datetime.now(UTC)
+    cutoff = ref_now - timedelta(minutes=idle_minutes)
+    rows = list(
+        session.scalars(select(Escalation).where(Escalation.status == "CLAIMED")).all()
+    )
+    released = 0
+    for row in rows:
+        if row.claimed_at is not None:
+            claimed_dt = (
+                row.claimed_at.replace(tzinfo=UTC)
+                if row.claimed_at.tzinfo is None
+                else row.claimed_at
+            )
+            if claimed_dt < cutoff:
+                row.claimed_by = None
+                row.claimed_at = None
+                row.status = "OPEN"
+                released += 1
+    if released:
+        session.commit()
+    return released
 
 
 def resolve_escalation(

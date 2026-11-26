@@ -319,6 +319,115 @@ class CoverageGap(Base):
     )
 
 
+class TenantConfig(Base):
+    __tablename__ = "tenant_config"
+
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tenants.id"), primary_key=True
+    )
+    display_name: Mapped[str] = mapped_column(String(128), nullable=False, default="Agency")
+    scope_statement: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    tone: Mapped[str] = mapped_column(String(32), nullable=False, default="friendly")
+    languages: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=lambda: ["en"])
+    sla_rules_json: Mapped[dict[str, int]] = mapped_column(
+        JSON,
+        nullable=False,
+        default=lambda: {"PLATINUM": 15, "GOLD": 60, "SILVER": 240, "BRONZE": 1440},
+    )
+    escalation_contacts_json: Mapped[dict[str, Any]] = mapped_column(
+        JSON, nullable=False, default=dict
+    )
+    quiet_hours_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    retention_days: Mapped[int] = mapped_column(Integer, nullable=False, default=180)
+    telemetry_adapter_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+
+
+class WebhookEndpoint(Base):
+    __tablename__ = "webhook_endpoints"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tenants.id"), nullable=False, index=True
+    )
+    url: Mapped[str] = mapped_column(String(512), nullable=False)
+    secret_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    signing_secret: Mapped[str] = mapped_column(String(128), nullable=False)
+    events: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class WebhookDelivery(Base):
+    __tablename__ = "webhook_deliveries"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tenants.id"), nullable=False, index=True
+    )
+    endpoint_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("webhook_endpoints.id"), nullable=False, index=True
+    )
+    event_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    payload_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="PENDING")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    last_status_code: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    next_attempt_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tenants.id"), nullable=False, index=True
+    )
+    channel: Mapped[str] = mapped_column(String(16), nullable=False)
+    target: Mapped[str] = mapped_column(String(256), nullable=False)
+    event: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class TicketFeedback(Base):
+    __tablename__ = "ticket_feedback"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tenants.id"), nullable=False, index=True
+    )
+    ticket_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tickets.id"), nullable=False, index=True
+    )
+    helpful: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    comment: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC)
+    )
+
+
+class UsageCounter(Base):
+    __tablename__ = "usage_counters"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    tenant_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("tenants.id"), nullable=False, index=True
+    )
+    period: Mapped[str] = mapped_column(String(16), nullable=False)
+    tickets: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    uploads: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    storage_bytes: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
 class Claim(Base):
     __tablename__ = "claims"
 
@@ -424,6 +533,7 @@ class Escalation(Base):
     reason: Mapped[str] = mapped_column(String(64), nullable=False)
     packet_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     claimed_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="OPEN")
     sla_deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = mapped_column(

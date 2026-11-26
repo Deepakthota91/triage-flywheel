@@ -10,11 +10,20 @@
 - [x] Phase 6: Learning Flywheel (E2E 3+ resolutions -> draft -> approve -> Low-tier RAG tier drop; HIGH_RISK stripping & zero-leakage tests green)
 - [x] Phase T1: Tenancy and Auth (`tenants`, `users`, `sessions`, `api_keys`, `audit_log`, `tenant_id` + RLS, isolation & RBAC gates; 53 passed)
 - [x] Phase T2: Knowledge Base and Ingestion (20-page PDF < 60s, checksum no-op, expiry enforcement P5, SSRF/scanner/poisoned-doc security; 61 passed)
-- [ ] Phase T3: Tenant HITL, Notifications, and Signed Webhooks
+- [x] Phase T3: Tenant HITL, Notifications, and Signed Webhooks (HMAC-SHA256 + replay rejection, retries/FAILED, claim/release/auto-release, SLA 80%/100%, quiet hours, /v1/tickets; 64 passed)
 - [ ] Phase T4: Agency Dashboard (Next.js) + Stats SQL Ground Truth
 - [ ] Phase T5: Public Website + Onboarding Flow
 - [ ] Phase T6: Hardening & Security (OWASP ASVS L1, SSRF, deletion receipt)
 - [ ] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`make seed-tenants && make demo`)
+
+---
+
+## Phase T3 Plan: Tenant HITL, Notifications, and Signed Webhooks
+1. Add `TenantConfig`, `WebhookEndpoint`, `WebhookDelivery`, `Notification`, `TicketFeedback`, and `UsageCounter` tables + migration `0009_webhooks_tickets_tables.py`.
+2. Implement `backend/notifications/`: HMAC-SHA256 webhook signing/verification (`t=<unix>,v1=...`, 5-min replay rejection), SSRF-safe delivery with retries/backoff (`webhooks.py`), quiet-hours notifications, and 80%/100% SLA warnings (`notify.py`).
+3. Implement tenant-scoped `POST /v1/tickets` (PII redaction, triage, tenant-scoped RAG/agent/HITL routing, coverage-gap logging), `/v1/tickets/{id}/*`, `/v1/config`, `/v1/webhooks`, and escalation release/auto-release + `ticket.resolved` webhook trigger.
+4. Write `tests/unit/test_phase_t3_webhooks_hitl.py` covering Hard-tier tenant queue delivery (< 10s, isolated), signed webhook delivery, retry-to-FAILED, replay rejection, claim/release, and SLA/quiet-hours.
+5. Verify `make test && make lint` and commit.
 
 ---
 

@@ -8,8 +8,9 @@ from sqlalchemy import select
 
 from backend.app.deps import DbSession, get_any_tenant_context
 from backend.auth.service import RBACError, require_role
-from backend.core.hitl.queue import claim_escalation, resolve_escalation
+from backend.core.hitl.queue import claim_escalation, release_escalation, resolve_escalation
 from backend.db.models import Escalation, Runbook
+from backend.notifications import deliver_webhook_event
 from backend.tenancy.context import TenantContext, TenantRepository
 
 router = APIRouter(prefix="/v1", tags=["v1-tenant"])
@@ -70,6 +71,23 @@ def claim_tenant_escalation(
     return {"id": row.id, "status": row.status, "claimed_by": row.claimed_by}
 
 
+@router.post("/escalations/{escalation_id}/release")
+def release_tenant_escalation(
+    escalation_id: str, ctx: AnyCtx, db: DbSession
+) -> dict[str, Any]:
+    try:
+        require_role(ctx, {"ADMIN", "RESOLVER"})
+    except RBACError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    repo = TenantRepository(db, ctx)
+    esc = repo.get_by_id(Escalation, escalation_id)
+    if esc is None:
+        raise HTTPException(status_code=404, detail="Not found")
+    row = release_escalation(db, escalation_id)
+    return {"id": row.id, "status": row.status}
+
+
 @router.post("/escalations/{escalation_id}/resolve")
 def resolve_tenant_escalation(
     escalation_id: str, req: ResolveReq, ctx: AnyCtx, db: DbSession
@@ -94,6 +112,16 @@ def resolve_tenant_escalation(
     )
     res.tenant_id = ctx.tenant_id
     db.commit()
+    deliver_webhook_event(
+        session=db,
+        ctx=ctx,
+        event_type="ticket.resolved",
+        data={
+            "ticket_id": res.ticket_id,
+            "resolution_id": res.id,
+            "reply": req.human_reply,
+        },
+    )
     return {"resolution_id": res.id, "status": "RESOLVED"}
 
 
