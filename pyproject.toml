@@ -64,5 +64,5 @@ strict = false
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
-module = ["backend.core.*", "backend.llm.*", "backend.tenancy.*", "backend.auth.*", "backend.ingestion.*", "backend.notifications.*"]
+module = ["backend.core.*", "backend.llm.*", "backend.tenancy.*", "backend.auth.*", "backend.ingestion.*", "backend.notifications.*", "backend.stats.*"]
 strict = true

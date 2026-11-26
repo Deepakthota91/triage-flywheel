@@ -11,10 +11,18 @@
 - [x] Phase T1: Tenancy and Auth (`tenants`, `users`, `sessions`, `api_keys`, `audit_log`, `tenant_id` + RLS, isolation & RBAC gates; 53 passed)
 - [x] Phase T2: Knowledge Base and Ingestion (20-page PDF < 60s, checksum no-op, expiry enforcement P5, SSRF/scanner/poisoned-doc security; 61 passed)
 - [x] Phase T3: Tenant HITL, Notifications, and Signed Webhooks (HMAC-SHA256 + replay rejection, retries/FAILED, claim/release/auto-release, SLA 80%/100%, quiet hours, /v1/tickets; 64 passed)
-- [ ] Phase T4: Agency Dashboard (Next.js) + Stats SQL Ground Truth
-- [ ] Phase T5: Public Website + Onboarding Flow
+- [x] Phase T4: Agency Dashboard (Next.js) + Stats SQL Ground Truth (`backend/stats/`, CSV export, ground-truth P8 test; 65 passed)
+- [x] Phase T5: Public Website + Onboarding Flow (`/`, `/signup`, `/login`, `/docs`, `/status`, `/dashboard`; `next build` green)
 - [ ] Phase T6: Hardening & Security (OWASP ASVS L1, SSRF, deletion receipt)
 - [ ] Phase 7/8/9: Multi-Tenant Benchmark, Ablation, & Demo (`make seed-tenants && make demo`)
+
+---
+
+## Phase T4 & T5 Plan: Stats, Agency Dashboard, and Public Website
+1. Implement `backend/stats/queries.py` with docstrings matching Section 10.1 metric definitions (raised, auto/human resolved, open breakdown, deflection rate, reopen/negative-feedback rate, MTTR, SLA compliance, sentiment, cost per ticket) + `GET /v1/stats/overview`, `GET /v1/stats/coverage-gaps`, `GET /v1/tickets`, `GET /v1/tickets/export.csv`.
+2. Write `tests/stats/test_t4_stats.py` asserting 100% ground-truth match (Goal P8) and cross-tenant isolation.
+3. Scaffold Next.js App Router (`dashboard/`) combining Public Website (`/`, `/signup`, `/login`, `/docs`, `/status`) and Agency Dashboard (`/dashboard` with Overview, Tickets, HITL Queue, Knowledge Base, Runbooks, Settings, Test Console).
+4. Run `npm install && npm run build` in `dashboard/`, plus `make test && make lint`, and commit.
 
 ---
 
