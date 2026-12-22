@@ -10,3 +10,8 @@ dashboard/.next/
 *.egg-info/
 dist/
 build/
+.DS_Store
+dashboard/test-results/
+dashboard/playwright-report/
+dashboard/tsconfig.tsbuildinfo
+data/
