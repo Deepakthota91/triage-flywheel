@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const FASTAPI_URL = process.env.FASTAPI_URL ?? "http://localhost:8000";
+
 const cspHeader = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
@@ -14,6 +16,14 @@ const cspHeader = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${FASTAPI_URL}/v1/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -5,7 +5,16 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api/client";
 import { formatDateTime } from "@/lib/format";
-import { EmptyState } from "@/ui";
+import {
+  EmptyState,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+} from "@/ui";
 
 export default function CoveragePage() {
   const { data, isLoading } = useQuery({
@@ -14,58 +23,54 @@ export default function CoveragePage() {
   });
 
   return (
-    <div className="space-y-6">
-      <header className="border-b border-[var(--rule)] pb-4">
-        <h1 className="text-[24px] font-semibold tracking-tight">
-          Coverage gaps
-        </h1>
-        <p className="text-[14px] text-[var(--text-muted)]">
-          Customer questions that failed claim verification or escalated for
-          missing policy evidence, grouped by service and topic.
-        </p>
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-[20px] font-semibold tracking-tight">Coverage gaps</h1>
+          <p className="text-[13px] text-[var(--text-muted)]">
+            Redacted queries that failed grounding or escalated for missing policy evidence.
+          </p>
+        </div>
+        <Link
+          href="/app/knowledge"
+          className="inline-flex h-8 items-center rounded-[var(--radius-control)] bg-[var(--accent)] px-3 text-[13px] font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+        >
+          Add document
+        </Link>
       </header>
 
       {isLoading ? (
-        <p className="text-[14px] text-[var(--text-muted)]">Loading coverage gaps…</p>
+        <p className="text-[13px] text-[var(--text-muted)]">Loading coverage gaps…</p>
       ) : !data?.items.length ? (
         <EmptyState
-          title="No coverage gaps recorded"
-          description="Questions that fail grounding will appear here so you know which document to add."
+          title="No coverage gaps logged"
+          description="Questions that fail claim verification will appear here so admins know what documentation to add."
         />
       ) : (
-        <div className="divide-y divide-[var(--rule)] rounded-[var(--radius-table)] border border-[var(--rule)]">
-          {data.items.map((gap) => (
-            <div key={gap.id} className="space-y-2 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="text-[12px] font-medium text-[var(--text-muted)]">
-                    {gap.service_name}
-                  </span>
-                  <h2 className="text-[16px] font-semibold">{gap.topic}</h2>
-                </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-[14px] font-semibold tabular-nums">
-                    {gap.count} questions
-                  </span>
-                  <Link
-                    href="/app/knowledge"
-                    className="inline-flex h-8 items-center rounded-[var(--radius-control)] border border-[var(--rule)] px-3 text-[13px] font-medium hover:bg-[var(--surface)]"
-                  >
-                    Add a document
-                  </Link>
-                </div>
-              </div>
-              <ul className="list-disc space-y-1 pl-5 text-[13px] text-[var(--text-muted)]">
-                {gap.example_queries.map((q) => (
-                  <li key={q}>&ldquo;{q}&rdquo;</li>
-                ))}
-              </ul>
-              <p className="text-[12px] text-[var(--text-muted)] tabular-nums">
-                Last seen {formatDateTime(gap.last_seen_at)}
-              </p>
-            </div>
-          ))}
-        </div>
+        <TableContainer>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>Ticket</TableHeaderCell>
+                <TableHeaderCell>Redacted query</TableHeaderCell>
+                <TableHeaderCell>Reason</TableHeaderCell>
+                <TableHeaderCell>Logged</TableHeaderCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {data.items.map((gap) => (
+                <TableRow key={gap.id}>
+                  <TableCell className="font-mono text-[12px]">{gap.ticket_id}</TableCell>
+                  <TableCell className="font-medium">{gap.query}</TableCell>
+                  <TableCell className="text-[var(--text-muted)]">{gap.reason}</TableCell>
+                  <TableCell className="tabular-nums text-[12px] text-[var(--text-muted)]">
+                    {formatDateTime(gap.created_at)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       )}
     </div>
   );

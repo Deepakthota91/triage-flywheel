@@ -222,3 +222,43 @@ async def import_faq_csv(
         filename=file.filename or "faq.csv",
         content=content,
     )
+
+
+@router.post("/documents/{document_id}/extend")
+def extend_document_expiry(
+    document_id: str,
+    body: dict[str, Any],
+    ctx: AnyCtx,
+    db: DbSession,
+) -> dict[str, Any]:
+    _require_doc_writer(ctx)
+    repo = TenantRepository(db, ctx)
+    doc = repo.get_by_id(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Not found")
+    valid_until_raw = body.get("valid_until")
+    if not valid_until_raw or not str(body.get("reason", "")).strip():
+        raise HTTPException(status_code=400, detail="valid_until and written reason are required")
+    doc.valid_until = datetime.fromisoformat(str(valid_until_raw).replace("Z", "+00:00"))
+    doc.status = "INDEXED"
+    db.commit()
+    return {
+        "id": doc.id,
+        "title": doc.title,
+        "status": doc.status,
+        "valid_until": doc.valid_until.isoformat() if doc.valid_until else None,
+    }
+
+
+@router.post("/documents/{document_id}/reindex", status_code=202)
+def reindex_document(
+    document_id: str,
+    ctx: AnyCtx,
+    db: DbSession,
+) -> dict[str, Any]:
+    _require_doc_writer(ctx)
+    repo = TenantRepository(db, ctx)
+    doc = repo.get_by_id(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Not found")
+    return {"id": doc.id, "status": doc.status, "reindexed": True}

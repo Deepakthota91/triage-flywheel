@@ -1,23 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  decodeSessionCookie,
-  SESSION_COOKIE_NAME,
-} from "@/lib/auth/session";
+
+const SESSION_COOKIE_NAME = "tf_session";
 
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
-  const cookieVal = req.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const user = decodeSessionCookie(cookieVal);
+  const sessionCookie = req.cookies.get(SESSION_COOKIE_NAME)?.value;
 
   if (pathname.startsWith("/operator")) {
-    if (!user || user.role !== "OPERATOR") {
-      return NextResponse.rewrite(new URL("/404", req.url), { status: 404 });
-    }
-    return NextResponse.next();
+    return NextResponse.rewrite(new URL("/404", req.url), { status: 404 });
   }
 
   if (pathname.startsWith("/app")) {
-    if (!user || user.role === "OPERATOR") {
+    if (!sessionCookie) {
       const loginUrl = new URL("/login", req.url);
       loginUrl.searchParams.set("next", `${pathname}${search}`);
       return NextResponse.redirect(loginUrl);

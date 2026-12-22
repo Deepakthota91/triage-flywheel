@@ -1,216 +1,165 @@
 import Link from "next/link";
+import { CheckCircle2, ShieldCheck, Activity, GitBranch } from "lucide-react";
 import { PublicShell } from "@/site/public-shell";
-import { HeroExample } from "@/site/hero-example";
+import { Badge } from "@/ui";
 
 export default function LandingPage() {
   return (
     <PublicShell>
-      <section className="py-14 sm:py-20">
-        <div className="max-w-[70ch] space-y-5">
-          <h1 className="text-[36px] font-semibold leading-[1.15] tracking-tight text-[var(--ink)] sm:text-[48px]">
-            Grounded customer support from your agency&apos;s own documents
-          </h1>
-          <p className="text-[18px] leading-[1.55] text-[var(--text-muted)]">
-            Connect your support channels to an API that answers questions only
-            from your active policies, checks every claim against source text,
-            and routes unresolved cases to your own staff queue.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              href="/signup"
-              className="inline-flex h-10 items-center rounded-[var(--radius-control)] bg-[var(--accent)] px-5 text-[14px] font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
-            >
-              Get your API key
-            </Link>
-            <Link
-              href="/docs"
-              className="inline-flex h-10 items-center rounded-[var(--radius-control)] border border-[var(--rule)] px-5 text-[14px] font-medium text-[var(--ink)] hover:bg-[var(--surface)]"
-            >
-              Read API docs
-            </Link>
+      <section className="py-12 lg:py-16">
+        <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
+          <div className="space-y-5">
+            <Badge tone="accent" showIcon={false}>
+              Multi-Tenant Support Triage Engine
+            </Badge>
+            <h1 className="text-[32px] font-bold leading-[1.15] tracking-tight text-[var(--ink)] sm:text-[42px]">
+              Claim-verified support triage built on your agency&apos;s active documents
+            </h1>
+            <p className="max-w-[60ch] text-[15px] leading-[1.6] text-[var(--text-muted)]">
+              Route incoming customer tickets across Low, Moderate, and Hard tiers. Every automated
+              answer is checked against non-expired tenant documents before delivery, while complex
+              cases escalate with full diagnostic packets to your staff queue.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/signup"
+                className="inline-flex h-9 items-center rounded-[6px] bg-[var(--accent)] px-4 text-[13px] font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              >
+                Create agency workspace
+              </Link>
+              <Link
+                href="/docs"
+                className="inline-flex h-9 items-center rounded-[6px] border border-[var(--rule)] bg-[var(--panel)] px-4 text-[13px] font-semibold text-[var(--ink)] hover:bg-[var(--surface)]"
+              >
+                Explore API reference
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] shadow-[var(--shadow-card)]">
+            <div className="flex items-center justify-between border-b border-[var(--rule)] bg-[var(--surface)] px-4 py-2.5">
+              <span className="text-[12px] font-semibold text-[var(--ink)]">
+                Execution Pipeline Architecture
+              </span>
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                /v1/tickets
+              </span>
+            </div>
+            <div className="divide-y divide-[var(--rule)] text-[13px]">
+              <div className="flex items-start gap-3 px-4 py-3">
+                <Activity className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tier-low)]" strokeWidth={1.75} />
+                <div>
+                  <div className="font-semibold">Low Tier — Hybrid RAG + Claim Gate</div>
+                  <p className="text-[12px] text-[var(--text-muted)]">
+                    Dense + BM25 retrieval filtered by tenant and expiry, verified with 60% quote overlap.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 px-4 py-3">
+                <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tier-moderate)]" strokeWidth={1.75} />
+                <div>
+                  <div className="font-semibold">Moderate Tier — Bounded Read-Only Agent</div>
+                  <p className="text-[12px] text-[var(--text-muted)]">
+                    4-step LangGraph diagnosis with read-only telemetry, log sanitization, and guided questions.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 px-4 py-3">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tier-hard)]" strokeWidth={1.75} />
+                <div>
+                  <div className="font-semibold">Hard Tier — SLA Queue &amp; Signed Webhooks</div>
+                  <p className="text-[12px] text-[var(--text-muted)]">
+                    10-field escalation packet with editable draft, human approval, and per-tenant flywheel.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <HeroExample />
       </section>
 
-      <section className="border-t border-[var(--rule)] py-14">
-        <div className="max-w-[68ch] space-y-3">
-          <h2 className="text-[24px] font-semibold tracking-tight">
-            Three tiers, one rule: verify before answering
-          </h2>
-          <p className="text-[16px] text-[var(--text-muted)]">
-            Every incoming question is classified by complexity. If the engine
-            cannot verify every claim in its draft against your active
-            documents, it does not guess.
-          </p>
+      <section className="border-t border-[var(--rule)] py-10">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-[20px] font-semibold tracking-tight">
+              Three-tier decision matrix
+            </h2>
+            <p className="text-[13px] text-[var(--text-muted)]">
+              Every ticket is classified by complexity, sentiment, and deterministic safety overrides.
+            </p>
+          </div>
+          <Link href="/how-it-works" className="text-[13px] font-medium text-[var(--accent)] hover:underline">
+            View full workflow
+          </Link>
         </div>
 
-        <div className="mt-8 overflow-x-auto rounded-[var(--radius-table)] border border-[var(--rule)]">
-          <table className="w-full border-collapse text-left text-[14px]">
-            <thead className="border-b border-[var(--rule)] bg-[var(--surface)] text-[13px] font-semibold text-[var(--text-muted)]">
+        <div className="overflow-x-auto rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] shadow-[var(--shadow-card)]">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead className="border-b border-[var(--rule)] bg-[var(--surface)] text-[12px] font-semibold text-[var(--text-muted)]">
               <tr>
-                <th scope="col" className="px-4 py-3">Tier</th>
-                <th scope="col" className="px-4 py-3">How it is handled</th>
-                <th scope="col" className="px-4 py-3">Outcome</th>
+                <th scope="col" className="px-4 py-2.5">Tier</th>
+                <th scope="col" className="px-4 py-2.5">Execution Path</th>
+                <th scope="col" className="px-4 py-2.5">Safety &amp; Grounding Guard</th>
+                <th scope="col" className="px-4 py-2.5">Delivery</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--rule)]">
               <tr>
-                <td className="px-4 py-3.5 font-semibold">Low</td>
-                <td className="px-4 py-3.5 text-[var(--text-muted)]">
-                  Direct search across your agency&apos;s indexed, non-expired
-                  documents.
-                </td>
-                <td className="px-4 py-3.5">
-                  Cited answer returned via API or webhook.
-                </td>
+                <td className="px-4 py-3 font-semibold"><Badge tone="accent" showIcon={false}>LOW</Badge></td>
+                <td className="px-4 py-3 text-[var(--text-muted)]">Direct hybrid search over active, non-expired agency documents.</td>
+                <td className="px-4 py-3">Cross-family claim check + 60% verbatim quote overlap.</td>
+                <td className="px-4 py-3 font-medium">API &amp; <code>ticket.answered</code></td>
               </tr>
               <tr>
-                <td className="px-4 py-3.5 font-semibold">Moderate</td>
-                <td className="px-4 py-3.5 text-[var(--text-muted)]">
-                  Guided follow-up questions and optional read-only lookups
-                  against your configured status endpoint.
-                </td>
-                <td className="px-4 py-3.5">
-                  Verified answer, or escalation if evidence stays incomplete.
-                </td>
+                <td className="px-4 py-3 font-semibold"><Badge tone="neutral" showIcon={false}>MODERATE</Badge></td>
+                <td className="px-4 py-3 text-[var(--text-muted)]">LangGraph cyclic diagnosis with read-only telemetry and follow-up questions.</td>
+                <td className="px-4 py-3">Max 4 rounds, 0 write tools, sanitized logs, claim gate.</td>
+                <td className="px-4 py-3 font-medium">API or escalated if unverified</td>
               </tr>
               <tr>
-                <td className="px-4 py-3.5 font-semibold">Hard</td>
-                <td className="px-4 py-3.5 text-[var(--text-muted)]">
-                  No matching policy, expired guidance, or customer request for
-                  a person.
-                </td>
-                <td className="px-4 py-3.5">
-                  Routed to your staff queue with context and an editable draft.
-                </td>
+                <td className="px-4 py-3 font-semibold"><Badge tone="warn" showIcon={false}>HARD</Badge></td>
+                <td className="px-4 py-3 text-[var(--text-muted)]">Immediate routing for P1 SLA, angry tone, repeat contacts, or gaps.</td>
+                <td className="px-4 py-3">Human approval required on all remediation drafts.</td>
+                <td className="px-4 py-3 font-medium">SLA Queue &amp; <code>ticket.resolved</code></td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section className="border-t border-[var(--rule)] py-14">
-        <div className="max-w-[68ch] space-y-3">
-          <h2 className="text-[24px] font-semibold tracking-tight">
-            How it works
-          </h2>
-          <p className="text-[16px] text-[var(--text-muted)]">
-            Designed so an agency administrator can go from sign-up to a first
-            answered test query in under ten minutes.
-          </p>
-        </div>
-
-        <ol className="mt-8 grid gap-6 border-t border-[var(--rule)] pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          <li className="space-y-2">
-            <span className="text-[13px] font-semibold text-[var(--accent)]">
-              1
-            </span>
-            <h3 className="text-[16px] font-semibold">
-              Upload your service documents
-            </h3>
-            <p className="text-[14px] text-[var(--text-muted)]">
-              Add policies, guides, and FAQs by service, with optional
-              expiration dates.
-            </p>
-          </li>
-          <li className="space-y-2">
-            <span className="text-[13px] font-semibold text-[var(--accent)]">
-              2
-            </span>
-            <h3 className="text-[16px] font-semibold">
-              Send customer questions
-            </h3>
-            <p className="text-[14px] text-[var(--text-muted)]">
-              Post tickets from your web portal, chat widget, or email intake
-              using your API key.
-            </p>
-          </li>
-          <li className="space-y-2">
-            <span className="text-[13px] font-semibold text-[var(--accent)]">
-              3
-            </span>
-            <h3 className="text-[16px] font-semibold">
-              Deliver verified answers
-            </h3>
-            <p className="text-[14px] text-[var(--text-muted)]">
-              Every automated reply is checked against your current chunks and
-              returned with citations.
-            </p>
-          </li>
-          <li className="space-y-2">
-            <span className="text-[13px] font-semibold text-[var(--accent)]">
-              4
-            </span>
-            <h3 className="text-[16px] font-semibold">
-              Resolve escalations in your queue
-            </h3>
-            <p className="text-[14px] text-[var(--text-muted)]">
-              Staff claim SLA-ordered tickets, edit drafts, and send signed
-              replies back to your channel.
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <section className="border-t border-[var(--rule)] py-14">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="space-y-3">
-            <h2 className="text-[24px] font-semibold tracking-tight">
-              Tenant isolation and document control
-            </h2>
-            <p className="max-w-[56ch] text-[16px] text-[var(--text-muted)]">
-              Each agency operates in its own isolated workspace. One
-              agency&apos;s documents, tickets, and runbooks are never visible
-              to another.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/security"
-                className="text-[14px] font-medium text-[var(--accent)] hover:underline"
-              >
-                Read the security overview
-              </Link>
+      <section className="border-t border-[var(--rule)] py-10">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: "Row-level tenant isolation",
+              body: "PostgreSQL RLS, TenantContext repositories, and pre-ANN vector filtering keep agency workspaces strictly isolated.",
+            },
+            {
+              title: "Expiry enforcement",
+              body: "Documents past their valid-until timestamp are excluded at query time and flagged in the dashboard.",
+            },
+            {
+              title: "Hashed keys & signed webhooks",
+              body: "API keys are shown once and stored as SHA-256 hashes; webhooks carry HMAC-SHA256 signatures.",
+            },
+            {
+              title: "Per-tenant learning flywheel",
+              body: "Repeated human resolutions cluster into runbook drafts that require administrator approval before indexing.",
+            },
+          ].map((card) => (
+            <div
+              key={card.title}
+              className="space-y-1.5 rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] p-4 shadow-[var(--shadow-card)]"
+            >
+              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)]">
+                <CheckCircle2 className="h-4 w-4 text-[var(--success)]" strokeWidth={1.75} />
+                <span>{card.title}</span>
+              </div>
+              <p className="text-[12.5px] leading-[1.5] text-[var(--text-muted)]">
+                {card.body}
+              </p>
             </div>
-          </div>
-
-          <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)] text-[14px]">
-            <li className="py-3">
-              <span className="font-medium text-[var(--ink)]">
-                Agency-only grounding:
-              </span>{" "}
-              <span className="text-[var(--text-muted)]">
-                Retrieval filters by your agency and service before ranking.
-              </span>
-            </li>
-            <li className="py-3">
-              <span className="font-medium text-[var(--ink)]">
-                Expired policy exclusion:
-              </span>{" "}
-              <span className="text-[var(--text-muted)]">
-                Documents past their valid-until date are excluded at query
-                time.
-              </span>
-            </li>
-            <li className="py-3">
-              <span className="font-medium text-[var(--ink)]">
-                Hashed API keys:
-              </span>{" "}
-              <span className="text-[var(--text-muted)]">
-                Full keys are shown once at creation and stored only as hashes.
-              </span>
-            </li>
-            <li className="py-3">
-              <span className="font-medium text-[var(--ink)]">
-                Full data deletion:
-              </span>{" "}
-              <span className="text-[var(--text-muted)]">
-                Administrators can delete all agency records, files, and
-                vectors on request.
-              </span>
-            </li>
-          </ul>
+          ))}
         </div>
       </section>
     </PublicShell>

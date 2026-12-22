@@ -21,82 +21,55 @@ import {
 } from "@/ui";
 
 export default function TicketsPage() {
-  const [page, setPage] = React.useState(1);
   const [tier, setTier] = React.useState("ALL");
   const [status, setStatus] = React.useState("ALL");
-  const [service, setService] = React.useState("ALL");
-  const [sentiment, setSentiment] = React.useState("ALL");
   const [search, setSearch] = React.useState("");
 
-  const { data: servicesData } = useQuery({
-    queryKey: ["services"],
-    queryFn: () => apiClient.listServices(),
-  });
-
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["tickets", page, tier, status, service, sentiment, search],
-    queryFn: () =>
-      apiClient.listTickets({
-        page,
-        page_size: 15,
-        tier,
-        status,
-        service,
-        sentiment,
-        q: search,
-      }),
+    queryKey: ["tickets"],
+    queryFn: () => apiClient.listTickets(),
   });
 
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
-
-  function exportCsv() {
-    if (!data?.items.length) return;
-    const header = "id,external_id,service,tier,status,sentiment,created_at";
-    const rows = data.items.map((t) =>
-      [t.id, t.external_id, t.service_name, t.tier, t.status, t.sentiment, t.created_at]
-        .map((c) => `"${String(c).replace(/"/g, '""')}"`)
-        .join(",")
-    );
-    const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "tickets-export.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+  const filtered = React.useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return (data?.items ?? []).filter((t) => {
+      if (tier !== "ALL" && t.tier !== tier) return false;
+      if (status !== "ALL" && t.status !== status) return false;
+      if (q && !t.subject.toLowerCase().includes(q) && !t.id.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+  }, [data, tier, status, search]);
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule)] pb-4">
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight">Tickets</h1>
-          <p className="text-[14px] text-[var(--text-muted)]">
-            Search and inspect customer tickets, claims, and resolution traces.
+          <h1 className="text-[20px] font-semibold tracking-tight">Tickets</h1>
+          <p className="text-[13px] text-[var(--text-muted)]">
+            Tenant-scoped ticket ledger with tier classification and resolution source.
           </p>
         </div>
-        <Button variant="secondary" size="sm" onClick={exportCsv} disabled={!data?.items.length}>
+        <a
+          href="/api/v1/tickets/export.csv"
+          className="inline-flex h-8 items-center rounded-[var(--radius-control)] border border-[var(--rule)] bg-[var(--panel)] px-3 text-[13px] font-medium hover:bg-[var(--surface)]"
+        >
           Export CSV
-        </Button>
+        </a>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] p-3 shadow-[var(--shadow-card)] sm:grid-cols-3">
         <Input
           label="Search"
-          placeholder="Subject, ID, or customer ref"
+          placeholder="Ticket ID or subject"
           value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
+          onChange={(e) => setSearch(e.target.value)}
         />
         <Select
           label="Tier"
           value={tier}
-          onValueChange={(v) => {
-            setTier(v);
-            setPage(1);
-          }}
+          onValueChange={setTier}
           options={[
             { value: "ALL", label: "All tiers" },
             { value: "LOW", label: "Low" },
@@ -107,72 +80,37 @@ export default function TicketsPage() {
         <Select
           label="Status"
           value={status}
-          onValueChange={(v) => {
-            setStatus(v);
-            setPage(1);
-          }}
+          onValueChange={setStatus}
           options={[
             { value: "ALL", label: "All statuses" },
-            { value: "AUTO_RESOLVED", label: "Auto-resolved" },
-            { value: "HUMAN_RESOLVED", label: "Human-resolved" },
-            { value: "IN_HUMAN_QUEUE", label: "In human queue" },
-            { value: "CLAIMED", label: "Claimed" },
-            { value: "WAITING_CLIENT", label: "Waiting client" },
-            { value: "UNRESOLVED", label: "Unresolved" },
-          ]}
-        />
-        <Select
-          label="Service"
-          value={service}
-          onValueChange={(v) => {
-            setService(v);
-            setPage(1);
-          }}
-          options={[
-            { value: "ALL", label: "All services" },
-            ...(servicesData?.items.map((s) => ({ value: s.id, label: s.name })) ?? []),
-          ]}
-        />
-        <Select
-          label="Sentiment"
-          value={sentiment}
-          onValueChange={(v) => {
-            setSentiment(v);
-            setPage(1);
-          }}
-          options={[
-            { value: "ALL", label: "All sentiments" },
-            { value: "POSITIVE", label: "Positive" },
-            { value: "NEUTRAL", label: "Neutral" },
-            { value: "FRUSTRATED", label: "Frustrated" },
-            { value: "ANGRY", label: "Angry" },
+            { value: "RESOLVED", label: "Resolved" },
+            { value: "ESCALATED", label: "Escalated" },
+            { value: "AWAITING_CLIENT", label: "Awaiting client" },
+            { value: "OPEN", label: "Open" },
           ]}
         />
       </div>
 
       {isLoading ? (
-        <p className="text-[14px] text-[var(--text-muted)]">Loading tickets…</p>
+        <p className="text-[13px] text-[var(--text-muted)]">Loading tickets…</p>
       ) : isError ? (
-        <div className="rounded-[var(--radius-table)] border border-[var(--rule)] p-6">
-          <p className="text-[14px] text-[var(--danger)]">Unable to load tickets.</p>
+        <div className="rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] p-6">
+          <p className="text-[13px] text-[var(--danger)]">Unable to load tickets.</p>
           <Button variant="secondary" size="sm" className="mt-3" onClick={() => refetch()}>
             Retry
           </Button>
         </div>
-      ) : !data?.items.length ? (
+      ) : !filtered.length ? (
         <EmptyState
-          title="No matching tickets"
-          description="Clear or widen your search and filter criteria to see tickets."
+          title="No tickets found"
+          description="Submit a ticket via /v1/tickets or the Test Console, or clear your filters."
           action={
             <Button
               variant="secondary"
               onClick={() => {
                 setTier("ALL");
                 setStatus("ALL");
-                setService("ALL");
-                setSentiment("ALL");
                 setSearch("");
-                setPage(1);
               }}
             >
               Reset filters
@@ -180,100 +118,60 @@ export default function TicketsPage() {
           }
         />
       ) : (
-        <>
-          <TableContainer>
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableHeaderCell>ID</TableHeaderCell>
-                  <TableHeaderCell>Subject</TableHeaderCell>
-                  <TableHeaderCell>Service</TableHeaderCell>
-                  <TableHeaderCell>Tier</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell>Sentiment</TableHeaderCell>
-                  <TableHeaderCell>Created</TableHeaderCell>
+        <TableContainer>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>ID</TableHeaderCell>
+                <TableHeaderCell>Subject</TableHeaderCell>
+                <TableHeaderCell>Tier</TableHeaderCell>
+                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>Source</TableHeaderCell>
+                <TableHeaderCell>Created</TableHeaderCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {filtered.map((t) => (
+                <TableRow key={t.id}>
+                  <TableCell className="font-mono text-[12px] whitespace-nowrap">
+                    <Link
+                      href={`/app/tickets/${t.id}`}
+                      className="font-medium text-[var(--accent)] hover:underline"
+                    >
+                      {t.id}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="max-w-[360px] font-medium">
+                    <Link href={`/app/tickets/${t.id}`} className="hover:underline">
+                      {t.subject}
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      tone={
+                        t.tier === "LOW" ? "accent" : t.tier === "HARD" ? "warn" : "neutral"
+                      }
+                      showIcon={false}
+                    >
+                      {t.tier ?? "PENDING"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Badge tone={t.status === "RESOLVED" ? "success" : "warn"}>
+                      {t.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-[12px] text-[var(--text-muted)]">
+                    {t.resolution_source ?? "—"}
+                  </TableCell>
+                  <TableCell className="tabular-nums text-[12px] text-[var(--text-muted)] whitespace-nowrap">
+                    {formatDateTime(t.created_at)}
+                  </TableCell>
                 </TableRow>
-              </TableHead>
-              <TableBody>
-                {data.items.map((t) => (
-                  <TableRow key={t.id}>
-                    <TableCell className="font-mono text-[13px] whitespace-nowrap">
-                      <Link
-                        href={`/app/tickets/${t.id}`}
-                        className="text-[var(--accent)] hover:underline"
-                      >
-                        {t.id}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="max-w-[320px] font-medium">
-                      <Link href={`/app/tickets/${t.id}`} className="hover:underline">
-                        {t.subject}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap">{t.service_name}</TableCell>
-                    <TableCell>
-                      <Badge
-                        tone={
-                          t.tier === "LOW"
-                            ? "accent"
-                            : t.tier === "MODERATE"
-                              ? "neutral"
-                              : "warn"
-                        }
-                        showIcon={false}
-                      >
-                        {t.tier}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        tone={
-                          t.status === "AUTO_RESOLVED" || t.status === "HUMAN_RESOLVED"
-                            ? "success"
-                            : t.status === "UNRESOLVED"
-                              ? "danger"
-                              : "warn"
-                        }
-                      >
-                        {t.status.replace(/_/g, " ")}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-[13px] text-[var(--text-muted)]">
-                      {t.sentiment}
-                    </TableCell>
-                    <TableCell className="tabular-nums text-[13px] text-[var(--text-muted)] whitespace-nowrap">
-                      {formatDateTime(t.created_at)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
-
-          <div className="flex items-center justify-between text-[13px] text-[var(--text-muted)] tabular-nums">
-            <span>
-              Page {data.page} of {totalPages} ({data.total} tickets)
-            </span>
-            <div className="flex gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={page <= 1}
-                onClick={() => setPage((p) => p - 1)}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={page >= totalPages}
-                onClick={() => setPage((p) => p + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
-        </>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       )}
     </div>
   );

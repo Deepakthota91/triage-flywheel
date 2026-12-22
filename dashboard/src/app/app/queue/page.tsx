@@ -19,8 +19,6 @@ import {
 function QueueContent() {
   const queryClient = useQueryClient();
   const { notify } = useToast();
-  const [tier, setTier] = React.useState("ALL");
-  const [service, setService] = React.useState("ALL");
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
 
   const [reply, setReply] = React.useState("");
@@ -29,14 +27,9 @@ function QueueContent() {
   const [category, setCategory] = React.useState("Policy exception");
   const [outcome, setOutcome] = React.useState<"EFFECTIVE" | "INEFFECTIVE">("EFFECTIVE");
 
-  const { data: servicesData } = useQuery({
-    queryKey: ["services"],
-    queryFn: () => apiClient.listServices(),
-  });
-
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["queue", tier, service],
-    queryFn: () => apiClient.listQueue({ tier, service }),
+    queryKey: ["queue"],
+    queryFn: () => apiClient.listQueue(),
   });
 
   const selectedTicket: TicketItem | undefined = React.useMemo(() => {
@@ -54,7 +47,7 @@ function QueueContent() {
     mutationFn: (id: string) => apiClient.claimTicket(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["queue"] });
-      notify({ title: "Ticket claimed", description: "Auto-releases after 30 minutes if idle.", tone: "success" });
+      notify({ title: "Escalation claimed", description: "Auto-releases after 30m idle.", tone: "success" });
     },
   });
 
@@ -62,7 +55,7 @@ function QueueContent() {
     mutationFn: (id: string) => apiClient.releaseTicket(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["queue"] });
-      notify({ title: "Ticket released" });
+      notify({ title: "Escalation released" });
     },
   });
 
@@ -82,54 +75,32 @@ function QueueContent() {
       queryClient.invalidateQueries({ queryKey: ["tickets"] });
       queryClient.invalidateQueries({ queryKey: ["overview-stats"] });
       notify({
-        title: "Ticket resolved",
-        description: "Signed webhook ticket.resolved queued for your agency endpoint.",
+        title: "Escalation resolved",
+        description: "Signed ticket.resolved webhook queued.",
         tone: "success",
       });
     },
   });
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule)] pb-4">
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight">Human queue</h1>
-          <p className="text-[14px] text-[var(--text-muted)]">
-            Sorted by SLA deadline. Claimed tickets auto-release after 30 minutes of inactivity.
+          <h1 className="text-[20px] font-semibold tracking-tight">Human queue</h1>
+          <p className="text-[13px] text-[var(--text-muted)]">
+            SLA-sorted escalations with 30-minute idle auto-release.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <div className="w-36">
-            <Select
-              label="Tier"
-              value={tier}
-              onValueChange={setTier}
-              options={[
-                { value: "ALL", label: "All tiers" },
-                { value: "HARD", label: "Hard" },
-                { value: "MODERATE", label: "Moderate" },
-              ]}
-            />
-          </div>
-          <div className="w-44">
-            <Select
-              label="Service"
-              value={service}
-              onValueChange={setService}
-              options={[
-                { value: "ALL", label: "All services" },
-                ...(servicesData?.items.map((s) => ({ value: s.id, label: s.name })) ?? []),
-              ]}
-            />
-          </div>
-        </div>
+        <Button variant="secondary" size="sm" onClick={() => refetch()}>
+          Refresh queue
+        </Button>
       </header>
 
       {isLoading ? (
-        <p className="text-[14px] text-[var(--text-muted)]">Loading queue…</p>
+        <p className="text-[13px] text-[var(--text-muted)]">Loading queue…</p>
       ) : isError ? (
-        <div className="rounded-[var(--radius-table)] border border-[var(--rule)] p-6">
-          <p className="text-[14px] text-[var(--danger)]">Unable to load human queue.</p>
+        <div className="rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] p-6">
+          <p className="text-[13px] text-[var(--danger)]">Unable to load human queue.</p>
           <Button variant="secondary" size="sm" className="mt-3" onClick={() => refetch()}>
             Retry
           </Button>
@@ -137,11 +108,11 @@ function QueueContent() {
       ) : !data?.items.length ? (
         <EmptyState
           title="Human queue is clear"
-          description="Escalated tickets and customer requests for a person will appear here ordered by SLA deadline."
+          description="Escalated tickets and explicit human handoff requests appear here ordered by SLA deadline."
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
-          <div className="divide-y divide-[var(--rule)] rounded-[var(--radius-table)] border border-[var(--rule)]">
+        <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
+          <div className="divide-y divide-[var(--rule)] rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] shadow-[var(--shadow-card)]">
             {data.items.map((t) => {
               const active = selectedTicket?.id === t.id;
               return (
@@ -149,22 +120,23 @@ function QueueContent() {
                   key={t.id}
                   type="button"
                   onClick={() => setSelectedId(t.id)}
-                  className={`w-full space-y-1.5 p-3.5 text-left transition-colors cursor-pointer ${
-                    active ? "bg-[var(--surface)]" : "hover:bg-[var(--surface)]/50"
+                  className={`w-full space-y-1 p-3.5 text-left transition-colors cursor-pointer ${
+                    active ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--surface)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
                       {t.id}
                     </span>
-                    <Badge tone="warn" showIcon={false}>
-                      <span className="tabular-nums">{formatCountdown(t.sla_deadline)}</span>
-                    </Badge>
+                    {t.sla_deadline ? (
+                      <Badge tone="warn" showIcon={false}>
+                        <span className="tabular-nums">{formatCountdown(t.sla_deadline)}</span>
+                      </Badge>
+                    ) : null}
                   </div>
-                  <div className="text-[14px] font-medium text-[var(--ink)]">{t.subject}</div>
-                  <div className="flex items-center justify-between text-[12px] text-[var(--text-muted)]">
-                    <span>{t.service_name}</span>
-                    <span>{t.claimed_by ? `Claimed by ${t.claimed_by}` : "Unclaimed"}</span>
+                  <div className="text-[13px] font-semibold text-[var(--ink)]">{t.subject ?? t.reason}</div>
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                    Status: {t.status}
                   </div>
                 </button>
               );
@@ -172,26 +144,23 @@ function QueueContent() {
           </div>
 
           {selectedTicket ? (
-            <div className="space-y-6 rounded-[var(--radius-table)] border border-[var(--rule)] p-5">
+            <div className="space-y-5 rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] p-5 shadow-[var(--shadow-card)]">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--rule)] pb-4">
-                <div className="space-y-1">
-                  <h2 className="text-[18px] font-semibold">{selectedTicket.subject}</h2>
-                  <p className="text-[13px] text-[var(--text-muted)]">
-                    {selectedTicket.service_name} · Sentiment: {selectedTicket.sentiment} ·{" "}
-                    <span className="tabular-nums">
-                      SLA {formatCountdown(selectedTicket.sla_deadline)}
-                    </span>
+                <div>
+                  <h2 className="text-[16px] font-semibold">{selectedTicket.subject ?? selectedTicket.id}</h2>
+                  <p className="text-[12.5px] text-[var(--text-muted)]">
+                    Reason: {selectedTicket.reason ?? "Escalated"} · Status: {selectedTicket.status}
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  {selectedTicket.status === "IN_HUMAN_QUEUE" ? (
+                  {selectedTicket.status !== "CLAIMED" ? (
                     <Button
                       variant="primary"
                       size="sm"
                       onClick={() => claimMutation.mutate(selectedTicket.id)}
                       disabled={claimMutation.isPending}
                     >
-                      Claim ticket
+                      Claim
                     </Button>
                   ) : (
                     <Button
@@ -200,21 +169,17 @@ function QueueContent() {
                       onClick={() => releaseMutation.mutate(selectedTicket.id)}
                       disabled={releaseMutation.isPending}
                     >
-                      Release claim
+                      Release
                     </Button>
                   )}
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <h3 className="text-[14px] font-semibold">Packet summary</h3>
-                <p className="rounded-[4px] border border-[var(--rule)] bg-[var(--surface)] p-3 text-[14px]">
-                  {selectedTicket.body}
-                </p>
-                <p className="text-[13px] text-[var(--text-muted)]">
-                  Escalation note: {selectedTicket.escalation_reason ?? selectedTicket.triage_rationale}
-                </p>
-              </div>
+              {selectedTicket.packet ? (
+                <pre className="max-h-48 overflow-auto rounded-[6px] border border-[var(--rule)] bg-[var(--surface)] p-3 text-[12px] font-mono">
+                  {JSON.stringify(selectedTicket.packet, null, 2)}
+                </pre>
+              ) : null}
 
               <form
                 onSubmit={(e) => {
@@ -224,22 +189,21 @@ function QueueContent() {
                 className="space-y-4 border-t border-[var(--rule)] pt-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-[15px] font-semibold">Customer reply &amp; resolution</h3>
+                  <h3 className="text-[14px] font-semibold">Resolution &amp; reply</h3>
                   <Badge tone="warn">Draft, human approval required</Badge>
                 </div>
 
                 <Textarea
-                  label="Reply to send via webhook"
+                  label="Customer reply"
                   rows={4}
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   required
                 />
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <Input
                     label="Root cause"
-                    placeholder="e.g., Meter multiplier mismatch after swap"
                     value={rootCause}
                     onChange={(e) => setRootCause(e.target.value)}
                     required
@@ -257,17 +221,16 @@ function QueueContent() {
                 </div>
 
                 <Textarea
-                  label="Fix steps (stored for agency runbooks)"
+                  label="Fix steps"
                   rows={2}
-                  placeholder="Steps taken to verify and resolve..."
                   value={fixSteps}
                   onChange={(e) => setFixSteps(e.target.value)}
                   required
                 />
 
-                <div className="w-48">
+                <div className="w-44">
                   <Select
-                    label="Outcome confirmation"
+                    label="Outcome"
                     value={outcome}
                     onValueChange={(v) => setOutcome(v as "EFFECTIVE" | "INEFFECTIVE")}
                     options={[
@@ -278,11 +241,7 @@ function QueueContent() {
                 </div>
 
                 <div className="flex justify-end">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    disabled={resolveMutation.isPending}
-                  >
+                  <Button type="submit" variant="primary" disabled={resolveMutation.isPending}>
                     {resolveMutation.isPending ? "Submitting…" : "Send reply and resolve"}
                   </Button>
                 </div>

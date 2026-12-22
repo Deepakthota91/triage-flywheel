@@ -9,7 +9,7 @@ export function TableContainer({
 }) {
   return (
     <div
-      className={`w-full overflow-x-auto rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--bg)] ${className}`}
+      className={`w-full overflow-x-auto rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] shadow-[var(--shadow-card)] ${className}`}
     >
       {children}
     </div>
@@ -23,7 +23,7 @@ export function Table({
 }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
     <table
-      className={`w-full border-collapse text-left text-[14px] ${className}`}
+      className={`w-full border-collapse text-left text-[13px] ${className}`}
       {...props}
     >
       {children}
@@ -40,7 +40,7 @@ export function TableHead({
 }) {
   return (
     <thead
-      className={`border-b border-[var(--rule)] bg-[var(--surface)] text-[13px] font-semibold text-[var(--text-muted)] ${className}`}
+      className={`border-b border-[var(--rule)] bg-[var(--surface)] text-[12px] font-semibold text-[var(--text-muted)] ${className}`}
     >
       {children}
     </thead>
@@ -63,7 +63,7 @@ export function TableRow({
   ...props
 }: React.HTMLAttributes<HTMLTableRowElement>) {
   return (
-    <tr className={`hover:bg-[var(--surface)]/60 ${className}`} {...props}>
+    <tr className={`hover:bg-[var(--surface)]/70 transition-colors ${className}`} {...props}>
       {children}
     </tr>
   );
@@ -77,7 +77,7 @@ export function TableHeaderCell({
   return (
     <th
       scope="col"
-      className={`px-3.5 py-2.5 font-semibold whitespace-nowrap ${className}`}
+      className={`px-3 py-2 font-semibold whitespace-nowrap ${className}`}
       {...props}
     >
       {children}
@@ -91,7 +91,7 @@ export function TableCell({
   ...props
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <td className={`px-3.5 py-2.5 align-top text-[var(--ink)] ${className}`} {...props}>
+    <td className={`px-3 py-2 align-middle text-[var(--ink)] ${className}`} {...props}>
       {children}
     </td>
   );

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { ShieldCheck } from "lucide-react";
 import { PublicShell } from "@/site/public-shell";
 import { Button, Input } from "@/ui";
 import { ApiError, apiClient } from "@/lib/api/client";
@@ -27,7 +28,6 @@ function LoginFormInner() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -36,107 +36,77 @@ function LoginFormInner() {
   async function onSubmit(values: LoginForm) {
     setServerError(null);
     try {
-      const res = await apiClient.login(values);
-      if (res.user.role === "OPERATOR") {
-        router.push("/operator");
-        router.refresh();
-        return;
-      }
+      await apiClient.login(values);
       router.push(isSafeNextPath(nextRaw));
       router.refresh();
     } catch (e) {
       if (e instanceof ApiError) {
         setServerError(e.message);
       } else {
-        setServerError("Unable to sign in. Check your connection and try again.");
+        setServerError("Unable to reach the authentication service. Ensure the backend is running.");
       }
     }
   }
 
   return (
-    <div className="mx-auto max-w-[420px] space-y-6 py-16">
-      <header className="space-y-2">
-        <h1 className="text-[24px] font-semibold tracking-tight">Log in</h1>
-        <p className="text-[14px] text-[var(--text-muted)]">
-          Sign in with your agency staff account to open the dashboard.
+    <div className="mx-auto grid max-w-[880px] gap-8 py-14 md:grid-cols-[1fr_400px]">
+      <div className="flex flex-col justify-center space-y-4 rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--rail)] p-8 text-[var(--rail-ink)]">
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-blue-400">
+          <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
+          <span>Agency Workspace Access</span>
+        </div>
+        <h1 className="text-[24px] font-bold tracking-tight">
+          Sign in to your triage console
+        </h1>
+        <p className="text-[13px] leading-[1.6] text-[var(--rail-muted)]">
+          Sessions are authenticated via HttpOnly cookies and protected with per-session CSRF
+          tokens. Role permissions (Admin, Resolver, Viewer) are enforced on every API call.
         </p>
-      </header>
+      </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-        {serverError ? (
-          <div
-            role="alert"
-            className="rounded-[var(--radius-control)] border border-[var(--danger)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-[14px] text-[var(--danger)]"
-          >
-            {serverError}
+      <div className="rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--panel)] p-6 shadow-[var(--shadow-card)]">
+        <h2 className="mb-4 text-[18px] font-semibold">Staff log in</h2>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+          {serverError ? (
+            <div
+              role="alert"
+              className="rounded-[var(--radius-control)] border border-[var(--danger)] bg-[var(--danger-bg)] px-3 py-2 text-[13px] text-[var(--danger)]"
+            >
+              {serverError}
+            </div>
+          ) : null}
+
+          <Input
+            label="Work email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@agency.org"
+            error={errors.email?.message}
+            {...register("email")}
+          />
+
+          <Input
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            error={errors.password?.message}
+            {...register("password")}
+          />
+
+          <div className="flex items-center justify-between text-[12.5px]">
+            <Link href="/reset-password" className="text-[var(--accent)] hover:underline">
+              Reset password
+            </Link>
+            <Link href="/signup" className="text-[var(--text-muted)] hover:text-[var(--ink)]">
+              Create agency workspace
+            </Link>
           </div>
-        ) : null}
 
-        <Input
-          label="Email"
-          type="email"
-          autoComplete="email"
-          placeholder="admin@metrowater.example"
-          error={errors.email?.message}
-          {...register("email")}
-        />
-
-        <Input
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          error={errors.password?.message}
-          {...register("password")}
-        />
-
-        <div className="flex items-center justify-between text-[13px]">
-          <Link
-            href="/reset-password"
-            className="text-[var(--accent)] hover:underline"
-          >
-            Reset password
-          </Link>
-          <Link href="/signup" className="text-[var(--text-muted)] hover:text-[var(--ink)]">
-            Create an agency account
-          </Link>
-        </div>
-
-        <Button
-          type="submit"
-          variant="primary"
-          className="w-full"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Signing in…" : "Log in"}
-        </Button>
-      </form>
-
-      {process.env.NODE_ENV !== "production" ? (
-        <div className="space-y-2 rounded-[var(--radius-table)] border border-[var(--rule)] bg-[var(--surface)] p-4 text-[13px]">
-          <div className="font-semibold text-[var(--ink)]">
-            Local mock accounts (dev only)
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { label: "Admin", email: "admin@metrowater.example" },
-              { label: "Resolver", email: "resolver@metrowater.example" },
-              { label: "Viewer", email: "viewer@metrowater.example" },
-            ].map((acct) => (
-              <button
-                key={acct.email}
-                type="button"
-                onClick={() => {
-                  setValue("email", acct.email);
-                  setValue("password", "Password123!");
-                }}
-                className="rounded-[4px] border border-[var(--rule)] bg-[var(--bg)] px-2.5 py-1 text-[12px] font-medium hover:bg-[var(--surface)]"
-              >
-                {acct.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
+          <Button type="submit" variant="primary" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? "Signing in…" : "Sign in"}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }
@@ -146,7 +116,7 @@ export default function LoginPage() {
     <PublicShell>
       <React.Suspense
         fallback={
-          <div className="mx-auto max-w-[420px] py-16 text-[14px] text-[var(--text-muted)]">
+          <div className="mx-auto max-w-[420px] py-16 text-[13px] text-[var(--text-muted)]">
             Loading…
           </div>
         }

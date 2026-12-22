@@ -161,6 +161,24 @@ def approve_tenant_runbook(
     return {"id": rb.id, "status": rb.status}
 
 
+@router.post("/runbooks/{runbook_id}/reject")
+def reject_tenant_runbook(
+    runbook_id: str, ctx: AnyCtx, db: DbSession
+) -> dict[str, Any]:
+    try:
+        require_role(ctx, {"ADMIN"})
+    except RBACError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    repo = TenantRepository(db, ctx)
+    rb = repo.get_by_id(Runbook, runbook_id)
+    if rb is None:
+        raise HTTPException(status_code=404, detail="Not found")
+    rb.status = "REJECTED"
+    db.commit()
+    return {"id": rb.id, "status": rb.status}
+
+
 @router.delete("/tenant")
 def delete_my_tenant(ctx: AnyCtx, db: DbSession) -> dict[str, Any]:
     try:
